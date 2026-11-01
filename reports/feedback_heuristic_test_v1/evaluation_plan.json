@@ -1,0 +1,82 @@
+{
+  "scope": "Independent original-split test scoring of feedback_heuristic (amendment_feedback_heuristic_v1)",
+  "evaluator_functions": "scripts/evaluate_original_test_splits.py",
+  "evaluator_sha256": "3f7d26434e10c925ce30fdc9a61994928ac0caccdc37868454b7d485c6e53bbe",
+  "wrapper_sha256": "0d2a646afa730c2895d42a326ce695b694ddd574e8901de4212b31a291ceb4fe",
+  "amendment_checksums_sha256": "787e713990f07d2332dd83d454e5ce778ecb4b33ef717a69eb5fe9960a52fdfd",
+  "llm_calls": 0,
+  "cells": [
+    {
+      "task": "california_housing",
+      "baseline": "feedback_heuristic",
+      "run": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/feedback_heuristic_v1/evaluation/california_housing/feedback_heuristic/seed42",
+      "status": "iteration_limit",
+      "error": null,
+      "agent_tokens": 48253,
+      "admission": {
+        "baseline": true,
+        "task": true,
+        "role_evaluation": true,
+        "seed_42": true,
+        "frozen_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "within_budget": true,
+        "ledger_reconciles": true
+      },
+      "attempted_iterations": 10,
+      "completed_iterations": 3,
+      "selected_node_id": "5129c120fdd741b883b78254512a343f",
+      "saved_validation_metric": 0.42803,
+      "source_sha256": "8e6e61baf63c88f3d16fffcf5c0f2736c00c518867f4f44cb8b6c4781439c740"
+    },
+    {
+      "task": "credit_g",
+      "baseline": "feedback_heuristic",
+      "run": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/feedback_heuristic_v1/evaluation/credit_g/feedback_heuristic/seed42",
+      "status": "iteration_limit",
+      "error": null,
+      "agent_tokens": 48314,
+      "admission": {
+        "baseline": true,
+        "task": true,
+        "role_evaluation": true,
+        "seed_42": true,
+        "frozen_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "within_budget": true,
+        "ledger_reconciles": true
+      },
+      "attempted_iterations": 10,
+      "completed_iterations": 3,
+      "selected_node_id": "5c75fd9286ca4ff8946799b17602490e",
+      "saved_validation_metric": 0.785,
+      "source_sha256": "46db0d74985c69c5c161389e6db0f14b1451644de7cb5431840e72fb83a4ad18"
+    },
+    {
+      "task": "kc1",
+      "baseline": "feedback_heuristic",
+      "run": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/feedback_heuristic_v1/evaluation/kc1/feedback_heuristic/seed42",
+      "status": "iteration_limit",
+      "error": null,
+      "agent_tokens": 47933,
+      "admission": {
+        "baseline": true,
+        "task": true,
+        "role_evaluation": true,
+        "seed_42": true,
+        "frozen_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "within_budget": true,
+        "ledger_reconciles": true
+      },
+      "attempted_iterations": 10,
+      "completed_iterations": 3,
+      "selected_node_id": "1903337f927040e28e5b00cdb6c974ab",
+      "saved_validation_metric": 0.8626,
+      "source_sha256": "211de8577577b4e7262ddb7f2ee364188c18ee4d6b928085c7daeb7122df6cb5"
+    }
+  ]
+}
