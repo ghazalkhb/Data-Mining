@@ -1,0 +1,22 @@
+[project]
+name = "token-budget-ml-baselines"
+version = "0.1.0"
+description = "Four token-budget baselines sharing the upstream AIDE search agent"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "openai>=3.41.0", "anthropic>=0.86", "numpy>=1.26", "pandas>=2.1",
+  "scikit-learn>=1.5", "scipy>=1.11", "funcy==2.0", "humanize>=4.8",
+  "jsonschema>=4.19", "dataclasses-json>=0.6.4", "omegaconf>=2.3",
+  "rich>=13.7", "shutup>=0.2", "coolname>=2.2", "igraph>=0.11",
+  "genson>=1.2", "backoff>=2.2", "tqdm>=4.66", "black>=26.3.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.11"]
+
+[tool.pytest.ini_options]
+testpaths = ["baselines/tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+extend-exclude = ["third_party"]

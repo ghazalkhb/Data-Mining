@@ -1,0 +1,19 @@
+held_out_target,development_dataset,candidate,metric,seeds,n_values,n_records,missing_values,mean,sample_sd,sd_degrees_of_freedom,sd_note
+california_housing,credit_g,front_loaded,accuracy,"[42, 43, 44]",3,3,0,0.7966666666666667,0.0028867513459481316,1,Sample standard deviation across runs
+california_housing,credit_g,refinement_reserved,accuracy,"[42, 43, 44]",3,3,0,0.79,0.008660254037844393,1,Sample standard deviation across runs
+california_housing,credit_g,uniform,accuracy,"[42, 43, 44]",3,3,0,0.795,0.0050000000000000044,1,Sample standard deviation across runs
+california_housing,kc1,front_loaded,accuracy,"[42, 43, 44]",3,3,0,0.8633496050552922,0.0049334270300022175,1,Sample standard deviation across runs
+california_housing,kc1,refinement_reserved,accuracy,"[42, 43, 44]",3,3,0,0.8641333333333333,0.0013279056191361212,1,Sample standard deviation across runs
+california_housing,kc1,uniform,accuracy,"[42, 43, 44]",3,3,0,0.8554333333333334,0.010845429144728814,1,Sample standard deviation across runs
+credit_g,california_housing,front_loaded,rmse,"[42, 43, 44]",3,3,0,0.42184,0.005352074364206843,1,Sample standard deviation across runs
+credit_g,california_housing,refinement_reserved,rmse,"[42, 43, 44]",3,3,0,0.41668,0.004308085421622923,1,Sample standard deviation across runs
+credit_g,california_housing,uniform,rmse,"[42, 43, 44]",3,3,0,0.42700333333333335,0.0049285122839791504,1,Sample standard deviation across runs
+credit_g,kc1,front_loaded,accuracy,"[42, 43, 44]",3,3,0,0.8649333333333333,0.0023501772982762728,1,Sample standard deviation across runs
+credit_g,kc1,refinement_reserved,accuracy,"[42, 43, 44]",3,3,0,0.8609930489731438,0.002748098670034974,1,Sample standard deviation across runs
+credit_g,kc1,uniform,accuracy,"[42, 43, 44]",3,3,0,0.8578066666666667,1.1547005383804064e-05,1,Sample standard deviation across runs
+kc1,california_housing,front_loaded,rmse,"[42, 43, 44]",3,3,0,0.41502666666666665,0.0008866979944340456,1,Sample standard deviation across runs
+kc1,california_housing,refinement_reserved,rmse,"[42, 43, 44]",3,3,0,0.42967333333333335,0.008883751084611329,1,Sample standard deviation across runs
+kc1,california_housing,uniform,rmse,"[42, 43, 44]",3,3,0,0.43870666666666663,0.010225934350138065,1,Sample standard deviation across runs
+kc1,credit_g,front_loaded,accuracy,"[42, 43, 44]",3,3,0,0.7933333333333333,0.0028867513459481316,1,Sample standard deviation across runs
+kc1,credit_g,refinement_reserved,accuracy,"[42, 43, 44]",3,3,0,0.795,0.0050000000000000044,1,Sample standard deviation across runs
+kc1,credit_g,uniform,accuracy,"[42, 43, 44]",3,3,0,0.7866666666666667,0.00763762615825974,1,Sample standard deviation across runs

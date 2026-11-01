@@ -1,0 +1,101 @@
+{
+  "protocol": {
+    "protocol": "midterm_v1",
+    "conformant": true,
+    "external_files_verified": 156,
+    "frozen_files_verified": 10,
+    "grouped_feature_overlap": 0,
+    "llm_calls": 0
+  },
+  "checksum_inventory_sha256": "a0a44863d8b9a03da6ba93323c09d17497b78ec0205a8b1e89a58e93c9fc5af8",
+  "existing_pilot_results_checked": [
+    {
+      "protocol": "midterm_v1",
+      "result": "runs/all_baselines_anthropic_50k_v2/evaluation/california_housing/aide_capped/seed42/result.json",
+      "accounting_and_config_eligible": true,
+      "errors": [],
+      "scope": "Configuration/accounting checks, not a scientific-validity or all-input program-compliance certificate"
+    },
+    {
+      "protocol": "midterm_v1",
+      "result": "runs/all_baselines_anthropic_50k_v2/evaluation/california_housing/budget_aware/seed42/result.json",
+      "accounting_and_config_eligible": true,
+      "errors": [],
+      "scope": "Configuration/accounting checks, not a scientific-validity or all-input program-compliance certificate"
+    },
+    {
+      "protocol": "midterm_v1",
+      "result": "runs/all_baselines_anthropic_50k_v2/evaluation/california_housing/equal_allocation/seed42/result.json",
+      "accounting_and_config_eligible": true,
+      "errors": [],
+      "scope": "Configuration/accounting checks, not a scientific-validity or all-input program-compliance certificate"
+    },
+    {
+      "protocol": "midterm_v1",
+      "result": "runs/all_baselines_anthropic_50k_v2/evaluation/california_housing/fixed_schedule/seed42/result.json",
+      "accounting_and_config_eligible": true,
+      "errors": [],
+      "scope": "Configuration/accounting checks, not a scientific-validity or all-input program-compliance certificate"
+    },
+    {
+      "protocol": "midterm_v1",
+      "result": "runs/all_baselines_anthropic_50k_v2/evaluation/credit_g/aide_capped/seed42/result.json",
+      "accounting_and_config_eligible": true,
+      "errors": [],
+      "scope": "Configuration/accounting checks, not a scientific-validity or all-input program-compliance certificate"
+    },
+    {
+      "protocol": "midterm_v1",
+      "result": "runs/all_baselines_anthropic_50k_v2/evaluation/credit_g/budget_aware/seed42/result.json",
+      "accounting_and_config_eligible": true,
+      "errors": [],
+      "scope": "Configuration/accounting checks, not a scientific-validity or all-input program-compliance certificate"
+    },
+    {
+      "protocol": "midterm_v1",
+      "result": "runs/all_baselines_anthropic_50k_v2/evaluation/credit_g/equal_allocation/seed42/result.json",
+      "accounting_and_config_eligible": true,
+      "errors": [],
+      "scope": "Configuration/accounting checks, not a scientific-validity or all-input program-compliance certificate"
+    },
+    {
+      "protocol": "midterm_v1",
+      "result": "runs/all_baselines_anthropic_50k_v2/evaluation/credit_g/fixed_schedule/seed42/result.json",
+      "accounting_and_config_eligible": true,
+      "errors": [],
+      "scope": "Configuration/accounting checks, not a scientific-validity or all-input program-compliance certificate"
+    },
+    {
+      "protocol": "midterm_v1",
+      "result": "runs/all_baselines_anthropic_50k_v2/evaluation/kc1/aide_capped/seed42/result.json",
+      "accounting_and_config_eligible": true,
+      "errors": [],
+      "scope": "Configuration/accounting checks, not a scientific-validity or all-input program-compliance certificate"
+    },
+    {
+      "protocol": "midterm_v1",
+      "result": "runs/all_baselines_anthropic_50k_v2/evaluation/kc1/budget_aware/seed42/result.json",
+      "accounting_and_config_eligible": true,
+      "errors": [],
+      "scope": "Configuration/accounting checks, not a scientific-validity or all-input program-compliance certificate"
+    },
+    {
+      "protocol": "midterm_v1",
+      "result": "runs/all_baselines_anthropic_50k_v2/evaluation/kc1/equal_allocation/seed42/result.json",
+      "accounting_and_config_eligible": true,
+      "errors": [],
+      "scope": "Configuration/accounting checks, not a scientific-validity or all-input program-compliance certificate"
+    },
+    {
+      "protocol": "midterm_v1",
+      "result": "runs/all_baselines_anthropic_50k_v2/evaluation/kc1/fixed_schedule/seed42/result.json",
+      "accounting_and_config_eligible": true,
+      "errors": [],
+      "scope": "Configuration/accounting checks, not a scientific-validity or all-input program-compliance certificate"
+    }
+  ],
+  "all_12_config_and_accounting_checks_pass": true,
+  "targeted_negative_tests_passed": 9,
+  "limits": "Historical config/accounting check only; does not retrospectively preregister historical retries or remove known scientific/program limitations.",
+  "llm_calls": 0
+}

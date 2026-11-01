@@ -1,0 +1,15 @@
+{
+  "all_12_completed": true,
+  "validation_only_selection_confirmed_before_scoring": true,
+  "all_validation_replays_match_prior_audit": true,
+  "source_journal_and_split_hashes_unchanged": true,
+  "frozen_evaluator_snapshot_matches_plan": true,
+  "fitting_csv_reads_train_validation_only": true,
+  "test_query_files_have_no_target": true,
+  "all_24_validation_and_test_prediction_tables_verified": true,
+  "metrics_independently_recomputed_from_saved_predictions": true,
+  "frozen_protocol_still_conformant": true,
+  "targeted_evaluator_tests_passed": 9,
+  "llm_calls": 0,
+  "new_llm_tokens": 0
+}

@@ -1,0 +1,9 @@
+{
+  "total_tokens": 50000,
+  "iterations": 10,
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "output_limit": 4096,
+  "timeout": 300,
+  "search": {"num_drafts": 5, "debug_prob": 0.5, "max_debug_depth": 3}
+}

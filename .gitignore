@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+# Local generated data and experiment outputs
+prepared_data/
+runs/
+reports/accounting_reproducibility_v1/clean_environment_verified/
+reports/accounting_reproducibility_v1/clean_environment/
+# Keep concise project reports and frozen protocols; omit verbose run artifacts.
+reports/**/reproduction_artifacts/
+reports/**/auditor_scripts/
+reports/**/auditor_script_hashes.json
+reports/**/ledger_self_checks.json
+reports/**/ledgers/failed_and_partial_attempts.tar.gz
+reports/selected_solution_audit/*/*/*/*.npy
+reports/selected_solution_audit/*/*/*/stdout.txt
+reports/selected_solution_audit/*/*/*/process_stderr.txt
+prepared_data/
