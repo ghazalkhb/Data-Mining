@@ -1,0 +1,35 @@
+{
+  "task": "california_housing",
+  "csv_reads": [
+    "/private/var/folders/pv/lhln_lbd3qq1yl11njvfmj6c0000gn/T/solution-audit-3jkfcmsp/input/train.csv",
+    "/private/var/folders/pv/lhln_lbd3qq1yl11njvfmj6c0000gn/T/solution-audit-3jkfcmsp/input/validation.csv"
+  ],
+  "test_existence_checks": [
+    "./input/test.csv"
+  ],
+  "blocked_accesses": [],
+  "prediction_shape": [
+    4128
+  ],
+  "one_dimensional": true,
+  "independent_validation_metric": 0.4412754451790509,
+  "valid_predictions": true,
+  "prediction_ignores_supplied_target": {
+    "passed": true
+  },
+  "row_order_and_index": {
+    "passed": true
+  },
+  "single_row_batch": {
+    "passed": true
+  },
+  "missing_values": {
+    "passed": true
+  },
+  "unseen_categories": {
+    "passed": null,
+    "reason": "No categorical input columns"
+  },
+  "execution_passed": true,
+  "seconds": 0.5204014170449227
+}
