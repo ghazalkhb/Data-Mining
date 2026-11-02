@@ -1,7 +1,7 @@
 """Run SELA (official MetaGPT code) under the midterm_v1 token budget. Paid when run-all is used.
 
-    .sela-venv/bin/python -m sela_baseline.run check
-    .sela-venv/bin/python -m sela_baseline.run run-all --run-root runs/sela_v1
+    ~/sela/venv/bin/python -m sela_baseline.run check
+    ~/sela/venv/bin/python -m sela_baseline.run run-all --run-root runs/sela_v2
 
 Each dataset runs in its own process (SELA keeps search state in class-level
 attributes). Inside the worker: seed 42, SELA's MCTS with its defaults (10
@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = ("california_housing", "credit_g", "kc1")
 FROZEN_CONFIG = ROOT / "protocols/midterm_v1/agent_config.json"
-AMENDMENT = ROOT / "protocols/amendment_sela_v1"
+AMENDMENT = ROOT / "protocols/amendment_sela_v2"
 ROLLOUTS = 10
 PLACEHOLDER_CONFIG = """llm:
   api_type: "anthropic"
@@ -63,7 +63,7 @@ def check(data_root):
         errors.append("MetaGPT is not installed in this Python; use the .sela-venv interpreter")
     if errors:
         raise SystemExit("Conformance check failed:\n" + "\n".join(errors))
-    return {"status": "ok", "amendment": "sela_v1", "tasks": list(TASKS), "rollouts": ROLLOUTS}
+    return {"status": "ok", "amendment": "sela_v2", "tasks": list(TASKS), "rollouts": ROLLOUTS}
 
 
 def worker(task, run_dir, client_factory=None, rollouts=ROLLOUTS):

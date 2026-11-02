@@ -78,9 +78,14 @@ def install(budget: TokenBudget, ledger_path, output_limit=4096, client_factory=
         self._update_costs(response.usage, self.model)
         return response
 
+    def text_only(self, response):
+        # Read only text blocks, as the AIDE backend does; Claude may put a thinking block first (amendment_sela_v2).
+        return "".join(block.text for block in response.content if getattr(block, "type", None) == "text")
+
     async def capped_text(self, messages, timeout=None):
         return self.get_choice_text(await capped(self, messages, timeout))
 
     AnthropicLLM.__init__ = init
     AnthropicLLM._achat_completion = capped
     AnthropicLLM._achat_completion_stream = capped_text
+    AnthropicLLM.get_choice_text = text_only

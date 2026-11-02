@@ -93,7 +93,7 @@ class FakeAsyncAnthropic:
         return NS(id="fake", stop_reason="end_turn" if out == tokens(text) else "max_tokens",
                   usage=NS(input_tokens=tokens(prompt_text(request)), output_tokens=out,
                            cache_read_input_tokens=0, cache_creation_input_tokens=0),
-                  content=[NS(type="text", text=text)])
+                  content=[NS(type="thinking", thinking="(fake reasoning)"), NS(type="text", text=text)])
 
 
 def child(task, run_dir, budget):

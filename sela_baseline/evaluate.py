@@ -1,6 +1,6 @@
-"""Independent test scoring of the SELA runs (amendment_sela_v1). Local only; no LLM calls.
+"""Independent test scoring of the SELA runs (amendment_sela_v2). Local only; no LLM calls.
 
-    .sela-venv/bin/python -m sela_baseline.evaluate --runs runs/sela_v1
+    ~/sela/venv/bin/python -m sela_baseline.evaluate
 
 SELA's agent never saw the test split (its "test" files were dev placeholders).
 For each dataset, the selected node's final per-task code is replayed once, in
@@ -196,7 +196,7 @@ def write_report(report, results):
                      f"{r['agent_tokens']:,} | {fmt(t, saved) if isinstance(saved, (int, float)) else 'N/A'} | "
                      f"{fmt(t, val) if val is not None else 'N/A'} | {r.get('dev_replay_matches_search', '—')} | "
                      f"{len(r.get('replay_errors', []))} | {'all passed' if not failed else 'FAILED: ' + ', '.join(failed)} | {r['scoring']} |")
-    note = ("Deviations from the SELA paper, all predeclared in protocols/amendment_sela_v1: Claude Sonnet 5.5 instead of "
+    note = ("Deviations from the SELA paper, all predeclared in protocols/amendment_sela_v2: Claude Sonnet 5.5 instead of "
             "DeepSeek-V2.5; a 50,000-token cap; the test split hidden from the agent; numpy, pandas, scipy and scikit-learn "
             "only; accuracy/RMSE as the selection metric. KC1 caveats from midterm_v1 apply (majority reference 84.60%).")
     lines += ["", note, ""]
@@ -206,9 +206,9 @@ def write_report(report, results):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--worker", nargs=2)
-    parser.add_argument("--runs", type=Path, default=ROOT / "runs/sela_v1")
-    parser.add_argument("--output", type=Path, default=ROOT / "runs/sela_test_v1")
-    parser.add_argument("--report", type=Path, default=ROOT / "reports/sela_test_v1")
+    parser.add_argument("--runs", type=Path, default=ROOT / "runs/sela_v2")
+    parser.add_argument("--output", type=Path, default=ROOT / "runs/sela_test_v2")
+    parser.add_argument("--report", type=Path, default=ROOT / "reports/sela_test_v2")
     args = parser.parse_args()
     if args.worker:
         replay_worker(*args.worker)
