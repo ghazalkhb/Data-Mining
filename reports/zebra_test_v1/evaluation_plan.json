@@ -1,0 +1,90 @@
+{
+  "scope": "Independent original-split test scoring of zebra (amendment_zebra_v1)",
+  "evaluator_sha256": "3f7d26434e10c925ce30fdc9a61994928ac0caccdc37868454b7d485c6e53bbe",
+  "wrapper_sha256": "a3e142b609120e4fc9b52b049f71270d428e04ed0c8b76335aafb43ce4ee14d5",
+  "amendment_checksums_sha256": "23c4c3d6c70cfd7f0fa0d0fd73d15494f9feb4d8016ec50e87c74163763276f6",
+  "llm_calls": 0,
+  "cells": [
+    {
+      "task": "california_housing",
+      "run": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/zebra_v1/evaluation/california_housing/zebra/seed42",
+      "admission": {
+        "baseline": true,
+        "role_seed": true,
+        "config_only_num_drafts_differs": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "agent_ledger_reconciles": true,
+        "controller_ledger_reconciles": true,
+        "total_within_50k": true
+      },
+      "status": "iteration_limit",
+      "error": null,
+      "num_drafts": 4,
+      "fallback": false,
+      "allocation_tokens": {
+        "explore": 25455.760247568032,
+        "refine": 23837.23975243197
+      },
+      "controller_tokens": 707,
+      "agent_tokens": 44690,
+      "attempted_iterations": 10,
+      "completed_iterations": 6,
+      "source_sha256": "0a62265b5124f3157e6f27787b96385a7368f929810cd24e8fc89d9a7f271fbb"
+    },
+    {
+      "task": "credit_g",
+      "run": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/zebra_v1/evaluation/credit_g/zebra/seed42",
+      "admission": {
+        "baseline": true,
+        "role_seed": true,
+        "config_only_num_drafts_differs": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "agent_ledger_reconciles": true,
+        "controller_ledger_reconciles": true,
+        "total_within_50k": true
+      },
+      "status": "iteration_limit",
+      "error": null,
+      "num_drafts": 5,
+      "fallback": false,
+      "allocation_tokens": {
+        "explore": 29544.170985251596,
+        "refine": 19753.829014748408
+      },
+      "controller_tokens": 702,
+      "agent_tokens": 46235,
+      "attempted_iterations": 10,
+      "completed_iterations": 7,
+      "source_sha256": "0187e1ea89344d499e7acc9c5e1919cb5d9c2221e980825348f8858d4850af40"
+    },
+    {
+      "task": "kc1",
+      "run": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/zebra_v1/evaluation/kc1/zebra/seed42",
+      "admission": {
+        "baseline": true,
+        "role_seed": true,
+        "config_only_num_drafts_differs": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "agent_ledger_reconciles": true,
+        "controller_ledger_reconciles": true,
+        "total_within_50k": true
+      },
+      "status": "iteration_limit",
+      "error": null,
+      "num_drafts": 5,
+      "fallback": false,
+      "allocation_tokens": {
+        "explore": 30538.078748527416,
+        "refine": 18758.92125147258
+      },
+      "controller_tokens": 703,
+      "agent_tokens": 47263,
+      "attempted_iterations": 10,
+      "completed_iterations": 7,
+      "source_sha256": "36caccd44841df1f193bb3a15bc2e67028573913fa7643ade7746d0c97a72682"
+    }
+  ]
+}
