@@ -30,7 +30,11 @@ All AIDE-based baselines share a pinned copy of [WecoAI AIDE](https://github.com
 | B6 ZEBRA (adapted) | 0.4028 | 72.0% | 86.26% |
 | B7 SELA (capped) | 0.4202 | 71.0% | 86.97% |
 
-Single-seed results are descriptive, not a ranking. The token audits (`reports/feedback_heuristic_test_v1/token_waste_analysis.md`, `reports/zebra_test_v1/`, `reports/sela_test_v2/`) are the main findings so far.
+Single-seed results are descriptive, not a ranking. See the saved accounting and method reports under `reports/` for token usage and evaluation details.
+
+## Midterm report
+
+The IEEE report PDF and editable Overleaf source are in [`submission/`](submission/README.md). The report includes the evaluation results and a code-use appendix. All three raw datasets are in `Data/`.
 
 ## Repository layout
 

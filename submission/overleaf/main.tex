@@ -1,0 +1,318 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{balance}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+\newcommand{\B}{\mathcal{B}}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+\begin{document}
+
+\title{Spending a Fixed Token Budget in LLM-Based Machine Learning Agents:\\
+Baseline Implementations and Evaluation\\
+{\large Project Midterm Report --- EECS 6412 Data Mining, Fall 2026, Group P09}}
+
+\author{\IEEEauthorblockN{Ghazal Khodabandeh}
+\IEEEauthorblockA{\textit{Dept. of Electrical Engineering and Computer Science}\\
+\textit{York University}, Toronto, Canada}
+\and
+\IEEEauthorblockN{Sara Fehresti}
+\IEEEauthorblockA{\textit{Dept. of Electrical Engineering and Computer Science}\\
+\textit{York University}, Toronto, Canada}}
+
+\maketitle
+
+\begin{abstract}
+LLM-based machine learning agents write, execute and revise model-building code through repeated model calls. We study how to allocate a fixed input-plus-output token budget across their experiment attempts. This midterm implements and evaluates published AIDE and SELA agents, a ZEBRA resource-allocation adaptation, and four allocation controls, yielding seven conditions on California Housing, German Credit and KC1. Each condition has a 50{,}000-token cap and one evaluation run per dataset. Independent test RMSE ranges from 0.3995 to 0.4326 on Housing; classification accuracy ranges from 71.0 to 75.5\% on Credit G and 85.55 to 86.97\% on KC1. These observations do not establish reliable rankings. Equal and heuristic releases completed only two or three AIDE steps, compared with six or seven for pooled conditions. In the Credit G trace, heuristic attempts that produced no scored node consumed 28{,}963 tokens, or 59.9\% of actual usage. SELA finished only one simulation per dataset. These results motivate allocation rules that account for the cost of completing a step and distinguish resource exhaustion from poor validation progress.
+\end{abstract}
+
+\begin{IEEEkeywords}
+LLM agents, AutoML, token budget, resource allocation, AIDE, SELA, ZEBRA
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\textbf{Motivation.} Agents such as AIDE~\cite{jiang2025aide}, Data Interpreter~\cite{hong2024datainterpreter} and SELA~\cite{chi2024sela} automate data-mining work: they read a dataset, write preprocessing and modelling code, execute it, inspect validation scores and iterate. Benchmarks such as MLE-bench~\cite{chan2024mlebench} show they can be competitive, but each iteration is a sequence of LLM calls whose cost grows with the prompt history. Real users impose a budget. A fixed token budget creates an allocation decision: spend early on many independent drafts, or reserve tokens to refine a promising solution?
+
+\textbf{Problem definition.} An agent solves a supervised task with training data $D_{\mathrm{tr}}$ and validation data $D_{\mathrm{val}}$; test data $D_{\mathrm{te}}$ is never shown to it. A run has a total budget $\B$ of input plus output tokens and at most $N$ attempts. An \emph{allocation policy} $\pi$ chooses, before attempt $i$, a cumulative ceiling $C_i$ with $C_0\le C_1\le\dots\le C_{N-1}\le\B$, possibly using the run history $H_{i}$ (validation scores, failures, tokens spent):
+\begin{equation}
+C_i=\pi(i,\B,N,H_i),\qquad \textstyle\sum_{\text{calls up to } i}(\text{in}+\text{out})\le C_i .
+\end{equation}
+The agent returns the solution with the best validation score; the objective is its test performance at a fixed $\B$. Our final project will propose an adaptive policy $\pi$; this report establishes comparison methods and identifies constraints for its design.
+
+\textbf{Contributions of this stage.} (i) A shared, fail-closed token-accounting harness around a pinned AIDE agent; (ii) seven evaluated conditions using shared base controls and documented amendments, with independent test scoring; (iii) analysis of completed steps, aborted attempts and architecture overhead. Our own adaptive allocator is future work.
+
+\section{Related Work}
+
+\textbf{LLM agents for ML.} AIDE~\cite{jiang2025aide} frames ML engineering as a search over code: it drafts solutions, debugs buggy ones and greedily improves the best node of a solution tree. Data Interpreter~\cite{hong2024datainterpreter} plans a task graph and writes code per stage in a notebook. SELA~\cite{chi2024sela} adds Monte Carlo tree search (MCTS)~\cite{kocsis2006uct} over LLM-proposed ``insights'' for each pipeline stage. Classical AutoML (e.g.\ auto-sklearn~\cite{feurer2015autosklearn}) searches pipelines without an LLM. Their published search procedures do not provide the per-attempt cumulative token-release policies studied here.
+
+\textbf{Budget-aware LLM use.} TALE~\cite{han2024tale} puts a token budget into the prompt so the model shortens its own reasoning. ZEBRA~\cite{hamri2026zebra} allocates a budget across the phases of a multi-agent pipeline by eliciting utility curves from a controller LLM and solving a concave allocation problem once before execution. Our prompting control is inspired by budget-aware reasoning; it is not a reproduction of TALE. The allocation comparisons include static release, a feedback rule, and an adaptation of ZEBRA.
+
+\section{Experimental Setup}
+
+\textbf{Datasets.} Table~\ref{tab:data} lists the three OpenML/scikit-learn datasets~\cite{pace1997housing,hofmann1994credit,shirabad2005kc1,vanschoren2013openml}. Housing contains 20{,}640 rows, Credit G 1{,}000 and KC1 2{,}109. Each is split 60/20/20 into train/validation/test with seed 42 (stratified for classification). KC1 is imbalanced, and about half of its test rows share an exact feature pattern with a training row; we report balanced accuracy and positive-class recall for it.
+
+\begin{table}[t]
+\centering
+\caption{Datasets and primary metrics.}
+\label{tab:data}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Dataset & Train/Val/Test & Metric \\
+\midrule
+Housing & 12{,}384/4{,}128/4{,}128 & RMSE$\downarrow$\\
+Credit G (31) & 600/200/200 & Accuracy$\uparrow$\\
+KC1 (1067) & 1{,}265/422/422 & Accuracy$\uparrow$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Base controls and amendments.} AIDE conditions use \texttt{claude-sonnet-5-5}; $\B=50{,}000$ input+output tokens, including generation, review, extraction retries and any controller call; $N=10$ attempts; at most 4{,}096 output tokens per call; a 300\,s code timeout; zero SDK retries; and search defaults of five drafts, debug probability 0.5 and debug depth three. The provider's default sampling is used; seed 42 governs local randomness, not deterministic remote generation. The original B1--B4 protocol was frozen \emph{after} the pilot, with SHA-256 fingerprints. B5--B7 were added through named amendments before their respective paid runs; B6 changes draft count and B7 retains its architecture's 1{,}000\,s role timeout and ten requested rollouts.
+
+\textbf{Implementation provenance and reproduction scope.} B1 uses the authors' pinned AIDE code (commit \texttt{ad73d227}); B7 adapts the authors' MetaGPT SELA implementation (\texttt{b710365f})~\cite{metagptcode}. B6 implements the paper's allocator equations; B2--B5 are project controls. Thus the evaluation includes multiple published methods as well as simple controls. The model, tasks and resource constraints differ from the source papers: we evaluate executable adaptations rather than claim duplication of their published benchmark scores. Source hashes and offline tests check implementation integrity; independent metrics check saved outcomes. An earlier clean-environment audit reproduced the 24 validation/test prediction arrays of B1--B4, which is artifact reproduction, not replication of the AIDE paper.
+
+\textbf{Accounting harness.} Each LLM call is counted with the provider's token counter first; the output limit is reduced to what the current ceiling allows; the provider-reported usage (including cached input) is charged; and an attempt stops when the next call cannot fit. Failed and partial attempts stay charged. Every call is written to a ledger that must reconcile with the run total.
+
+\textbf{Independent evaluation.} The validation-selected program is refitted on the training split in an isolated process, receives feature-only test rows, and is scored by an evaluator that holds the labels. For AIDE, the evaluator restricts data access and blocks network connections. SELA replays the selected sequence of notebook code with rewritten data paths, feature-only test files and blocked network/outside-folder CSV access. These process checks are not an operating-system security sandbox. No solution is chosen using its test score.
+
+\section{Baseline Methods}
+
+\textbf{AIDE search.} The agent stores generated programs as nodes in a journal. It drafts independent solutions until five draft nodes exist; subsequently, with probability 0.5 it debugs an eligible buggy leaf (depth below three), otherwise it improves the best non-buggy node, or drafts again if none exists. Code is executed and the model interprets the execution output to record a validation metric and bug status. Only a completed reviewed node can be selected. Algorithm~\ref{alg:loop} adds resource limits around this search. B1--B5 retain these search defaults; B4 adds budget text to prompts and B6 changes the drafting threshold.
+
+\begin{algorithm}[t]
+\caption{Shared capped AIDE loop}\label{alg:loop}
+\begin{algorithmic}[1]
+\Require budget $\B$, attempts $N$, policy $\pi$
+\State $U\gets 0$; journal $J\gets\emptyset$
+\For{$i=0$ \textbf{to} $N-1$}
+  \State $C_i\gets\pi(i,\B,N,J)$ \Comment{cumulative ceiling}
+  \State choose parent by AIDE search (draft / debug / improve)
+  \For{each LLM call with prompt size $p$}
+     \If{$p+1>C_i-U$} \textbf{abort attempt} (tokens kept) \EndIf
+     \State send with output limit $\min(4096,\,C_i-U-p)$; $U\gets U+\text{usage}$
+  \EndFor
+  \State add the scored node to $J$ if code ran and was reviewed
+\EndFor
+\State \Return best non-buggy node of $J$ by validation score
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{B1 Capped AIDE.} $C_i=\B$: AIDE runs unchanged until the next call cannot fit.
+
+\textbf{B2 Equal allocation.} $C_i=\lfloor(i+1)\B/N\rfloor$ (5{,}000 tokens per attempt). Unused tokens carry forward; future tokens are never borrowed.
+
+\textbf{B3 Best fixed schedule.} Weights $w$ chosen from three candidates (uniform, front-loaded, refinement-reserved) by leave-one-dataset-out development runs (seeds 42--44, 54 runs, 2.63M tokens), then frozen. All folds chose front-loaded $w=[4,4,3,3,2,2,1,1,1,1]$; $C_i=\sum_{j\le i}\B w_j/\sum w$ with largest-remainder rounding.
+
+\textbf{B4 Budget-aware prompting.} $C_i=\B$, and every prompt states the total, spent and remaining budget and the attempt number; the model may answer \texttt{BUDGET\_STOP}. This tests whether informing the model replaces an allocator~\cite{han2024tale}.
+
+\textbf{B5 Simple feedback heuristic.} An inexpensive adaptive rule (Algorithm~\ref{alg:heur}). Its constants were set by reasoning, not tuned, so it needs no development runs.
+
+\begin{algorithm}[t]
+\caption{B5: feedback heuristic ceiling}\label{alg:heur}
+\begin{algorithmic}[1]
+\Require $\B,N,i$, previous ceiling $C_{i-1}$ (initially $C_{-1}=0$), past outcomes
+\State label each past attempt \emph{improved} (new best validation score), \emph{missed}, or \emph{skipped} (0 tokens; ignored)
+\State $m\gets 1.5$ if the last counted attempt improved; $0.75$ if the last two missed; else $1$
+\State $F\gets(\B-C_{i-1})/(N-i)$ \Comment{fair share of unreleased tokens}
+\State $C_i\gets\B$ if $i=N-1$, else $C_{i-1}+\min(\lfloor mF\rfloor,\B-C_{i-1})$
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{B6 ZEBRA adapted to AIDE.} ZEBRA~\cite{hamri2026zebra} gives each workflow phase $k$ a saturating utility $g_k(x)=1-a_k e^{-b_k x}$. One controller call (counted in $\B$) estimates a phase parameter $a_k\in(0,1]$ and the tokens $n^{50}_k$, $n^{90}_k$ needed for 50\% and 90\% of the phase's potential, giving $b_k=\sqrt{(\ln 2/n^{50}_k)(\ln 10/n^{90}_k)}$. The split maximises $\prod_k g_k(x_k)$ s.t.\ $\sum_k x_k=\B'$ (``mult\_offset''). Stationarity gives
+\begin{equation}
+x_k(\lambda)=\max\!\left(0,\tfrac{1}{b_k}\ln\tfrac{a_k(b_k+\lambda)}{\lambda}\right),
+\end{equation}
+and $\lambda$ is found by bisection (water-filling). We map ZEBRA's phases to AIDE's two real stages, \emph{explore} (drafts) and \emph{refine} (improve/debug). The split acts through the number of drafts, $\mathrm{round}(x_{\text{explore}}/6{,}500)$, clamped to 1--10. This is an approximate mapping: the computed phase amounts are not enforced as separate token caps. The agent uses $\B'=\B-$ controller tokens as one pool. The 6{,}500-token step estimate was chosen from B5 process observations, after those runs, without using test scores. An invalid controller reply falls back to equal phase curves; no fallback occurred in these three runs.
+
+\textbf{B7 SELA under the same cap.} SELA~\cite{chi2024sela} is a different architecture. An LLM proposes insights per pipeline stage; MCTS selects insight combinations by a UCT-style score balancing mean validation reward and an exploration bonus (exploration constant 1.4, depth preference, maximum depth four); each rollout runs a Data Interpreter that plans and writes code for every stage; the node with the best dev score is returned. We ran the official MetaGPT implementation, pinned to the last commit touching SELA (2024-10-31), with a strict token cap on every model call, insights generated inside the budget, the test split hidden (SELA's ``test'' files are dev copies; the selected code is replayed once on test afterwards), the same permitted modelling libraries (NumPy, pandas, SciPy, scikit-learn) and primary metrics as AIDE, but a separate dependency environment, and SELA's defaults otherwise (10 rollouts, depth 4).
+
+\section{Results}
+
+Table~\ref{tab:main} reports independent test scores. Table~\ref{tab:budget} reports completed steps and actual token usage; unused allowance is not counted as spent, and Fig.~\ref{fig:waste} shows where the tokens went in two runs.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=4.1cm,
+  ybar, bar width=4.2pt,
+  xmin=-0.6, xmax=9.6, ymin=0, ymax=8000,
+  xtick={0,...,9}, xticklabels={1,2,3,4,5,6,7,8,9,10},
+  xlabel={Attempt}, ylabel={Tokens}, ylabel style={yshift=-3pt},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=2, draw=none},
+  scaled y ticks=false, yticklabel style={/pgf/number format/1000 sep={,}}, area legend,
+]
+% B5 heuristic (shifted left)
+\addplot[bar shift=-2.6pt, fill=teal!70, draw=none] coordinates
+  {(0,0) (1,6385) (2,6496) (3,0) (4,0) (5,0) (6,0) (7,0) (8,0) (9,6470)};
+\addplot[bar shift=-2.6pt, fill=red!65, draw=none] coordinates
+  {(0,3587) (1,0) (2,0) (3,4434) (4,4407) (5,3971) (6,3885) (7,4208) (8,4471) (9,0)};
+% B6 ZEBRA (shifted right)
+\addplot[bar shift=2.6pt, fill=teal!30, draw=teal!70] coordinates
+  {(0,5647) (1,5954) (2,6563) (3,6738) (4,7128) (5,6856) (6,7349) (7,0) (8,0) (9,0)};
+\legend{B5 completed, B5 aborted, B6 ZEBRA completed}
+\end{axis}
+\end{tikzpicture}
+\caption{Per-attempt Credit G trace. Seven B5 attempts spend 28{,}963 tokens without a scored node: 59.9\% of its 48{,}314 actual tokens (57.9\% of the cap). B6 completes seven steps using 46{,}235 agent tokens, plus 702 controller tokens; three attempts spend zero tokens. The bars exclude controller cost.}
+\label{fig:waste}
+\end{figure}
+
+
+\begin{table}[t]
+\centering
+\caption{Independent test results (one seed per cell). Bold marks the best observed value, not a significant difference. Housing RMSE is in $\$100{,}000$ units.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Policy & \shortstack{Housing\\RMSE$\downarrow$} & \shortstack{Credit G\\Acc.$\uparrow$} & \shortstack{KC1\\Acc.$\uparrow$}\\
+\midrule
+B1 Capped AIDE & 0.4164 & 72.0\% & 86.26\%\\
+B2 Equal allocation & 0.4326 & 72.0\% & 86.49\%\\
+B3 Fixed schedule & 0.4046 & 73.5\% & 85.78\%\\
+B4 Budget-aware prompt & \textbf{0.3995} & 72.0\% & 85.78\%\\
+B5 Feedback heuristic & 0.4255 & \textbf{75.5\%} & 85.55\%\\
+B6 ZEBRA (adapted) & 0.4028 & 72.0\% & 86.26\%\\
+B7 SELA (capped) & 0.4202 & 71.0\% & \textbf{86.97\%}\\
+\midrule
+Training mean / majority & 1.1448 & 70.0\% & 84.60\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Budget use: completed scored steps and total tokens (of 50{,}000). B7 counts SELA simulations (of 10 rollouts).}
+\label{tab:budget}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Policy & Housing & Credit G & KC1\\
+\midrule
+B1 Capped AIDE & 7 / 49{,}955 & 6 / 48{,}020 & 7 / 48{,}734\\
+B2 Equal & 3 / 49{,}399 & 2 / 49{,}283 & 3 / 50{,}000\\
+B3 Fixed & 5 / 50{,}000 & 6 / 50{,}000 & 5 / 50{,}000\\
+B4 Budget-aware & 6 / 50{,}000 & 7 / 48{,}539 & 7 / 47{,}506\\
+B5 Heuristic & 3 / 48{,}253 & 3 / 48{,}314 & 3 / 47{,}933\\
+B6 ZEBRA & 6 / 45{,}397 & 7 / 46{,}937 & 7 / 47{,}966\\
+B7 SELA & 1 / 48{,}787 & 1 / 47{,}900 & 1 / 44{,}622\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Observed scores and uncertainty.} All policies beat the training-mean/majority references, but differences are small: on Credit G, 75.5\% versus 73.5\% is 4 of 200 test rows; on KC1 the spread is about 6 of 422 rows. With one seed per cell these are observed outcomes, not a ranking. KC1 accuracies sit just above the 84.6\% majority rate, and positive-class recall is low (15--31\%; balanced accuracy 57--64\%), so accuracy flatters all methods there. B7's highest KC1 accuracy comes with the highest recall (30.8\%), while on Credit G it has the lowest recall (30.0\%).
+
+\textbf{Small releases can prevent completion.} B2 and B5 complete only two or three steps per dataset, versus six or seven for B1, B4 and B6. A generation may consume the available allowance before review fits; its tokens remain charged but its incomplete node cannot enter the journal. Carry-forward of unused released tokens does not guarantee completion of the current attempt. In the Credit G trace (Fig.~\ref{fig:waste}), B5's seven aborted attempts account for 59.9\% of actual usage. This is expenditure on attempts without a scored node, not a measurement of all computational inefficiency. B5 treats a token-consuming abort as a miss, so resource exhaustion can trigger smaller subsequent releases even without evidence that the search itself stagnated. We cannot isolate that feedback effect causally without an ablation.
+
+\textbf{ZEBRA's effect is limited by the adaptation.} Its controller costs 702--707 tokens, about 1.4\% of the cap. It chooses five drafts on Credit G and KC1 and four on Housing. For the former two tasks, the search setting matches capped AIDE while the controller reduces the agent's allowance. Equal aggregate test accuracy does not imply identical selected programs or predictions. Our mapping changes draft count rather than enforcing phase budgets, so these runs assess this adaptation, not the full original pipeline allocation mechanism. Controller calibration and the effect of the supplied step estimate remain untested.
+
+\textbf{SELA's search does not fit the budget.} Each SELA run used 44{,}622--48{,}787 tokens in 15 calls, including insight generation, planning, stage code, reflection and score extraction. Only one simulation finished per dataset; each selected node is labelled 0. These observations establish limited search depth under this cap, not that every charged token belongs to the completed simulation. They provide no evidence about the benefit of SELA's multi-rollout MCTS. The first SELA run set was invalidated because Claude can return a reasoning block before the text, which the pinned MetaGPT read as text; we fixed the harness (the AIDE backend already ignored such blocks), recorded the fix as an amendment before re-running all three datasets, and report the failed run's 101{,}754 tokens as recovery cost.
+
+\section{Discussion, Limitations and Next Steps}
+\balance
+
+The observed completion gap motivates two design goals: reserve enough balance for a complete generation-and-review cycle, and distinguish allowance exhaustion from validation stagnation. A candidate adaptive policy would estimate the next step's token cost from history, admit work only when that estimate fits, and adjust exploration versus refinement using validation gains. These are hypotheses for the final project, not findings that an unimplemented policy is better.
+
+\textbf{Limitations.} There is one agent evaluation per method and dataset; development seeds 42--44 do not supply evaluation repetitions. Three small tabular tasks and one model cannot establish general superiority. B5/B6 were designed after B1--B4 outcomes were known, and B6's mapping changes search as well as accounting. KC1 has 213/422 test rows with a training-feature match; this limits claims about unseen-pattern generalization but does not prove memorisation. A separately reported grouped-split check retrains only the original four frozen programs; it is not a new seven-agent search comparison. All seven KC1 results remain on the original row split. The SELA Housing replay's validation RMSE matches the saved metric but its prediction strings differ; the cause is unresolved in the available artifacts, so we do not claim exact prediction reproduction there. Different dependency versions, nondeterministic model responses and failed-run costs also limit comparability. The next study should add prespecified evaluation repetitions and a separately versioned grouped-data protocol before assessing a proposed allocator.
+
+\clearpage
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\clearpage
+\nobalance
+\appendices
+
+\section{How to Use the Code}
+
+\textbf{Code and data delivery.} The accompanying submission archive contains this PDF, editable LaTeX/BibTeX, baseline code, dependency files, protocols, saved evaluation summaries and all three raw datasets. Experiments in this report are recorded at code revision \texttt{d08db6c}; the report revisions change documentation only.
+
+\textbf{Layout and provenance.} \texttt{baselines/} holds B1--B6, the accounting harness, configurations and tests; \texttt{sela\_baseline/} holds B7's adapter; \texttt{scripts/} holds independent evaluators and audits; \texttt{protocols/} holds the base protocol and named amendments. The authors' AIDE code and MIT licence are retained in \texttt{third\_party/aideml/}; its source hashes are in \texttt{UPSTREAM.json}. The SELA setup script downloads the authors' pinned MetaGPT code~\cite{metagptcode}; the local code contains the cap and evaluation adapter. B6 is implemented from the ZEBRA equations, and B2--B5 are project controls. LLM assistance was used in project implementation; hash checks, offline fake-provider tests and independent evaluation supply checks within the stated limits. No source-paper benchmark scores are claimed as replicated.
+
+\textbf{Setup.} Run every command from the repository root. Unwrapped copies of the commands are included in the report source folder. Install \texttt{uv} and use Python 3.11--3.13 for B1--B6. Internet is needed for dependency installation; preparation and offline tests do not call a model.
+\begin{lstlisting}
+uv sync --frozen --group dev
+uv run python -m baselines prepare
+uv run pytest -q
+uv run python -m baselines.feedback_heuristic check
+uv run python -m baselines.zebra check
+\end{lstlisting}
+Preparation creates \texttt{prepared\_data/} from \texttt{Data/} and refuses an existing destination. Keep existing frozen splits when present; do not delete results to bypass this guard. Amendment checks compare split bytes against the base protocol. The unmodified original suite has one documented stale fixture in \texttt{test\_selection.py} (missing \texttt{provider}); the historical audit recorded 62 passes and one failure. Its separately corrected copy recorded 63 passes; those counts predate the new B5/B6 tests. Do not interpret the expected failure as a passing full suite. See \path{reports/accounting_reproducibility_v1/report.md} for scope and the correction.
+
+\textbf{Paid reproduction.} Set \texttt{ANTHROPIC\_API\_KEY} in the shell, never in a committed file. The following names must be unused. B1--B4 also rerun all 54 schedule-development cells; this incurs development cost beyond the final comparisons.
+\begin{lstlisting}
+export ANTHROPIC_API_KEY="<your key>"
+uv run python -m baselines run-all \
+  --config baselines/configs/anthropic_sonnet_50k.json \
+  --run-root runs/reproduction_50k
+uv run python -m baselines.feedback_heuristic run-all \
+  --run-root runs/reproduction_feedback
+uv run python -m baselines.zebra run-all \
+  --run-root runs/reproduction_zebra
+\end{lstlisting}
+
+\textbf{SELA.} MetaGPT needs a separate Python 3.11 environment. Its setup script pins MetaGPT to \texttt{b710365fabc4a150b2a6cb90ca0ec44d01f1e38b} and installs documented dependency overrides. Defaults place it at \texttt{\char`\~/sela}; a pre-existing home MetaGPT configuration can override run settings, so the conformance check refuses that case.
+\begin{lstlisting}
+sh sela_baseline/setup_sela.sh
+PY="$HOME/sela/venv/bin/python"
+"$PY" -m sela_baseline.selftest
+"$PY" -m sela_baseline.run check
+"$PY" -m sela_baseline.run run-all \
+  --run-root runs/reproduction_sela
+\end{lstlisting}
+The self-test exercises real SELA code with a scripted provider, including a thinking block before text. The final command makes paid requests. Normal budget exhaustion retains completed eligible solutions; an unscored cell is N/A. Never silently restart with a fresh budget. Preserve errors and charges and make intended fixes through a named amendment.
+
+\textbf{Independent scoring.} B5--B7 wrappers accept run roots and fresh output locations. The following score the new runs above without model calls:
+\begin{lstlisting}
+uv run python scripts/evaluate_feedback_heuristic_test.py \
+  --runs runs/reproduction_feedback \
+  --output runs/replay_feedback \
+  --report reports/replay_feedback
+uv run python scripts/evaluate_zebra_test.py \
+  --runs runs/reproduction_zebra \
+  --output runs/replay_zebra \
+  --report reports/replay_zebra
+"$PY" -m sela_baseline.evaluate \
+  --runs runs/reproduction_sela \
+  --output runs/replay_sela \
+  --report reports/replay_sela
+\end{lstlisting}
+The B1--B4 evaluator is explicitly tied to the historical frozen pilot and its audit predictions; its \texttt{--run-root} option names an \emph{output} directory, not arbitrary newly generated agent runs. With the historical artifact tree restored in its original locations, replay it using:
+\begin{lstlisting}
+uv run python scripts/evaluate_original_test_splits.py \
+  --run-root runs/replay_original \
+  --report-root reports/replay_original
+\end{lstlisting}
+Do not apply that command to a new run folder and assume it scores that folder. These evaluators refuse existing output paths. Saved reports are already in \texttt{reports/}; reading them needs no paid run. Detailed historical \texttt{runs/} trees, including B5--B7 ledgers and programs, are excluded from the code archive and are required for historical replay; the saved summaries alone cannot replace them. Their availability must be arranged with the authors.
+
+\section{Datasets and Results}
+The archive includes \path{Data/california_housing.csv}, \path{Data/dataset_31_credit-g.arff} and \path{Data/kc1.arff}, so an external data download is not required. Housing's source is scikit-learn's \texttt{fetch\_california\_housing}; Credit G and KC1 are OpenML ids 31 and 1067: \url{https://www.openml.org/d/31} and \url{https://www.openml.org/d/1067}. Source hashes, targets and row assignments are captured in manifests and frozen protocol inventories. Retain source attribution and applicable dataset terms.
+
+Tables~\ref{tab:main}--\ref{tab:budget} use \path{reports/original_test_evaluation_v1/}, \path{feedback_heuristic_test_v1/}, \path{zebra_test_v1/}, \path{sela_test_v2/}, and the original run summary. These contain JSON scores, admission checks and reports. The Credit G trace in Fig.~\ref{fig:waste} is carried from the supplied draft; its bars sum to the saved run totals, but per-attempt B5/B6 ledger files are not included in the local source checkout. Its detailed trace should be checked against those ledgers when sharing the full evidence package.
+
+\section{Costs and Failed Runs}
+Final evaluation tokens: B1--B4 591{,}436; B5 144{,}500; B6 140{,}300 (controllers included); B7 141{,}309. B3 development/recovery has 2{,}633{,}282 known tokens. The invalidated SELA v1 run set consumed a further 101{,}754 tokens, retained separately from v2. Reported successful evaluation runs fit their individual 50{,}000-token caps; this is not a cap on total project or tuning cost.
+
+The earlier accounting audit also records three project-wide unknown-usage calls and orphan metadata. Two historical development cells exceed 50{,}000 tokens when recovery attempts are aggregated. Known usage, conservative reservations and provider billing are distinct; no exact project-wide billing claim is made. Full ledger arithmetic and failure scope are documented in \path{reports/accounting_reproducibility_v1/}.
+
+\section{Division of Work}
+Ghazal: shared harness, frozen base protocol, B1--B4, schedule selection, independent test evaluation and data audits. Sara: B5--B7 design, implementation, amendments, runs, scoring, token analyses and initial report. This revision aligns the report with the submission requirements and checks its numerical presentation against the saved summaries.
+
+\end{document}
