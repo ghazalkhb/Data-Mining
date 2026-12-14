@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "california_housing": "minimize mean of four target-band RMSEs",
+    "credit_g": "maximize balanced accuracy",
+    "kc1": "maximize balanced accuracy"
+  },
+  "housing_training_quartiles": [
+    1.198,
+    1.798,
+    2.6462499999999998
+  ],
+  "tie_rule": "keep original selection if tied, otherwise first candidate in journal",
+  "agent_seed": 42,
+  "dataset_files_sha256": {
+    "california_housing": {
+      "manifest.json": "0a40bef6faa22d9f0983a1f9054d94faf00a48dcedb69aeac24ddfa8ae7dd38d",
+      "test.csv": "2b721402dffe19382d780b5473bfaf5a0f75862f0a8016583ee94dabdfca8875",
+      "train.csv": "7dd1d63428ccd8b53ef513940f875abe58d0a18cf199ef0271e4b1108058f2c5",
+      "validation.csv": "80a20836fb6dd1360a51077d0c11b75621b7097e0136ed74b7863c059ce6881d"
+    },
+    "credit_g": {
+      "manifest.json": "781248bc283792e229e6b9dbafad11eb89984d9978e0b4f3e9895c60b9f9a4db",
+      "test.csv": "00297d0dc2a0e1836798e09c3edcf14119f4ea71e27a698f35bd67016824bcbd",
+      "train.csv": "c8bb2d0ba95961f88ff6f39b7139c0b428a0f0e7cb86fb50b811280575abf327",
+      "validation.csv": "046e9657884af658cdc8bdba8fedc07e55cddf962911f5913bc35a09ace01af0"
+    },
+    "kc1": {
+      "manifest.json": "bfe234a168460b88c971fd718b30392441993599be1d379d82415ac140d206b3",
+      "test.csv": "7a11bee1e9ab312c1701243cfd7d8c23bd0c513b9e351c79dbfa3d7a5098834b",
+      "train.csv": "6be07ba920d3c0f66076599ec27bc0062cf840a11f25d9e5fc8715540a74584b",
+      "validation.csv": "506ebd7924bdd532ea88fa360470fb91e4f1971d022d41a1bc8507373de38a64"
+    }
+  }
+}

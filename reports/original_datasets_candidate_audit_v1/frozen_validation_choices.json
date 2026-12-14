@@ -1,0 +1,1496 @@
+[
+  {
+    "original": {
+      "dataset": "california_housing",
+      "budget": 50000,
+      "policy": "aide_capped",
+      "seed": 42,
+      "node": "8350570bac244643ab10d0526247b199",
+      "original_selection": true,
+      "logged_score": 0.42617,
+      "rows": 4128,
+      "rmse": 0.42617426899276145,
+      "units": "$100,000",
+      "band_rmse": [
+        0.2944493637938538,
+        0.29300314498991625,
+        0.3332757762409836,
+        0.660910662370663
+      ],
+      "mean_band_rmse": 0.39540973684885417,
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "california_housing",
+      "budget": 50000,
+      "policy": "aide_capped",
+      "seed": 42,
+      "node": "8350570bac244643ab10d0526247b199",
+      "original_selection": true,
+      "logged_score": 0.42617,
+      "rows": 4128,
+      "rmse": 0.42617426899276145,
+      "units": "$100,000",
+      "band_rmse": [
+        0.2944493637938538,
+        0.29300314498991625,
+        0.3332757762409836,
+        0.660910662370663
+      ],
+      "mean_band_rmse": 0.39540973684885417,
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "california_housing",
+      "budget": 50000,
+      "policy": "budget_aware",
+      "seed": 42,
+      "node": "b642c22039d94de1ae12d29814a03d5b",
+      "original_selection": true,
+      "logged_score": 0.4095,
+      "rows": 4128,
+      "rmse": 0.40950143959664015,
+      "units": "$100,000",
+      "band_rmse": [
+        0.281889815069273,
+        0.29038023924337497,
+        0.32668905207370363,
+        0.6284040305783087
+      ],
+      "mean_band_rmse": 0.3818407842411651,
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "california_housing",
+      "budget": 50000,
+      "policy": "budget_aware",
+      "seed": 42,
+      "node": "b642c22039d94de1ae12d29814a03d5b",
+      "original_selection": true,
+      "logged_score": 0.4095,
+      "rows": 4128,
+      "rmse": 0.40950143959664015,
+      "units": "$100,000",
+      "band_rmse": [
+        0.281889815069273,
+        0.29038023924337497,
+        0.32668905207370363,
+        0.6284040305783087
+      ],
+      "mean_band_rmse": 0.3818407842411651,
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "california_housing",
+      "budget": 50000,
+      "policy": "equal_allocation",
+      "seed": 42,
+      "node": "92a9d496bd1742659e2bc54fc80fa8fe",
+      "original_selection": true,
+      "logged_score": 0.44128,
+      "rows": 4128,
+      "rmse": 0.4412754451790509,
+      "units": "$100,000",
+      "band_rmse": [
+        0.3174621387304134,
+        0.3138571230964615,
+        0.3616280839809707,
+        0.6655738651192951
+      ],
+      "mean_band_rmse": 0.41463030273178514,
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "california_housing",
+      "budget": 50000,
+      "policy": "equal_allocation",
+      "seed": 42,
+      "node": "92a9d496bd1742659e2bc54fc80fa8fe",
+      "original_selection": true,
+      "logged_score": 0.44128,
+      "rows": 4128,
+      "rmse": 0.4412754451790509,
+      "units": "$100,000",
+      "band_rmse": [
+        0.3174621387304134,
+        0.3138571230964615,
+        0.3616280839809707,
+        0.6655738651192951
+      ],
+      "mean_band_rmse": 0.41463030273178514,
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "california_housing",
+      "budget": 50000,
+      "policy": "fixed_schedule",
+      "seed": 42,
+      "node": "e164854d82fb49b5ae70b67966eac2d0",
+      "original_selection": true,
+      "logged_score": 0.41318,
+      "rows": 4128,
+      "rmse": 0.41318084165105473,
+      "units": "$100,000",
+      "band_rmse": [
+        0.2839619490349987,
+        0.29665062689459143,
+        0.3331664143857209,
+        0.6307900352072997
+      ],
+      "mean_band_rmse": 0.3861422563806527,
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "california_housing",
+      "budget": 50000,
+      "policy": "fixed_schedule",
+      "seed": 42,
+      "node": "e164854d82fb49b5ae70b67966eac2d0",
+      "original_selection": true,
+      "logged_score": 0.41318,
+      "rows": 4128,
+      "rmse": 0.41318084165105473,
+      "units": "$100,000",
+      "band_rmse": [
+        0.2839619490349987,
+        0.29665062689459143,
+        0.3331664143857209,
+        0.6307900352072997
+      ],
+      "mean_band_rmse": 0.3861422563806527,
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "credit_g",
+      "budget": 50000,
+      "policy": "aide_capped",
+      "seed": 42,
+      "node": "8e7a13e0b94a4b36b404f1eb24e756ce",
+      "original_selection": true,
+      "logged_score": 0.775,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 29,
+      "correct": 155,
+      "accuracy": 0.775,
+      "balanced_accuracy": 0.6583333333333333,
+      "positive_precision": 0.7586206896551724,
+      "positive_recall": 0.36666666666666664,
+      "positive_f1": 0.4943820224719101,
+      "confusion_matrix_negative_positive": [
+        [
+          133,
+          7
+        ],
+        [
+          38,
+          22
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "credit_g",
+      "budget": 50000,
+      "policy": "aide_capped",
+      "seed": 42,
+      "node": "8e7a13e0b94a4b36b404f1eb24e756ce",
+      "original_selection": true,
+      "logged_score": 0.775,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 29,
+      "correct": 155,
+      "accuracy": 0.775,
+      "balanced_accuracy": 0.6583333333333333,
+      "positive_precision": 0.7586206896551724,
+      "positive_recall": 0.36666666666666664,
+      "positive_f1": 0.4943820224719101,
+      "confusion_matrix_negative_positive": [
+        [
+          133,
+          7
+        ],
+        [
+          38,
+          22
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "credit_g",
+      "budget": 50000,
+      "policy": "budget_aware",
+      "seed": 42,
+      "node": "6599411db0454086a985e74542a08398",
+      "original_selection": true,
+      "logged_score": 0.8,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 36,
+      "correct": 160,
+      "accuracy": 0.8,
+      "balanced_accuracy": 0.7047619047619047,
+      "positive_precision": 0.7777777777777778,
+      "positive_recall": 0.4666666666666667,
+      "positive_f1": 0.5833333333333334,
+      "confusion_matrix_negative_positive": [
+        [
+          132,
+          8
+        ],
+        [
+          32,
+          28
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "credit_g",
+      "budget": 50000,
+      "policy": "budget_aware",
+      "seed": 42,
+      "node": "6599411db0454086a985e74542a08398",
+      "original_selection": true,
+      "logged_score": 0.8,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 36,
+      "correct": 160,
+      "accuracy": 0.8,
+      "balanced_accuracy": 0.7047619047619047,
+      "positive_precision": 0.7777777777777778,
+      "positive_recall": 0.4666666666666667,
+      "positive_f1": 0.5833333333333334,
+      "confusion_matrix_negative_positive": [
+        [
+          132,
+          8
+        ],
+        [
+          32,
+          28
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "credit_g",
+      "budget": 50000,
+      "policy": "equal_allocation",
+      "seed": 42,
+      "node": "6f69f50838264f35b32323384f136b48",
+      "original_selection": true,
+      "logged_score": 0.78,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 42,
+      "correct": 156,
+      "accuracy": 0.78,
+      "balanced_accuracy": 0.6952380952380952,
+      "positive_precision": 0.6904761904761905,
+      "positive_recall": 0.48333333333333334,
+      "positive_f1": 0.5686274509803921,
+      "confusion_matrix_negative_positive": [
+        [
+          127,
+          13
+        ],
+        [
+          31,
+          29
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "credit_g",
+      "budget": 50000,
+      "policy": "equal_allocation",
+      "seed": 42,
+      "node": "6f69f50838264f35b32323384f136b48",
+      "original_selection": true,
+      "logged_score": 0.78,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 42,
+      "correct": 156,
+      "accuracy": 0.78,
+      "balanced_accuracy": 0.6952380952380952,
+      "positive_precision": 0.6904761904761905,
+      "positive_recall": 0.48333333333333334,
+      "positive_f1": 0.5686274509803921,
+      "confusion_matrix_negative_positive": [
+        [
+          127,
+          13
+        ],
+        [
+          31,
+          29
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "credit_g",
+      "budget": 50000,
+      "policy": "fixed_schedule",
+      "seed": 42,
+      "node": "135158a69d334aea8cb74f95490b2cb3",
+      "original_selection": true,
+      "logged_score": 0.795,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 35,
+      "correct": 159,
+      "accuracy": 0.795,
+      "balanced_accuracy": 0.6964285714285714,
+      "positive_precision": 0.7714285714285715,
+      "positive_recall": 0.45,
+      "positive_f1": 0.5684210526315789,
+      "confusion_matrix_negative_positive": [
+        [
+          132,
+          8
+        ],
+        [
+          33,
+          27
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "credit_g",
+      "budget": 50000,
+      "policy": "fixed_schedule",
+      "seed": 42,
+      "node": "135158a69d334aea8cb74f95490b2cb3",
+      "original_selection": true,
+      "logged_score": 0.795,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 35,
+      "correct": 159,
+      "accuracy": 0.795,
+      "balanced_accuracy": 0.6964285714285714,
+      "positive_precision": 0.7714285714285715,
+      "positive_recall": 0.45,
+      "positive_f1": 0.5684210526315789,
+      "confusion_matrix_negative_positive": [
+        [
+          132,
+          8
+        ],
+        [
+          33,
+          27
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "kc1",
+      "budget": 50000,
+      "policy": "aide_capped",
+      "seed": 42,
+      "node": "3f41899c47904bde8e2ac0df1528dfac",
+      "original_selection": true,
+      "logged_score": 0.8673,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 25,
+      "correct": 366,
+      "accuracy": 0.8672985781990521,
+      "balanced_accuracy": 0.6195647489765137,
+      "positive_precision": 0.68,
+      "positive_recall": 0.26153846153846155,
+      "positive_f1": 0.37777777777777777,
+      "confusion_matrix_negative_positive": [
+        [
+          349,
+          8
+        ],
+        [
+          48,
+          17
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "kc1",
+      "budget": 50000,
+      "policy": "aide_capped",
+      "seed": 42,
+      "node": "3f41899c47904bde8e2ac0df1528dfac",
+      "original_selection": true,
+      "logged_score": 0.8673,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 25,
+      "correct": 366,
+      "accuracy": 0.8672985781990521,
+      "balanced_accuracy": 0.6195647489765137,
+      "positive_precision": 0.68,
+      "positive_recall": 0.26153846153846155,
+      "positive_f1": 0.37777777777777777,
+      "confusion_matrix_negative_positive": [
+        [
+          349,
+          8
+        ],
+        [
+          48,
+          17
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "kc1",
+      "budget": 50000,
+      "policy": "budget_aware",
+      "seed": 42,
+      "node": "da2d2fc8e588418da69c5c0c9847f272",
+      "original_selection": true,
+      "logged_score": 0.8649289099526066,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 26,
+      "correct": 365,
+      "accuracy": 0.8649289099526066,
+      "balanced_accuracy": 0.6181641887524241,
+      "positive_precision": 0.6538461538461539,
+      "positive_recall": 0.26153846153846155,
+      "positive_f1": 0.37362637362637363,
+      "confusion_matrix_negative_positive": [
+        [
+          348,
+          9
+        ],
+        [
+          48,
+          17
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "kc1",
+      "budget": 50000,
+      "policy": "budget_aware",
+      "seed": 42,
+      "node": "da2d2fc8e588418da69c5c0c9847f272",
+      "original_selection": true,
+      "logged_score": 0.8649289099526066,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 26,
+      "correct": 365,
+      "accuracy": 0.8649289099526066,
+      "balanced_accuracy": 0.6181641887524241,
+      "positive_precision": 0.6538461538461539,
+      "positive_recall": 0.26153846153846155,
+      "positive_f1": 0.37362637362637363,
+      "confusion_matrix_negative_positive": [
+        [
+          348,
+          9
+        ],
+        [
+          48,
+          17
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "kc1",
+      "budget": 50000,
+      "policy": "equal_allocation",
+      "seed": 42,
+      "node": "a3e61158ac334d269194228dee690ca0",
+      "original_selection": true,
+      "logged_score": 0.8649,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 22,
+      "correct": 365,
+      "accuracy": 0.8649289099526066,
+      "balanced_accuracy": 0.6055806938159879,
+      "positive_precision": 0.6818181818181818,
+      "positive_recall": 0.23076923076923078,
+      "positive_f1": 0.3448275862068966,
+      "confusion_matrix_negative_positive": [
+        [
+          350,
+          7
+        ],
+        [
+          50,
+          15
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "kc1",
+      "budget": 50000,
+      "policy": "equal_allocation",
+      "seed": 42,
+      "node": "1767d7cd03bc4b7b8d82f9320d55d45f",
+      "original_selection": false,
+      "logged_score": 0.8389,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 51,
+      "correct": 354,
+      "accuracy": 0.8388625592417062,
+      "balanced_accuracy": 0.6468002585649645,
+      "positive_precision": 0.47058823529411764,
+      "positive_recall": 0.36923076923076925,
+      "positive_f1": 0.41379310344827586,
+      "confusion_matrix_negative_positive": [
+        [
+          330,
+          27
+        ],
+        [
+          41,
+          24
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "kc1",
+      "budget": 50000,
+      "policy": "fixed_schedule",
+      "seed": 42,
+      "node": "81ed816b327540d08889a9648ac32843",
+      "original_selection": true,
+      "logged_score": 0.8578,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 17,
+      "correct": 362,
+      "accuracy": 0.8578199052132701,
+      "balanced_accuracy": 0.5762120232708468,
+      "positive_precision": 0.6470588235294118,
+      "positive_recall": 0.16923076923076924,
+      "positive_f1": 0.2682926829268293,
+      "confusion_matrix_negative_positive": [
+        [
+          351,
+          6
+        ],
+        [
+          54,
+          11
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "kc1",
+      "budget": 50000,
+      "policy": "fixed_schedule",
+      "seed": 42,
+      "node": "88fe703784b74c67bac5472faa048c6b",
+      "original_selection": false,
+      "logged_score": 0.8365,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 50,
+      "correct": 353,
+      "accuracy": 0.8364928909952607,
+      "balanced_accuracy": 0.6391079508726568,
+      "positive_precision": 0.46,
+      "positive_recall": 0.35384615384615387,
+      "positive_f1": 0.4,
+      "confusion_matrix_negative_positive": [
+        [
+          330,
+          27
+        ],
+        [
+          42,
+          23
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "california_housing",
+      "budget": 100000,
+      "policy": "aide_capped",
+      "seed": 42,
+      "node": "237b7cdc73774be198f1d09792b58b7e",
+      "original_selection": true,
+      "logged_score": 0.40232,
+      "rows": 4128,
+      "rmse": 0.4023204538820914,
+      "units": "$100,000",
+      "band_rmse": [
+        0.2638202326572049,
+        0.2817437954540412,
+        0.31207629902764994,
+        0.6289217705753356
+      ],
+      "mean_band_rmse": 0.37164052442855794,
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "california_housing",
+      "budget": 100000,
+      "policy": "aide_capped",
+      "seed": 42,
+      "node": "237b7cdc73774be198f1d09792b58b7e",
+      "original_selection": true,
+      "logged_score": 0.40232,
+      "rows": 4128,
+      "rmse": 0.4023204538820914,
+      "units": "$100,000",
+      "band_rmse": [
+        0.2638202326572049,
+        0.2817437954540412,
+        0.31207629902764994,
+        0.6289217705753356
+      ],
+      "mean_band_rmse": 0.37164052442855794,
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "california_housing",
+      "budget": 100000,
+      "policy": "budget_aware",
+      "seed": 42,
+      "node": "dc39b3512102491a85fc9420caa8ef88",
+      "original_selection": true,
+      "logged_score": 0.41998,
+      "rows": 4128,
+      "rmse": 0.4199786770842782,
+      "units": "$100,000",
+      "band_rmse": [
+        0.26567674829880944,
+        0.2972402615247609,
+        0.32014704369512215,
+        0.6617396233058964
+      ],
+      "mean_band_rmse": 0.3862009192061472,
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "california_housing",
+      "budget": 100000,
+      "policy": "budget_aware",
+      "seed": 42,
+      "node": "dc39b3512102491a85fc9420caa8ef88",
+      "original_selection": true,
+      "logged_score": 0.41998,
+      "rows": 4128,
+      "rmse": 0.4199786770842782,
+      "units": "$100,000",
+      "band_rmse": [
+        0.26567674829880944,
+        0.2972402615247609,
+        0.32014704369512215,
+        0.6617396233058964
+      ],
+      "mean_band_rmse": 0.3862009192061472,
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "california_housing",
+      "budget": 100000,
+      "policy": "equal_allocation",
+      "seed": 42,
+      "node": "7f1035d8febe4857ad73e54fd4b8fc0c",
+      "original_selection": true,
+      "logged_score": 0.40597,
+      "rows": 4128,
+      "rmse": 0.4059711124860288,
+      "units": "$100,000",
+      "band_rmse": [
+        0.2516298552228911,
+        0.27016927680432323,
+        0.31619563051482225,
+        0.6457977814691768
+      ],
+      "mean_band_rmse": 0.37094813600280335,
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "california_housing",
+      "budget": 100000,
+      "policy": "equal_allocation",
+      "seed": 42,
+      "node": "7f1035d8febe4857ad73e54fd4b8fc0c",
+      "original_selection": true,
+      "logged_score": 0.40597,
+      "rows": 4128,
+      "rmse": 0.4059711124860288,
+      "units": "$100,000",
+      "band_rmse": [
+        0.2516298552228911,
+        0.27016927680432323,
+        0.31619563051482225,
+        0.6457977814691768
+      ],
+      "mean_band_rmse": 0.37094813600280335,
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "california_housing",
+      "budget": 100000,
+      "policy": "fixed_schedule",
+      "seed": 42,
+      "node": "a7269461594e47f8b784f9fbcffd75a7",
+      "original_selection": true,
+      "logged_score": 0.40315,
+      "rows": 4128,
+      "rmse": 0.403146852027509,
+      "units": "$100,000",
+      "band_rmse": [
+        0.27336161031341166,
+        0.2827078195047035,
+        0.3224777969871411,
+        0.6214552149948638
+      ],
+      "mean_band_rmse": 0.37500061045002997,
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "california_housing",
+      "budget": 100000,
+      "policy": "fixed_schedule",
+      "seed": 42,
+      "node": "a7269461594e47f8b784f9fbcffd75a7",
+      "original_selection": true,
+      "logged_score": 0.40315,
+      "rows": 4128,
+      "rmse": 0.403146852027509,
+      "units": "$100,000",
+      "band_rmse": [
+        0.27336161031341166,
+        0.2827078195047035,
+        0.3224777969871411,
+        0.6214552149948638
+      ],
+      "mean_band_rmse": 0.37500061045002997,
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "credit_g",
+      "budget": 100000,
+      "policy": "aide_capped",
+      "seed": 42,
+      "node": "685a6be801094b89bea2850bded4b907",
+      "original_selection": true,
+      "logged_score": 0.8,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 36,
+      "correct": 160,
+      "accuracy": 0.8,
+      "balanced_accuracy": 0.7047619047619047,
+      "positive_precision": 0.7777777777777778,
+      "positive_recall": 0.4666666666666667,
+      "positive_f1": 0.5833333333333334,
+      "confusion_matrix_negative_positive": [
+        [
+          132,
+          8
+        ],
+        [
+          32,
+          28
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "credit_g",
+      "budget": 100000,
+      "policy": "aide_capped",
+      "seed": 42,
+      "node": "685a6be801094b89bea2850bded4b907",
+      "original_selection": true,
+      "logged_score": 0.8,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 36,
+      "correct": 160,
+      "accuracy": 0.8,
+      "balanced_accuracy": 0.7047619047619047,
+      "positive_precision": 0.7777777777777778,
+      "positive_recall": 0.4666666666666667,
+      "positive_f1": 0.5833333333333334,
+      "confusion_matrix_negative_positive": [
+        [
+          132,
+          8
+        ],
+        [
+          32,
+          28
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "credit_g",
+      "budget": 100000,
+      "policy": "budget_aware",
+      "seed": 42,
+      "node": "cd7ebbf3852147cb8d72c3e7c847f75d",
+      "original_selection": true,
+      "logged_score": 0.82,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 34,
+      "correct": 164,
+      "accuracy": 0.82,
+      "balanced_accuracy": 0.7238095238095238,
+      "positive_precision": 0.8529411764705882,
+      "positive_recall": 0.48333333333333334,
+      "positive_f1": 0.6170212765957447,
+      "confusion_matrix_negative_positive": [
+        [
+          135,
+          5
+        ],
+        [
+          31,
+          29
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "credit_g",
+      "budget": 100000,
+      "policy": "budget_aware",
+      "seed": 42,
+      "node": "cd7ebbf3852147cb8d72c3e7c847f75d",
+      "original_selection": true,
+      "logged_score": 0.82,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 34,
+      "correct": 164,
+      "accuracy": 0.82,
+      "balanced_accuracy": 0.7238095238095238,
+      "positive_precision": 0.8529411764705882,
+      "positive_recall": 0.48333333333333334,
+      "positive_f1": 0.6170212765957447,
+      "confusion_matrix_negative_positive": [
+        [
+          135,
+          5
+        ],
+        [
+          31,
+          29
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "credit_g",
+      "budget": 100000,
+      "policy": "equal_allocation",
+      "seed": 42,
+      "node": "ff560fd57e524028baa5a615726b12d2",
+      "original_selection": true,
+      "logged_score": 0.805,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 33,
+      "correct": 161,
+      "accuracy": 0.805,
+      "balanced_accuracy": 0.7035714285714286,
+      "positive_precision": 0.8181818181818182,
+      "positive_recall": 0.45,
+      "positive_f1": 0.5806451612903226,
+      "confusion_matrix_negative_positive": [
+        [
+          134,
+          6
+        ],
+        [
+          33,
+          27
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "credit_g",
+      "budget": 100000,
+      "policy": "equal_allocation",
+      "seed": 42,
+      "node": "ff560fd57e524028baa5a615726b12d2",
+      "original_selection": true,
+      "logged_score": 0.805,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 33,
+      "correct": 161,
+      "accuracy": 0.805,
+      "balanced_accuracy": 0.7035714285714286,
+      "positive_precision": 0.8181818181818182,
+      "positive_recall": 0.45,
+      "positive_f1": 0.5806451612903226,
+      "confusion_matrix_negative_positive": [
+        [
+          134,
+          6
+        ],
+        [
+          33,
+          27
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "credit_g",
+      "budget": 100000,
+      "policy": "fixed_schedule",
+      "seed": 42,
+      "node": "de5903d340bb4b46a095d299077b1e99",
+      "original_selection": true,
+      "logged_score": 0.8,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 28,
+      "correct": 160,
+      "accuracy": 0.8,
+      "balanced_accuracy": 0.6857142857142857,
+      "positive_precision": 0.8571428571428571,
+      "positive_recall": 0.4,
+      "positive_f1": 0.5454545454545454,
+      "confusion_matrix_negative_positive": [
+        [
+          136,
+          4
+        ],
+        [
+          36,
+          24
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "credit_g",
+      "budget": 100000,
+      "policy": "fixed_schedule",
+      "seed": 42,
+      "node": "de5903d340bb4b46a095d299077b1e99",
+      "original_selection": true,
+      "logged_score": 0.8,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 28,
+      "correct": 160,
+      "accuracy": 0.8,
+      "balanced_accuracy": 0.6857142857142857,
+      "positive_precision": 0.8571428571428571,
+      "positive_recall": 0.4,
+      "positive_f1": 0.5454545454545454,
+      "confusion_matrix_negative_positive": [
+        [
+          136,
+          4
+        ],
+        [
+          36,
+          24
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "kc1",
+      "budget": 100000,
+      "policy": "aide_capped",
+      "seed": 42,
+      "node": "a8427ffe5cf043e6b0bf2ce6372da253",
+      "original_selection": true,
+      "logged_score": 0.8649,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 22,
+      "correct": 365,
+      "accuracy": 0.8649289099526066,
+      "balanced_accuracy": 0.6055806938159879,
+      "positive_precision": 0.6818181818181818,
+      "positive_recall": 0.23076923076923078,
+      "positive_f1": 0.3448275862068966,
+      "confusion_matrix_negative_positive": [
+        [
+          350,
+          7
+        ],
+        [
+          50,
+          15
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "kc1",
+      "budget": 100000,
+      "policy": "aide_capped",
+      "seed": 42,
+      "node": "dc315c8bc1844422b9d503841f26d6f8",
+      "original_selection": false,
+      "logged_score": 0.8555,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 30,
+      "correct": 361,
+      "accuracy": 0.8554502369668247,
+      "balanced_accuracy": 0.6125619478560655,
+      "positive_precision": 0.5666666666666667,
+      "positive_recall": 0.26153846153846155,
+      "positive_f1": 0.35789473684210527,
+      "confusion_matrix_negative_positive": [
+        [
+          344,
+          13
+        ],
+        [
+          48,
+          17
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "kc1",
+      "budget": 100000,
+      "policy": "budget_aware",
+      "seed": 42,
+      "node": "5dacf0666fc440b5b5ad0ec6f5095883",
+      "original_selection": true,
+      "logged_score": 0.86019,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 24,
+      "correct": 363,
+      "accuracy": 0.8601895734597157,
+      "balanced_accuracy": 0.6027795733678086,
+      "positive_precision": 0.625,
+      "positive_recall": 0.23076923076923078,
+      "positive_f1": 0.33707865168539325,
+      "confusion_matrix_negative_positive": [
+        [
+          348,
+          9
+        ],
+        [
+          50,
+          15
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "kc1",
+      "budget": 100000,
+      "policy": "budget_aware",
+      "seed": 42,
+      "node": "a13681ebf765439a8376489189ce9310",
+      "original_selection": false,
+      "logged_score": 0.8578199052132701,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 27,
+      "correct": 362,
+      "accuracy": 0.8578199052132701,
+      "balanced_accuracy": 0.6076707606119371,
+      "positive_precision": 0.5925925925925926,
+      "positive_recall": 0.24615384615384617,
+      "positive_f1": 0.34782608695652173,
+      "confusion_matrix_negative_positive": [
+        [
+          346,
+          11
+        ],
+        [
+          49,
+          16
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "kc1",
+      "budget": 100000,
+      "policy": "equal_allocation",
+      "seed": 42,
+      "node": "5421f310fa114020adfee17eff96209a",
+      "original_selection": true,
+      "logged_score": 0.8649,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 22,
+      "correct": 365,
+      "accuracy": 0.8649289099526066,
+      "balanced_accuracy": 0.6055806938159879,
+      "positive_precision": 0.6818181818181818,
+      "positive_recall": 0.23076923076923078,
+      "positive_f1": 0.3448275862068966,
+      "confusion_matrix_negative_positive": [
+        [
+          350,
+          7
+        ],
+        [
+          50,
+          15
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "kc1",
+      "budget": 100000,
+      "policy": "equal_allocation",
+      "seed": 42,
+      "node": "42419a203fc74d448723f39d1f18ff60",
+      "original_selection": false,
+      "logged_score": 0.8626,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 29,
+      "correct": 364,
+      "accuracy": 0.8625592417061612,
+      "balanced_accuracy": 0.6230553759965525,
+      "positive_precision": 0.6206896551724138,
+      "positive_recall": 0.27692307692307694,
+      "positive_f1": 0.3829787234042553,
+      "confusion_matrix_negative_positive": [
+        [
+          346,
+          11
+        ],
+        [
+          47,
+          18
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "kc1",
+      "budget": 100000,
+      "policy": "fixed_schedule",
+      "seed": 42,
+      "node": "74853b7212c44bcca2984c43e14d5ff3",
+      "original_selection": true,
+      "logged_score": 0.8649,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 22,
+      "correct": 365,
+      "accuracy": 0.8649289099526066,
+      "balanced_accuracy": 0.6055806938159879,
+      "positive_precision": 0.6818181818181818,
+      "positive_recall": 0.23076923076923078,
+      "positive_f1": 0.3448275862068966,
+      "confusion_matrix_negative_positive": [
+        [
+          350,
+          7
+        ],
+        [
+          50,
+          15
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "kc1",
+      "budget": 100000,
+      "policy": "fixed_schedule",
+      "seed": 42,
+      "node": "fa5d468b5afa45f8a7beb00be4197f0d",
+      "original_selection": false,
+      "logged_score": 0.8602,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 30,
+      "correct": 363,
+      "accuracy": 0.8601895734597157,
+      "balanced_accuracy": 0.6216548157724628,
+      "positive_precision": 0.6,
+      "positive_recall": 0.27692307692307694,
+      "positive_f1": 0.37894736842105264,
+      "confusion_matrix_negative_positive": [
+        [
+          345,
+          12
+        ],
+        [
+          47,
+          18
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "california_housing",
+      "budget": 50000,
+      "policy": "three_state_feedback",
+      "seed": 42,
+      "node": "b955564cb3aa490f900328dcd2e59d9f",
+      "original_selection": true,
+      "logged_score": 0.44033,
+      "rows": 4128,
+      "rmse": 0.44032901416232456,
+      "units": "$100,000",
+      "band_rmse": [
+        0.3043362471340877,
+        0.30463688971425334,
+        0.3476212477014284,
+        0.6803783093326706
+      ],
+      "mean_band_rmse": 0.40924317347061,
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "california_housing",
+      "budget": 50000,
+      "policy": "three_state_feedback",
+      "seed": 42,
+      "node": "b955564cb3aa490f900328dcd2e59d9f",
+      "original_selection": true,
+      "logged_score": 0.44033,
+      "rows": 4128,
+      "rmse": 0.44032901416232456,
+      "units": "$100,000",
+      "band_rmse": [
+        0.3043362471340877,
+        0.30463688971425334,
+        0.3476212477014284,
+        0.6803783093326706
+      ],
+      "mean_band_rmse": 0.40924317347061,
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "credit_g",
+      "budget": 50000,
+      "policy": "three_state_feedback",
+      "seed": 42,
+      "node": "3affb5f549a3408f98d12e5679d310f2",
+      "original_selection": true,
+      "logged_score": 0.805,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 39,
+      "correct": 161,
+      "accuracy": 0.805,
+      "balanced_accuracy": 0.7178571428571429,
+      "positive_precision": 0.7692307692307693,
+      "positive_recall": 0.5,
+      "positive_f1": 0.6060606060606061,
+      "confusion_matrix_negative_positive": [
+        [
+          131,
+          9
+        ],
+        [
+          30,
+          30
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "credit_g",
+      "budget": 50000,
+      "policy": "three_state_feedback",
+      "seed": 42,
+      "node": "3affb5f549a3408f98d12e5679d310f2",
+      "original_selection": true,
+      "logged_score": 0.805,
+      "rows": 200,
+      "positive_label": "bad",
+      "positives": 60,
+      "predicted_positives": 39,
+      "correct": 161,
+      "accuracy": 0.805,
+      "balanced_accuracy": 0.7178571428571429,
+      "positive_precision": 0.7692307692307693,
+      "positive_recall": 0.5,
+      "positive_f1": 0.6060606060606061,
+      "confusion_matrix_negative_positive": [
+        [
+          131,
+          9
+        ],
+        [
+          30,
+          30
+        ]
+      ],
+      "status": "scored"
+    }
+  },
+  {
+    "original": {
+      "dataset": "kc1",
+      "budget": 50000,
+      "policy": "three_state_feedback",
+      "seed": 42,
+      "node": "04e6e39f8e694939976a83d4809fccf8",
+      "original_selection": true,
+      "logged_score": 0.862559,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 27,
+      "correct": 364,
+      "accuracy": 0.8625592417061612,
+      "balanced_accuracy": 0.6167636285283344,
+      "positive_precision": 0.6296296296296297,
+      "positive_recall": 0.26153846153846155,
+      "positive_f1": 0.3695652173913043,
+      "confusion_matrix_negative_positive": [
+        [
+          347,
+          10
+        ],
+        [
+          48,
+          17
+        ]
+      ],
+      "status": "scored"
+    },
+    "new": {
+      "dataset": "kc1",
+      "budget": 50000,
+      "policy": "three_state_feedback",
+      "seed": 42,
+      "node": "04e6e39f8e694939976a83d4809fccf8",
+      "original_selection": true,
+      "logged_score": 0.862559,
+      "rows": 422,
+      "positive_label": true,
+      "positives": 65,
+      "predicted_positives": 27,
+      "correct": 364,
+      "accuracy": 0.8625592417061612,
+      "balanced_accuracy": 0.6167636285283344,
+      "positive_precision": 0.6296296296296297,
+      "positive_recall": 0.26153846153846155,
+      "positive_f1": 0.3695652173913043,
+      "confusion_matrix_negative_positive": [
+        [
+          347,
+          10
+        ],
+        [
+          48,
+          17
+        ]
+      ],
+      "status": "scored"
+    }
+  }
+]

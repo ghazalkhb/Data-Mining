@@ -1,0 +1,34 @@
+{
+  "baseline": "equal_allocation",
+  "task": "credit_g",
+  "role": "evaluation",
+  "seed": 42,
+  "status": "iteration_limit",
+  "error": null,
+  "metric": "accuracy",
+  "maximize": true,
+  "best_validation_metric": 0.805,
+  "completed_iterations": 10,
+  "attempted_iterations": 10,
+  "tokens_used": 74538,
+  "total_tokens": 100000,
+  "usage_exact": true,
+  "within_budget": true,
+  "experiment": {
+    "total_tokens": 100000,
+    "iterations": 10,
+    "model": "claude-sonnet-5-5",
+    "provider": "anthropic",
+    "output_limit": 4096,
+    "timeout": 300,
+    "search": {
+      "num_drafts": 5,
+      "debug_prob": 0.5,
+      "max_debug_depth": 3
+    }
+  },
+  "weights": null,
+  "upstream_commit": "ad73d227af481bea3de06f884f41b2993dd6453a",
+  "source_sha256": "768be84ef749110d5fcac109a6541f2df190e8c6987e1dc432c0a4f29d0642f5",
+  "split_manifest_sha256": "781248bc283792e229e6b9dbafad11eb89984d9978e0b4f3e9895c60b9f9a4db"
+}

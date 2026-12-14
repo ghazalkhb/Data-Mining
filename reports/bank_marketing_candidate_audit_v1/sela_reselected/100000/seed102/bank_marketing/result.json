@@ -1,0 +1,34 @@
+{
+  "task": "bank_marketing",
+  "status": "error",
+  "error": "IndexError: list index out of range",
+  "admission": {
+    "sela_task_seed": true,
+    "within_50k": true,
+    "usage_exact": true,
+    "ledger_reconciles": true,
+    "train_split_frozen": true,
+    "dev_split_frozen": true,
+    "test_never_given": true
+  },
+  "finished_simulations": 2,
+  "selected_node": "0",
+  "agent_tokens": 75418,
+  "api_calls": 17,
+  "saved_validation_metric": 0.9015537751881525,
+  "metrics": {
+    "validation": {
+      "accuracy": 0.8765477057538238,
+      "balanced_accuracy": 0.7385171470352374,
+      "positive_recall": 0.5603448275862069
+    },
+    "test": {
+      "accuracy": 0.8821315853362467,
+      "balanced_accuracy": 0.7510713948771168,
+      "positive_recall": 0.5818965517241379
+    }
+  },
+  "replay_errors": [],
+  "dev_replay_matches_search": true,
+  "scoring": "completed"
+}

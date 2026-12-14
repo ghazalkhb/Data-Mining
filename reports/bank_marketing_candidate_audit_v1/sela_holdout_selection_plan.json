@@ -1,0 +1,33 @@
+[
+  {
+    "original": {
+      "budget": 100000,
+      "policy": "sela",
+      "seed": 102,
+      "node": "0",
+      "stage": "simulation",
+      "logged_accuracy": 0.9015537751881525,
+      "original_selection": true,
+      "accuracy": 0.9015537751881525,
+      "balanced_accuracy": 0.6166636692768527,
+      "positive_recall": 0.24892241379310345,
+      "status": "scored",
+      "disagreement_with_selected": 0.0
+    },
+    "balanced_accuracy_choice": {
+      "budget": 100000,
+      "policy": "sela",
+      "seed": 102,
+      "node": "0-0",
+      "stage": "simulation",
+      "logged_accuracy": 0.8765477057538238,
+      "original_selection": false,
+      "accuracy": 0.8765477057538238,
+      "balanced_accuracy": 0.7385171470352374,
+      "positive_recall": 0.5603448275862069,
+      "status": "scored",
+      "disagreement_with_selected": 0.09516873027433843
+    },
+    "gain_validation_balanced_accuracy": 0.12185347775838473
+  }
+]
