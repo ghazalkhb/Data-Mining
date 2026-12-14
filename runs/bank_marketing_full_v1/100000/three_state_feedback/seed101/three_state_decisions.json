@@ -1,0 +1,210 @@
+[
+  {
+    "iteration": 0,
+    "previous_outcomes": [],
+    "absorbed_scores": [],
+    "multiplier": "1",
+    "reason": "no evidence yet",
+    "fair_share": 10000.0,
+    "released": 10000,
+    "cumulative_ceiling": 10000
+  },
+  {
+    "iteration": 1,
+    "previous_outcomes": [
+      "improved"
+    ],
+    "absorbed_scores": [
+      null
+    ],
+    "multiplier": "3/2",
+    "reason": "previous counted attempt improved the best validation score",
+    "fair_share": 10000.0,
+    "released": 15000,
+    "cumulative_ceiling": 25000
+  },
+  {
+    "iteration": 2,
+    "previous_outcomes": [
+      "improved",
+      "missed"
+    ],
+    "absorbed_scores": [
+      null,
+      null
+    ],
+    "multiplier": "1",
+    "reason": "single counted attempt without improvement",
+    "fair_share": 9375.0,
+    "released": 9375,
+    "cumulative_ceiling": 34375
+  },
+  {
+    "iteration": 3,
+    "previous_outcomes": [
+      "improved",
+      "missed",
+      "improved"
+    ],
+    "absorbed_scores": [
+      null,
+      null,
+      null
+    ],
+    "multiplier": "3/2",
+    "reason": "previous counted attempt improved the best validation score",
+    "fair_share": 9375.0,
+    "released": 14062,
+    "cumulative_ceiling": 48437
+  },
+  {
+    "iteration": 4,
+    "previous_outcomes": [
+      "improved",
+      "missed",
+      "improved",
+      "improved"
+    ],
+    "absorbed_scores": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "multiplier": "3/2",
+    "reason": "previous counted attempt improved the best validation score",
+    "fair_share": 8593.833333333334,
+    "released": 12890,
+    "cumulative_ceiling": 61327
+  },
+  {
+    "iteration": 5,
+    "previous_outcomes": [
+      "improved",
+      "missed",
+      "improved",
+      "improved",
+      "missed"
+    ],
+    "absorbed_scores": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "multiplier": "1",
+    "reason": "single counted attempt without improvement",
+    "fair_share": 7734.6,
+    "released": 7734,
+    "cumulative_ceiling": 69061
+  },
+  {
+    "iteration": 6,
+    "previous_outcomes": [
+      "improved",
+      "missed",
+      "improved",
+      "improved",
+      "missed",
+      "improved"
+    ],
+    "absorbed_scores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "multiplier": "3/2",
+    "reason": "previous counted attempt improved the best validation score",
+    "fair_share": 7734.75,
+    "released": 11602,
+    "cumulative_ceiling": 80663
+  },
+  {
+    "iteration": 7,
+    "previous_outcomes": [
+      "improved",
+      "missed",
+      "improved",
+      "improved",
+      "missed",
+      "improved",
+      "missed"
+    ],
+    "absorbed_scores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "multiplier": "1",
+    "reason": "single counted attempt without improvement",
+    "fair_share": 6445.666666666667,
+    "released": 6445,
+    "cumulative_ceiling": 87108
+  },
+  {
+    "iteration": 8,
+    "previous_outcomes": [
+      "improved",
+      "missed",
+      "improved",
+      "improved",
+      "missed",
+      "improved",
+      "missed",
+      "improved"
+    ],
+    "absorbed_scores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "multiplier": "3/2",
+    "reason": "previous counted attempt improved the best validation score",
+    "fair_share": 6446.0,
+    "released": 9669,
+    "cumulative_ceiling": 96777
+  },
+  {
+    "iteration": 9,
+    "previous_outcomes": [
+      "improved",
+      "missed",
+      "improved",
+      "improved",
+      "missed",
+      "improved",
+      "missed",
+      "improved",
+      "missed"
+    ],
+    "absorbed_scores": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "multiplier": "1",
+    "reason": "single counted attempt without improvement",
+    "fair_share": 3223.0,
+    "released": 3223,
+    "cumulative_ceiling": 100000
+  }
+]

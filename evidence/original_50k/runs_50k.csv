@@ -1,0 +1,13 @@
+policy,dataset,seed,budget_tokens,tokens_spent,completed_attempts,started_attempts,held_out_metric,held_out_score,evidence
+aide_capped,california_housing,42,50000,49955,7,8,rmse,0.4163691387327497,run logs and scoring record
+aide_capped,credit_g,42,50000,48020,6,7,accuracy,0.72,run logs and scoring record
+aide_capped,kc1,42,50000,48734,7,8,accuracy,0.8625592417061612,run logs and scoring record
+feedback_heuristic,california_housing,42,50000,48253,3,10,rmse,0.42546880530669573,scoring record
+feedback_heuristic,credit_g,42,50000,48314,3,10,accuracy,0.755,scoring record
+feedback_heuristic,kc1,42,50000,47933,3,10,accuracy,0.8554502369668247,scoring record
+three_state_feedback,california_housing,42,50000,48908,3,10,rmse,0.4392443657535682,run logs and scoring record
+three_state_feedback,credit_g,42,50000,49372,4,10,accuracy,0.705,run logs and scoring record
+three_state_feedback,kc1,42,50000,50000,3,10,accuracy,0.8720379146919431,run logs and scoring record
+gated_feedback,california_housing,42,50000,49811,6,10,rmse,0.4014650835447477,scoring record
+gated_feedback,credit_g,42,50000,48299,7,10,accuracy,0.745,scoring record
+gated_feedback,kc1,42,50000,50000,6,10,accuracy,0.8554502369668247,scoring record

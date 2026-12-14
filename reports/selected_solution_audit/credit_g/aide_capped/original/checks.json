@@ -1,0 +1,33 @@
+{
+  "task": "credit_g",
+  "csv_reads": [
+    "/private/var/folders/pv/lhln_lbd3qq1yl11njvfmj6c0000gn/T/solution-audit-sccj0job/input/train.csv",
+    "/private/var/folders/pv/lhln_lbd3qq1yl11njvfmj6c0000gn/T/solution-audit-sccj0job/input/validation.csv"
+  ],
+  "test_existence_checks": [],
+  "blocked_accesses": [],
+  "prediction_shape": [
+    200
+  ],
+  "one_dimensional": true,
+  "independent_validation_metric": 0.775,
+  "valid_predictions": true,
+  "correct_predictions": 155,
+  "prediction_ignores_supplied_target": {
+    "passed": true
+  },
+  "row_order_and_index": {
+    "passed": true
+  },
+  "single_row_batch": {
+    "passed": true
+  },
+  "missing_values": {
+    "passed": true
+  },
+  "unseen_categories": {
+    "passed": true
+  },
+  "execution_passed": true,
+  "seconds": 1.1035793339833617
+}

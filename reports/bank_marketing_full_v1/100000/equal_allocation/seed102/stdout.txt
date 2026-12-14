@@ -1,0 +1,3 @@
+Best params: {'clf__min_samples_leaf': 20, 'clf__max_leaf_nodes': 15, 'clf__max_iter': 300, 'clf__learning_rate': 0.03, 'clf__l2_regularization': 5.0}
+CV accuracy: 0.8996844159415104
+Validation accuracy: 0.9025248846807478

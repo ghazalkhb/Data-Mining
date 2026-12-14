@@ -1,0 +1,59 @@
+[
+  {
+    "iteration": 0,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 5874
+  },
+  {
+    "iteration": 1,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 6582
+  },
+  {
+    "iteration": 2,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 6953
+  },
+  {
+    "iteration": 3,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 6954
+  },
+  {
+    "iteration": 4,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 7532
+  },
+  {
+    "iteration": 5,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 8496
+  },
+  {
+    "iteration": 6,
+    "cumulative_allowance": 50000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.preprocessing import OrdinalEncoder\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.metrics import accuracy_score\nimport os\n\nos.makedirs(\"./working\", exist_ok=True)\n\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nTARGET = \"y\"\ncat_cols = [\n    \"contact\",\n    \"day_of_week\",\n    \"default\",\n    \"education\",\n    \"housing\",\n    \"loan\",\n    \"marital\",\n    \"poutcome\",\n]\nif \"job\" in train.columns:\n    cat_cols.append(\"job\")\nnum_cols = [\n    \"age\",\n    \"campaign\",\n    \"cons.conf.idx\",\n    \"cons.price.idx\",\n    \"emp.var.rate\",\n    \"euribor3m\",\n    \"nr.employed\",\n    \"pdays\",\n    \"previous\",\n    \"not_contacted\",\n    \"was_contacted\",\n    \"euri_x_emp\",\n]\n\n\ndef add_features(df):\n    df = df.copy()\n    df[\"not_contacted\"] = (df[\"pdays\"] == 999).astype(int)\n    df[\"was_contacted\"] = (df[\"previous\"] > 0).astype(int)\n    df[\"euri_x_emp\"] = df[\"euribor3m\"] * df[\"nr.employed\"]\n    return df\n\n\nX_train = add_features(train.drop(columns=[TARGET]))\ny_train = (train[TARGET] == \"yes\").astype(int).values\nX_val = add_features(val.drop(columns=[TARGET]))\ny_val = (val[TARGET] == \"yes\").astype(int).values\n\npre = ColumnTransformer(\n    [\n        (\n            \"cat\",\n            Pipeline(\n                [\n                    (\"imp\", SimpleImputer(strategy=\"most_frequent\")),\n                    (\n                        \"enc\",\n                        OrdinalEncoder(\n                            handle_unknown=\"use_encoded_value\", unknown_value=-1\n                        ),\n                    ),\n                ]\n            ),\n            cat_cols,\n        ),\n        (\"num\", SimpleImputer(strategy=\"median\"), num_cols),\n    ]\n)\n\nmodel = Pipeline(\n    [\n        (\"pre\", pre),\n        (\n            \"clf\",\n            RandomForestClassifier(\n                n_estimators=300,\n                min_samples_leaf=5,\n                max_features=0.5,\n                n_jobs=-1,\n                random_state=101,\n            ),\n        ),\n    ]\n)\nmodel.fit(X_train, y_train)\n\nLABELS = np.array([\"no\", \"yes\"])\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a DataFrame X of raw feature columns.\n\n    X: pandas DataFrame with the same feature columns as train.csv (without y).\n    Returns a 1-D numpy array of string labels.\n    \"\"\"\n    Xf = add_features(X.drop(columns=[TARGET], errors=\"ignore\"))\n    return LABELS[model.predict(Xf)]\n\n\npreds = predict(val.drop(columns=[TARGET]))\nacc = accuracy_score(val[TARGET].values, preds)\npd.DataFrame({\"pred\": preds}).to_csv(\"./working/val_predictions.csv\", index=False)\nprint(f\"Validation accuracy: {acc:.5f}\")\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.89900",
+          "\n",
+          "Execution time: a second seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 1.0036442279815674,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 5788
+  }
+]

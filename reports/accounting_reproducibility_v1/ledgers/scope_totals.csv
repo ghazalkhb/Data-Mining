@@ -1,0 +1,4 @@
+experiment_root,physical_attempt_directories,result_files,ledgers,eligible_scored_results,recorded_generation_calls,known_usage_tokens,unknown_usage_calls,unknown_usage_reserved_tokens,ledger_accounted_tokens
+all_baselines,1,1,1,0,2,3561,1,5963,9524
+all_baselines_anthropic_50k,1,1,1,0,3,7227,1,2773,10000
+all_baselines_anthropic_50k_v2,72,69,71,66,937,3224718,1,2273,3226991

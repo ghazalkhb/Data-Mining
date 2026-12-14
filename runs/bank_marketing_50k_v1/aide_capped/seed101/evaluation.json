@@ -1,0 +1,12 @@
+{
+  "status": "budget_exhausted",
+  "tokens_used": 45437,
+  "completed_iterations": 6,
+  "attempted_iterations": 7,
+  "best_validation_metric": 0.9017,
+  "policy": "aide_capped",
+  "seed": 101,
+  "accuracy": 0.9026462733673222,
+  "balanced_accuracy": 0.6144569024482287,
+  "scoring": "completed"
+}

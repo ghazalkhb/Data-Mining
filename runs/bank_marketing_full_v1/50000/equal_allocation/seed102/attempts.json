@@ -1,0 +1,528 @@
+[
+  {
+    "iteration": 0,
+    "cumulative_allowance": 5000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import HistGradientBoostingClassifier\nfrom sklearn.preprocessing import OrdinalEncoder\nfrom sklearn.metrics import accuracy_score\n\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\nos.makedirs(\"./working\", exist_ok=True)\n\ntarget = \"y\"\nfeature_cols = [c for c in train.columns if c != target]\ncat_cols = [\n    c\n    for c in feature_cols\n    if train[c].dtype == object or str(train[c].dtype).startswith(\"str\")\n]\nnum_cols = [c for c in feature_cols if c not in cat_cols]\n\nencoder = OrdinalEncoder(handle_unknown=\"use_encoded_value\", unknown_value=-1)\nencoder.fit(train[cat_cols].astype(str))\n\n\ndef _prep(X):\n    X = X.copy()\n    for c in feature_cols:\n        if c not in X.columns:\n            X[c] = np.nan\n    cats = encoder.transform(X[cat_cols].fillna(\"unknown\").astype(str))\n    nums = X[num_cols].apply(pd.to_numeric, errors=\"coerce\").copy()\n    nums[\"pdays_never\"] = (nums[\"pdays\"] == 999).astype(int)\n    nums[\"campaign_cap\"] = nums[\"campaign\"].clip(upper=10)\n    out = np.hstack([nums.values.astype(float), cats.astype(float)])\n    return out\n\n\nn_num = len(num_cols) + 2\ncat_mask = [False] * n_num + [True] * len(cat_cols)\n\n\n# Note: unknown categories encoded as -1 are treated as missing by HGB for categorical features\ndef _prep_model(X):\n    A = _prep(X)\n    A[:, n_num:][A[:, n_num:] < 0] = np.nan\n    return A\n\n\nX_train = _prep_model(train[feature_cols])\ny_train = (train[target] == \"yes\").astype(int).values\n\nmodel = HistGradientBoostingClassifier(\n    learning_rate=0.05,\n    max_iter=300,\n    max_leaf_nodes=15,\n    min_samples_leaf=40,\n    l2_regularization=1.0,\n    categorical_features=cat_mask,\n    early_stopping=True,\n    validation_fraction=0.1,\n    random_state=102,\n)\nmodel.fit(X_train, y_train)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a pandas DataFrame X of feature columns.\"\"\"\n    p = model.predict(_prep_model(X))\n    return np.where(p == 1, \"yes\", \"no\")\n\n\npreds = predict(val[feature_cols])\nacc = accuracy_score(val[target], preds)\nprint(f\"Validation accuracy: {acc:.5f}\")\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.90058",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.4263021945953369,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 3431
+  },
+  {
+    "iteration": 1,
+    "cumulative_allowance": 10000,
+    "status": "completed",
+    "tokens_used": 5568
+  },
+  {
+    "iteration": 2,
+    "cumulative_allowance": 15000,
+    "status": "allowance_exhausted",
+    "reason": "allowance-limited response incomplete; usage was charged",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\nRS = 102\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\n\ndef add_features(X):\n    X = X.copy()\n    X[\"pdays_contacted\"] = (X[\"pdays\"] != 999).astype(int)\n    X[\"pdays\"] = np.where(X[\"pdays\"] == 999, 0, X[\"pdays\"])\n    X[\"log_campaign\"] = np.log1p(X[\"campaign\"])\n    X[\"log_age\"] = np.log(X[\"age\"].clip(lower=1))\n    return X\n\n\ntarget = \"y\"\nfeat_cols = [c for c in train.columns if c != target]\nlabel_map = {\"no\": 0, \"yes\": 1}\ninv_map = {0: \"no\", 1: \"yes\"}\n\nXtr = add_features(train[feat_cols])\nytr = train[target].map(label_map).values\nXva = add_features(val[feat_cols])\nyva = val[target].map(label_map).values\n\ncat_cols = [\n    c\n    for c in Xtr.columns\n    if Xtr[c].dtype == object or str(Xtr[c].dtype).startswith(\"str\")\n]\nnum_cols = [c for c in Xtr.columns if c not in cat_cols]\n\npre = ColumnTransformer(\n    [\n        (\n            \"num\",\n            Pipeline(\n                [(\"imp\", SimpleImputer(strategy=\"median\")), (\"sc\", StandardScaler())]\n            ),\n            num_cols,\n        ),\n        (\n            \"cat\",\n            Pipeline(\n                [\n                    (\"imp\", SimpleImputer(strategy=\"most_frequent\")),\n                    (\"oh\", OneHotEncoder(handle_unknown=\"ignore\")),\n                ]\n            ),\n            cat_cols,\n        ),\n    ]\n)\n\nmodel = Pipeline(\n    [\n        (\"pre\", pre),\n        (\"clf\", LogisticRegression(C=1.0, max_iter=2000, random_state=RS)),\n    ]\n)\nmodel.fit(Xtr, ytr)\n\n\ndef predict(X):\n    \"\"\"X: pandas DataFrame of feature columns (no 'y'). Returns 1-D array of 'no'/'yes' labels.\"\"\"\n    X = add_features(X[feat_cols])\n    preds = model.predict(X)\n    return np.array([inv_map[int(p)] for p in preds])\n\n\nval_pred = predict(val[feat_cols])\nacc = accuracy_score(val[target].values, val_pred)\nprint(f\"Validation accuracy: {acc:.4f}\")\n\nos.makedirs(\"./working\", exist_ok=True)\nif os.path.exists(\"./input/test.csv\"):\n    test = pd.read_csv(\"./input/test.csv\")\n    pd.DataFrame({\"y\": predict(test)}).to_csv(\"./working/submission.csv\", index=False)\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.8996",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.1832597255706787,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 6001
+  },
+  {
+    "iteration": 3,
+    "cumulative_allowance": 20000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\nRANDOM_STATE = 102\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nTARGET = \"y\"\ncat_cols = [\n    \"contact\",\n    \"day_of_week\",\n    \"default\",\n    \"education\",\n    \"housing\",\n    \"loan\",\n    \"marital\",\n    \"poutcome\",\n]\nnum_cols = [\n    \"age\",\n    \"campaign\",\n    \"cons.conf.idx\",\n    \"cons.price.idx\",\n    \"emp.var.rate\",\n    \"euribor3m\",\n    \"nr.employed\",\n    \"pdays\",\n    \"previous\",\n    \"pdays_contacted\",\n    \"prev_flag\",\n    \"log_campaign\",\n]\n\n\ndef add_features(X):\n    X = X.copy()\n    X[\"pdays_contacted\"] = (X[\"pdays\"] != 999).astype(int)\n    X[\"pdays\"] = X[\"pdays\"].where(X[\"pdays\"] != 999, 30)\n    X[\"prev_flag\"] = (X[\"previous\"] > 0).astype(int)\n    X[\"log_campaign\"] = np.log1p(X[\"campaign\"].clip(lower=0))\n    return X\n\n\nfeature_cols = [c for c in train.columns if c != TARGET]\nX_train = add_features(train[feature_cols])\nX_val = add_features(val[feature_cols])\ny_train = (train[TARGET] == \"yes\").astype(int).values\ny_val = (val[TARGET] == \"yes\").astype(int).values\n\npre = ColumnTransformer(\n    [\n        (\n            \"num\",\n            Pipeline(\n                [(\"imp\", SimpleImputer(strategy=\"median\")), (\"sc\", StandardScaler())]\n            ),\n            num_cols,\n        ),\n        (\n            \"cat\",\n            Pipeline(\n                [\n                    (\"imp\", SimpleImputer(strategy=\"most_frequent\")),\n                    (\"oh\", OneHotEncoder(handle_unknown=\"ignore\")),\n                ]\n            ),\n            cat_cols,\n        ),\n    ]\n)\n\nmodel = Pipeline(\n    [\n        (\"pre\", pre),\n        (\"clf\", LogisticRegression(C=0.5, max_iter=2000, random_state=RANDOM_STATE)),\n    ]\n)\nmodel.fit(X_train, y_train)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a pandas DataFrame of raw feature columns.\"\"\"\n    X = add_features(X[feature_cols])\n    pred = model.predict(X)\n    return np.where(pred == 1, \"yes\", \"no\")\n\n\nval_pred = predict(val[feature_cols])\nacc = accuracy_score(val[TARGET].values, val_pred)\nprint(f\"Validation accuracy: {acc:.4f}\")\n\nif os.path.exists(\"./input/test.csv\"):\n    test = pd.read_csv(\"./input/test.csv\")\n    os.makedirs(\"./working\", exist_ok=True)\n    pd.DataFrame({\"y\": predict(test)}).to_csv(\"./working/submission.csv\", index=False)\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.8990",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.19208908081054688,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 3920
+  },
+  {
+    "iteration": 4,
+    "cumulative_allowance": 25000,
+    "status": "allowance_exhausted",
+    "reason": "allowance-limited response incomplete; usage was charged",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\nRS = 102\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nTARGET = \"y\"\ncat_cols = [\n    c\n    for c in train.columns\n    if c != TARGET\n    and train[c].dtype == object\n    or (c != TARGET and str(train[c].dtype) in (\"str\", \"string\", \"category\"))\n]\nnum_cols = [c for c in train.columns if c != TARGET and c not in cat_cols]\nnum_cols = num_cols + [\"pdays_contacted\", \"log_campaign\"]\n\n\ndef add_features(X):\n    X = X.copy()\n    X[\"pdays_contacted\"] = (X[\"pdays\"] != 999).astype(int)\n    X[\"log_campaign\"] = np.log1p(X[\"campaign\"].astype(float))\n    return X\n\n\ndef make_X(df):\n    return add_features(df.drop(columns=[TARGET], errors=\"ignore\"))\n\n\npre = ColumnTransformer(\n    [\n        (\n            \"num\",\n            Pipeline(\n                [(\"imp\", SimpleImputer(strategy=\"median\")), (\"sc\", StandardScaler())]\n            ),\n            num_cols,\n        ),\n        (\n            \"cat\",\n            Pipeline(\n                [\n                    (\"imp\", SimpleImputer(strategy=\"most_frequent\")),\n                    (\"oh\", OneHotEncoder(handle_unknown=\"ignore\")),\n                ]\n            ),\n            cat_cols,\n        ),\n    ]\n)\n\nmodel = Pipeline(\n    [\n        (\"pre\", pre),\n        (\"clf\", LogisticRegression(C=0.5, max_iter=2000, random_state=RS)),\n    ]\n)\n\nX_train = make_X(train)\ny_train = (train[TARGET] == \"yes\").astype(int)\nmodel.fit(X_train, y_train)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a pandas DataFrame of feature columns\n    (same columns as train.csv without 'y'). Returns a 1-D numpy array.\"\"\"\n    p = model.predict(add_features(X))\n    return np.where(p == 1, \"yes\", \"no\")\n\n\nval_pred = predict(val.drop(columns=[TARGET]))\nacc = accuracy_score(val[TARGET], val_pred)\nprint(f\"Validation accuracy: {acc:.4f}\")\n\nos.makedirs(\"./working\", exist_ok=True)\nif os.path.exists(\"./input/test.csv\"):\n    test = pd.read_csv(\"./input/test.csv\")\n    pd.DataFrame({\"y\": predict(test.drop(columns=[TARGET], errors=\"ignore\"))}).to_csv(\n        \"./working/submission.csv\", index=False\n    )\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.8994",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.19350504875183105,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 6080
+  },
+  {
+    "iteration": 5,
+    "cumulative_allowance": 30000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\nRANDOM_STATE = 102\n\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nTARGET = \"y\"\nCAT_COLS = [\n    \"contact\",\n    \"day_of_week\",\n    \"default\",\n    \"education\",\n    \"housing\",\n    \"loan\",\n    \"marital\",\n    \"poutcome\",\n]\n\n\ndef add_features(X):\n    \"\"\"Add engineered features to a copy of the feature DataFrame.\"\"\"\n    X = X.copy()\n    X[\"pdays_contacted\"] = (X[\"pdays\"] != 999).astype(int)\n    X[\"pdays\"] = X[\"pdays\"].where(X[\"pdays\"] != 999, 0)\n    X[\"log_campaign\"] = np.log1p(X[\"campaign\"])\n    X[\"prev_flag\"] = (X[\"previous\"] > 0).astype(int)\n    X[\"age_sq\"] = X[\"age\"] ** 2 / 100.0\n    return X\n\n\nX_train = add_features(train.drop(columns=[TARGET]))\ny_train = (train[TARGET] == \"yes\").astype(int).values\nX_val = add_features(val.drop(columns=[TARGET]))\ny_val = (val[TARGET] == \"yes\").astype(int).values\n\nNUM_COLS = [c for c in X_train.columns if c not in CAT_COLS]\n\npre = ColumnTransformer(\n    [\n        (\n            \"num\",\n            Pipeline(\n                [(\"imp\", SimpleImputer(strategy=\"median\")), (\"sc\", StandardScaler())]\n            ),\n            NUM_COLS,\n        ),\n        (\n            \"cat\",\n            Pipeline(\n                [\n                    (\"imp\", SimpleImputer(strategy=\"constant\", fill_value=\"missing\")),\n                    (\"oh\", OneHotEncoder(handle_unknown=\"ignore\")),\n                ]\n            ),\n            CAT_COLS,\n        ),\n    ]\n)\n\nmodel = Pipeline(\n    [\n        (\"pre\", pre),\n        (\"clf\", LogisticRegression(C=0.5, max_iter=2000, random_state=RANDOM_STATE)),\n    ]\n)\nmodel.fit(X_train, y_train)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a DataFrame of raw feature columns\n    (same columns as train.csv without 'y'). Returns a 1-D numpy array.\"\"\"\n    Xf = add_features(X)\n    preds = model.predict(Xf[X_train.columns])\n    return np.where(preds == 1, \"yes\", \"no\")\n\n\nval_pred = predict(val.drop(columns=[TARGET]))\nacc = accuracy_score(val[TARGET].values, val_pred)\nprint(f\"Validation accuracy: {acc:.4f}\")\n\nos.makedirs(\"./working\", exist_ok=True)\npd.DataFrame({\"y\": val_pred}).to_csv(\"./working/val_predictions.csv\", index=False)\n",
+      "execution": {
+        "term_out": [
+          "Traceback (most recent call last):\n  File \"runfile.py\", line 75, in <module>\n    model.fit(X_train, y_train)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 632, in fit\n    Xt = self._fit(\n        X, y, routed_params, raw_params=params, callback_ctx=callback_ctx\n    )\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 561, in _fit\n    X, fitted_transformer = fit_transform_one_cached(\n                            ~~~~~~~~~~~~~~~~~~~~~~~~^\n        cloned_transformer,\n        ^^^^^^^^^^^^^^^^^^^\n    ...<7 lines>...\n        callback_ctx=subcontext,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/memory.py\", line 331, in __call__\n    return self.func(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 1593, in _fit_transform_one_with_callbacks\n    Xt, transformer = _fit_transform_one(\n                      ~~~~~~~~~~~~~~~~~~^\n        transformer, X, y, weight, message_clsname, message, params\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 1566, in _fit_transform_one\n    res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/_set_output.py\", line 327, in wrapped\n    data_to_wrap = f(self, X, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/compose/_column_transformer.py\", line 977, in fit_transform\n    result = self._call_func_on_transformers(\n        X,\n    ...<3 lines>...\n        routed_params=routed_params,\n    )\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/compose/_column_transformer.py\", line 887, in _call_func_on_transformers\n    return Parallel(n_jobs=self.n_jobs)(jobs)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/parallel.py\", line 91, in __call__\n    return super().__call__(iterable_with_config_and_warning_filters)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/parallel.py\", line 2012, in __call__\n    return output if self.return_generator else list(output)\n                                                ~~~~^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/parallel.py\", line 1940, in _get_sequential_output\n    res = func(*args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/parallel.py\", line 184, in __call__\n    return self.function(*args, **kwargs)\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 1566, in _fit_transform_one\n    res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 712, in fit_transform\n    Xt = self._fit(\n        X, y, routed_params, raw_params=params, callback_ctx=callback_ctx\n    )\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 561, in _fit\n    X, fitted_transformer = fit_transform_one_cached(\n                            ~~~~~~~~~~~~~~~~~~~~~~~~^\n        cloned_transformer,\n        ^^^^^^^^^^^^^^^^^^^\n    ...<7 lines>...\n        callback_ctx=subcontext,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/memory.py\", line 331, in __call__\n    return self.func(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 1593, in _fit_transform_one_with_callbacks\n    Xt, transformer = _fit_transform_one(\n                      ~~~~~~~~~~~~~~~~~~^\n        transformer, X, y, weight, message_clsname, message, params\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 1566, in _fit_transform_one\n    res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/_set_output.py\", line 327, in wrapped\n    data_to_wrap = f(self, X, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py\", line 972, in fit_transform\n    return self.fit(X, y, **fit_params).transform(X)\n           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/impute/_base.py\", line 448, in fit\n    X = self._validate_input(X, in_fit=True)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/impute/_base.py\", line 373, in _validate_input\n    raise new_ve from None\nValueError: Cannot use median strategy with non-numeric data:\ncould not convert string to float: 'retired'\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.12341976165771484,
+        "exc_type": "ValueError",
+        "exc_info": {
+          "args": [
+            "Cannot use median strategy with non-numeric data:\ncould not convert string to float: 'retired'"
+          ]
+        },
+        "exc_stack": [
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/third_party/aideml/aide/interpreter.py",
+            156,
+            "_run_session",
+            "exec(compile(code, self.agent_file_name, \"exec\"), global_scope)"
+          ],
+          [
+            "runfile.py",
+            75,
+            "<module>",
+            "model.fit(X_train, y_train)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py",
+            1403,
+            "wrapper",
+            "return fit_method(estimator, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            632,
+            "fit",
+            "Xt = self._fit("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            561,
+            "_fit",
+            "X, fitted_transformer = fit_transform_one_cached("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/memory.py",
+            331,
+            "__call__",
+            "return self.func(*args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            1593,
+            "_fit_transform_one_with_callbacks",
+            "Xt, transformer = _fit_transform_one("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            1566,
+            "_fit_transform_one",
+            "res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/_set_output.py",
+            327,
+            "wrapped",
+            "data_to_wrap = f(self, X, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py",
+            1403,
+            "wrapper",
+            "return fit_method(estimator, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/compose/_column_transformer.py",
+            977,
+            "fit_transform",
+            "result = self._call_func_on_transformers("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/compose/_column_transformer.py",
+            887,
+            "_call_func_on_transformers",
+            "return Parallel(n_jobs=self.n_jobs)(jobs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/parallel.py",
+            91,
+            "__call__",
+            "return super().__call__(iterable_with_config_and_warning_filters)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/parallel.py",
+            2012,
+            "__call__",
+            "return output if self.return_generator else list(output)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/parallel.py",
+            1940,
+            "_get_sequential_output",
+            "res = func(*args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/parallel.py",
+            184,
+            "__call__",
+            "return self.function(*args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            1566,
+            "_fit_transform_one",
+            "res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py",
+            1403,
+            "wrapper",
+            "return fit_method(estimator, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            712,
+            "fit_transform",
+            "Xt = self._fit("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            561,
+            "_fit",
+            "X, fitted_transformer = fit_transform_one_cached("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/memory.py",
+            331,
+            "__call__",
+            "return self.func(*args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            1593,
+            "_fit_transform_one_with_callbacks",
+            "Xt, transformer = _fit_transform_one("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            1566,
+            "_fit_transform_one",
+            "res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/_set_output.py",
+            327,
+            "wrapped",
+            "data_to_wrap = f(self, X, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py",
+            972,
+            "fit_transform",
+            "return self.fit(X, y, **fit_params).transform(X)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py",
+            1403,
+            "wrapper",
+            "return fit_method(estimator, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/impute/_base.py",
+            448,
+            "fit",
+            "X = self._validate_input(X, in_fit=True)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/impute/_base.py",
+            373,
+            "_validate_input",
+            "raise new_ve from None"
+          ]
+        ]
+      }
+    },
+    "tokens_used": 3907
+  },
+  {
+    "iteration": 6,
+    "cumulative_allowance": 35000,
+    "status": "allowance_exhausted",
+    "reason": "allowance-limited response incomplete; usage was charged",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\ntarget = \"y\"\n\ncat_cols = [\n    \"contact\",\n    \"day_of_week\",\n    \"default\",\n    \"education\",\n    \"housing\",\n    \"loan\",\n    \"marital\",\n    \"poutcome\",\n]\nnum_cols = [\n    \"age\",\n    \"campaign\",\n    \"cons.conf.idx\",\n    \"cons.price.idx\",\n    \"emp.var.rate\",\n    \"euribor3m\",\n    \"nr.employed\",\n    \"pdays\",\n    \"previous\",\n    \"pdays_contacted\",\n    \"log_campaign\",\n    \"prev_any\",\n]\n\n\ndef add_features(X):\n    X = X.copy()\n    X[\"pdays_contacted\"] = (X[\"pdays\"] != 999).astype(int)\n    X[\"pdays\"] = X[\"pdays\"].where(\n        X[\"pdays\"] != 999, 30\n    )  # cap the \"never contacted\" sentinel\n    X[\"log_campaign\"] = np.log1p(X[\"campaign\"].clip(lower=0))\n    X[\"prev_any\"] = (X[\"previous\"] > 0).astype(int)\n    return X\n\n\npre = ColumnTransformer(\n    [\n        (\n            \"num\",\n            Pipeline(\n                [(\"imp\", SimpleImputer(strategy=\"median\")), (\"sc\", StandardScaler())]\n            ),\n            num_cols,\n        ),\n        (\n            \"cat\",\n            Pipeline(\n                [\n                    (\"imp\", SimpleImputer(strategy=\"most_frequent\")),\n                    (\"oh\", OneHotEncoder(handle_unknown=\"ignore\")),\n                ]\n            ),\n            cat_cols,\n        ),\n    ]\n)\n\nmodel = Pipeline(\n    [\n        (\"pre\", pre),\n        (\"clf\", LogisticRegression(C=0.5, max_iter=2000, random_state=102)),\n    ]\n)\n\nX_train = add_features(train.drop(columns=[target]))\ny_train = train[target]\nX_val = add_features(val.drop(columns=[target]))\ny_val = val[target]\n\nmodel.fit(X_train, y_train)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a DataFrame X of raw feature columns\n    (same columns as train.csv without 'y'). Returns a 1-D numpy array.\"\"\"\n    X = add_features(pd.DataFrame(X))\n    X = X[[c for c in X_train.columns]]\n    return model.predict(X)\n\n\npreds = predict(val.drop(columns=[target]))\nprint(\"Validation accuracy:\", accuracy_score(y_val, preds))\n\ntest_path = \"./input/test.csv\"\nif os.path.exists(test_path):\n    test = pd.read_csv(test_path)\n    os.makedirs(\"./working\", exist_ok=True)\n    pd.DataFrame({\"y\": predict(test.drop(columns=[target], errors=\"ignore\"))}).to_csv(\n        \"./working/submission.csv\", index=False\n    )\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy:",
+          " ",
+          "0.8990046127700898",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.17629504203796387,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 6093
+  },
+  {
+    "iteration": 7,
+    "cumulative_allowance": 40000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.linear_model import LogisticRegressionCV\nfrom sklearn.metrics import accuracy_score\n\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nTARGET = \"y\"\ncat_cols = [\n    \"contact\",\n    \"day_of_week\",\n    \"default\",\n    \"education\",\n    \"housing\",\n    \"loan\",\n    \"marital\",\n    \"poutcome\",\n]\nnum_cols = [\n    \"age\",\n    \"campaign\",\n    \"cons.conf.idx\",\n    \"cons.price.idx\",\n    \"emp.var.rate\",\n    \"euribor3m\",\n    \"nr.employed\",\n    \"pdays\",\n    \"previous\",\n    \"pdays_contacted\",\n    \"log_campaign\",\n    \"prev_flag\",\n]\n\n\ndef add_features(df):\n    df = df.copy()\n    df[\"pdays_contacted\"] = (df[\"pdays\"] != 999).astype(int)\n    df[\"pdays\"] = df[\"pdays\"].where(df[\"pdays\"] != 999, 0)\n    df[\"log_campaign\"] = np.log1p(df[\"campaign\"].clip(lower=0))\n    df[\"prev_flag\"] = (df[\"previous\"] > 0).astype(int)\n    return df\n\n\npre = ColumnTransformer(\n    [\n        (\n            \"num\",\n            Pipeline(\n                [(\"imp\", SimpleImputer(strategy=\"median\")), (\"sc\", StandardScaler())]\n            ),\n            num_cols,\n        ),\n        (\n            \"cat\",\n            Pipeline(\n                [\n                    (\"imp\", SimpleImputer(strategy=\"most_frequent\")),\n                    (\"oh\", OneHotEncoder(handle_unknown=\"ignore\")),\n                ]\n            ),\n            cat_cols,\n        ),\n    ]\n)\n\nmodel = Pipeline(\n    [\n        (\"pre\", pre),\n        (\n            \"clf\",\n            LogisticRegressionCV(\n                Cs=[0.01, 0.03, 0.1, 0.3, 1, 3],\n                cv=3,\n                max_iter=2000,\n                random_state=102,\n                scoring=\"accuracy\",\n            ),\n        ),\n    ]\n)\n\nX_train = add_features(train.drop(columns=[TARGET]))\ny_train = (train[TARGET] == \"yes\").astype(int)\nX_val = add_features(val.drop(columns=[TARGET]))\ny_val = (val[TARGET] == \"yes\").astype(int)\n\nmodel.fit(X_train, y_train)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a DataFrame X of raw feature columns (no 'y' needed).\"\"\"\n    X = add_features(X.drop(columns=[TARGET], errors=\"ignore\"))\n    p = model.predict(X)\n    return np.where(p == 1, \"yes\", \"no\")\n\n\npreds = predict(val)\nacc = accuracy_score(val[TARGET], preds)\nprint(f\"Validation accuracy: {acc:.4f}\")\n\nif os.path.exists(\"./input/test.csv\"):\n    test = pd.read_csv(\"./input/test.csv\")\n    os.makedirs(\"./working\", exist_ok=True)\n    pd.DataFrame({\"y\": predict(test)}).to_csv(\"./working/submission.csv\", index=False)\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.9003",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.2200767993927002,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 3938
+  },
+  {
+    "iteration": 8,
+    "cumulative_allowance": 45000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\nRS = 102\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nTARGET = \"y\"\nCAT = [\n    \"contact\",\n    \"day_of_week\",\n    \"default\",\n    \"education\",\n    \"housing\",\n    \"loan\",\n    \"marital\",\n    \"poutcome\",\n]\n\n\ndef add_features(X):\n    \"\"\"Feature engineering applied identically to any DataFrame of raw feature columns.\"\"\"\n    X = X.copy()\n    X[\"pdays_contacted\"] = (X[\"pdays\"] != 999).astype(int)\n    X[\"pdays\"] = X[\"pdays\"].where(X[\"pdays\"] != 999, np.nan)\n    X[\"log_campaign\"] = np.log1p(X[\"campaign\"].clip(lower=0))\n    X[\"prev_any\"] = (X[\"previous\"] > 0).astype(int)\n    X[\"success_euribor\"] = (X[\"poutcome\"] == \"success\").astype(int) * X[\"euribor3m\"]\n    X[\"age_sq\"] = X[\"age\"] ** 2\n    return X\n\n\nXtr_raw = train.drop(columns=[TARGET])\nytr = (train[TARGET] == \"yes\").astype(int).values\nXva_raw = val.drop(columns=[TARGET])\nyva = (val[TARGET] == \"yes\").astype(int).values\n\nXtr = add_features(Xtr_raw)\nNUM = [c for c in Xtr.columns if c not in CAT]\n\npre = ColumnTransformer(\n    [\n        (\n            \"num\",\n            Pipeline(\n                [(\"imp\", SimpleImputer(strategy=\"median\")), (\"sc\", StandardScaler())]\n            ),\n            NUM,\n        ),\n        (\n            \"cat\",\n            Pipeline(\n                [\n                    (\"imp\", SimpleImputer(strategy=\"most_frequent\")),\n                    (\"oh\", OneHotEncoder(handle_unknown=\"ignore\")),\n                ]\n            ),\n            CAT,\n        ),\n    ]\n)\n\nmodel = Pipeline(\n    [\n        (\"pre\", pre),\n        (\"clf\", LogisticRegression(C=0.5, max_iter=2000, random_state=RS)),\n    ]\n)\nmodel.fit(Xtr, ytr)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a pandas DataFrame of raw feature columns.\n\n    X: DataFrame with the same feature columns as train.csv (without 'y').\n    Returns a 1-D numpy array of string labels.\n    \"\"\"\n    X = X.drop(columns=[TARGET], errors=\"ignore\")\n    X = add_features(X)[Xtr.columns]\n    pred = model.predict(X)\n    return np.where(pred == 1, \"yes\", \"no\")\n\n\nval_pred = predict(Xva_raw)\nacc = accuracy_score(val[TARGET].values, val_pred)\nprint(f\"Validation accuracy: {acc:.4f}\")\n\ntest_path = \"./input/test.csv\"\nif os.path.exists(test_path):\n    os.makedirs(\"./working\", exist_ok=True)\n    test = pd.read_csv(test_path)\n    pd.DataFrame({\"y\": predict(test)}).to_csv(\"./working/submission.csv\", index=False)\n",
+      "execution": {
+        "term_out": [
+          "Traceback (most recent call last):\n  File \"runfile.py\", line 76, in <module>\n    model.fit(Xtr, ytr)\n    ~~~~~~~~~^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 632, in fit\n    Xt = self._fit(\n        X, y, routed_params, raw_params=params, callback_ctx=callback_ctx\n    )\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 561, in _fit\n    X, fitted_transformer = fit_transform_one_cached(\n                            ~~~~~~~~~~~~~~~~~~~~~~~~^\n        cloned_transformer,\n        ^^^^^^^^^^^^^^^^^^^\n    ...<7 lines>...\n        callback_ctx=subcontext,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/memory.py\", line 331, in __call__\n    return self.func(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 1593, in _fit_transform_one_with_callbacks\n    Xt, transformer = _fit_transform_one(\n                      ~~~~~~~~~~~~~~~~~~^\n        transformer, X, y, weight, message_clsname, message, params\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 1566, in _fit_transform_one\n    res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/_set_output.py\", line 327, in wrapped\n    data_to_wrap = f(self, X, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/compose/_column_transformer.py\", line 977, in fit_transform\n    result = self._call_func_on_transformers(\n        X,\n    ...<3 lines>...\n        routed_params=routed_params,\n    )\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/compose/_column_transformer.py\", line 887, in _call_func_on_transformers\n    return Parallel(n_jobs=self.n_jobs)(jobs)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/parallel.py\", line 91, in __call__\n    return super().__call__(iterable_with_config_and_warning_filters)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/parallel.py\", line 2012, in __call__\n    return output if self.return_generator else list(output)\n                                                ~~~~^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/parallel.py\", line 1940, in _get_sequential_output\n    res = func(*args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/parallel.py\", line 184, in __call__\n    return self.function(*args, **kwargs)\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 1566, in _fit_transform_one\n    res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 712, in fit_transform\n    Xt = self._fit(\n        X, y, routed_params, raw_params=params, callback_ctx=callback_ctx\n    )\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 561, in _fit\n    X, fitted_transformer = fit_transform_one_cached(\n                            ~~~~~~~~~~~~~~~~~~~~~~~~^\n        cloned_transformer,\n        ^^^^^^^^^^^^^^^^^^^\n    ...<7 lines>...\n        callback_ctx=subcontext,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/memory.py\", line 331, in __call__\n    return self.func(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 1593, in _fit_transform_one_with_callbacks\n    Xt, transformer = _fit_transform_one(\n                      ~~~~~~~~~~~~~~~~~~^\n        transformer, X, y, weight, message_clsname, message, params\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 1566, in _fit_transform_one\n    res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/_set_output.py\", line 327, in wrapped\n    data_to_wrap = f(self, X, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py\", line 972, in fit_transform\n    return self.fit(X, y, **fit_params).transform(X)\n           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/impute/_base.py\", line 448, in fit\n    X = self._validate_input(X, in_fit=True)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/impute/_base.py\", line 373, in _validate_input\n    raise new_ve from None\nValueError: Cannot use median strategy with non-numeric data:\ncould not convert string to float: 'retired'\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.12178993225097656,
+        "exc_type": "ValueError",
+        "exc_info": {
+          "args": [
+            "Cannot use median strategy with non-numeric data:\ncould not convert string to float: 'retired'"
+          ]
+        },
+        "exc_stack": [
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/third_party/aideml/aide/interpreter.py",
+            156,
+            "_run_session",
+            "exec(compile(code, self.agent_file_name, \"exec\"), global_scope)"
+          ],
+          [
+            "runfile.py",
+            76,
+            "<module>",
+            "model.fit(Xtr, ytr)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py",
+            1403,
+            "wrapper",
+            "return fit_method(estimator, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            632,
+            "fit",
+            "Xt = self._fit("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            561,
+            "_fit",
+            "X, fitted_transformer = fit_transform_one_cached("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/memory.py",
+            331,
+            "__call__",
+            "return self.func(*args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            1593,
+            "_fit_transform_one_with_callbacks",
+            "Xt, transformer = _fit_transform_one("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            1566,
+            "_fit_transform_one",
+            "res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/_set_output.py",
+            327,
+            "wrapped",
+            "data_to_wrap = f(self, X, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py",
+            1403,
+            "wrapper",
+            "return fit_method(estimator, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/compose/_column_transformer.py",
+            977,
+            "fit_transform",
+            "result = self._call_func_on_transformers("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/compose/_column_transformer.py",
+            887,
+            "_call_func_on_transformers",
+            "return Parallel(n_jobs=self.n_jobs)(jobs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/parallel.py",
+            91,
+            "__call__",
+            "return super().__call__(iterable_with_config_and_warning_filters)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/parallel.py",
+            2012,
+            "__call__",
+            "return output if self.return_generator else list(output)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/parallel.py",
+            1940,
+            "_get_sequential_output",
+            "res = func(*args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/parallel.py",
+            184,
+            "__call__",
+            "return self.function(*args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            1566,
+            "_fit_transform_one",
+            "res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py",
+            1403,
+            "wrapper",
+            "return fit_method(estimator, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            712,
+            "fit_transform",
+            "Xt = self._fit("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            561,
+            "_fit",
+            "X, fitted_transformer = fit_transform_one_cached("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/memory.py",
+            331,
+            "__call__",
+            "return self.func(*args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            1593,
+            "_fit_transform_one_with_callbacks",
+            "Xt, transformer = _fit_transform_one("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            1566,
+            "_fit_transform_one",
+            "res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/_set_output.py",
+            327,
+            "wrapped",
+            "data_to_wrap = f(self, X, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py",
+            972,
+            "fit_transform",
+            "return self.fit(X, y, **fit_params).transform(X)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py",
+            1403,
+            "wrapper",
+            "return fit_method(estimator, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/impute/_base.py",
+            448,
+            "fit",
+            "X = self._validate_input(X, in_fit=True)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/impute/_base.py",
+            373,
+            "_validate_input",
+            "raise new_ve from None"
+          ]
+        ]
+      }
+    },
+    "tokens_used": 4037
+  },
+  {
+    "iteration": 9,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 6362
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "iteration": 0,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 6010
+  },
+  {
+    "iteration": 1,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 7216
+  },
+  {
+    "iteration": 2,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 6655
+  },
+  {
+    "iteration": 3,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 7619
+  },
+  {
+    "iteration": 4,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 7751
+  },
+  {
+    "iteration": 5,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 8047
+  },
+  {
+    "iteration": 6,
+    "cumulative_allowance": 50000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder\nfrom sklearn.ensemble import HistGradientBoostingClassifier\nfrom sklearn.metrics import accuracy_score\n\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\ntarget = \"y\"\nX_train = train.drop(columns=[target])\ny_train = (train[target] == \"yes\").astype(int).values\nX_val = val.drop(columns=[target])\ny_val = (val[target] == \"yes\").astype(int).values\n\n\ndef add_features(X):\n    X = X.copy()\n    if \"pdays\" in X.columns:\n        X[\"pdays_contacted\"] = (X[\"pdays\"] != 999).astype(int)\n    return X\n\n\nX_train_f = add_features(X_train)\ncat_cols = [\n    c\n    for c in X_train_f.columns\n    if X_train_f[c].dtype == object or str(X_train_f[c].dtype).startswith(\"str\")\n]\nnum_cols = [c for c in X_train_f.columns if c not in cat_cols]\n\npre = ColumnTransformer(\n    [\n        (\"num\", SimpleImputer(strategy=\"median\"), num_cols),\n        (\n            \"cat\",\n            Pipeline(\n                [\n                    (\"imp\", SimpleImputer(strategy=\"most_frequent\")),\n                    (\n                        \"ohe\",\n                        OneHotEncoder(handle_unknown=\"ignore\", sparse_output=False),\n                    ),\n                ]\n            ),\n            cat_cols,\n        ),\n    ]\n)\n\nmodel = Pipeline(\n    [\n        (\"pre\", pre),\n        (\n            \"clf\",\n            HistGradientBoostingClassifier(\n                learning_rate=0.03,\n                max_iter=600,\n                max_leaf_nodes=15,\n                min_samples_leaf=40,\n                l2_regularization=1.0,\n                early_stopping=True,\n                validation_fraction=0.1,\n                n_iter_no_change=30,\n                random_state=102,\n            ),\n        ),\n    ]\n)\n\nmodel.fit(X_train_f, y_train)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a DataFrame X of feature columns (no 'y').\"\"\"\n    X = add_features(X.drop(columns=[target], errors=\"ignore\"))\n    X = X[X_train_f.columns]\n    pred = model.predict(X)\n    return np.where(pred == 1, \"yes\", \"no\")\n\n\nval_pred = predict(X_val)\nacc = accuracy_score(val[target].values, val_pred)\nprint(f\"Validation accuracy: {acc:.4f}\")\n\nos.makedirs(\"./working\", exist_ok=True)\npd.DataFrame({\"y\": val_pred}).to_csv(\"./working/val_predictions.csv\", index=False)\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.9019",
+          "\n",
+          "Execution time: a second seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 1.2458109855651855,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 5430
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "task": "bank_marketing",
+  "status": "budget_exhausted",
+  "error": "allowance-limited response incomplete; usage was charged",
+  "admission": {
+    "sela_task_seed": true,
+    "within_50k": true,
+    "usage_exact": true,
+    "ledger_reconciles": true,
+    "train_split_frozen": true,
+    "dev_split_frozen": true,
+    "test_never_given": true
+  },
+  "finished_simulations": 1,
+  "selected_node": "0",
+  "agent_tokens": 50000,
+  "api_calls": 15,
+  "saved_validation_metric": 0.9016751638747269,
+  "metrics": {
+    "validation": {
+      "accuracy": 0.9016751638747269,
+      "balanced_accuracy": 0.6233175798386716
+    },
+    "test": {
+      "accuracy": 0.9041029376062151,
+      "balanced_accuracy": 0.625626356196047
+    }
+  },
+  "replay_errors": [],
+  "dev_replay_matches_search": true,
+  "scoring": "completed"
+}

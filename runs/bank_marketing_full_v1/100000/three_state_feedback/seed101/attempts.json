@@ -1,0 +1,62 @@
+[
+  {
+    "iteration": 0,
+    "cumulative_allowance": 10000,
+    "status": "completed",
+    "tokens_used": 6017
+  },
+  {
+    "iteration": 1,
+    "cumulative_allowance": 25000,
+    "status": "completed",
+    "tokens_used": 9319
+  },
+  {
+    "iteration": 2,
+    "cumulative_allowance": 34375,
+    "status": "completed",
+    "tokens_used": 6768
+  },
+  {
+    "iteration": 3,
+    "cumulative_allowance": 48437,
+    "status": "completed",
+    "tokens_used": 7066
+  },
+  {
+    "iteration": 4,
+    "cumulative_allowance": 61327,
+    "status": "completed",
+    "tokens_used": 7489
+  },
+  {
+    "iteration": 5,
+    "cumulative_allowance": 69061,
+    "status": "completed",
+    "tokens_used": 8562
+  },
+  {
+    "iteration": 6,
+    "cumulative_allowance": 80663,
+    "status": "completed",
+    "tokens_used": 11396
+  },
+  {
+    "iteration": 7,
+    "cumulative_allowance": 87108,
+    "status": "completed",
+    "tokens_used": 10230
+  },
+  {
+    "iteration": 8,
+    "cumulative_allowance": 96777,
+    "status": "completed",
+    "tokens_used": 12158
+  },
+  {
+    "iteration": 9,
+    "cumulative_allowance": 100000,
+    "status": "completed",
+    "tokens_used": 11652
+  }
+]

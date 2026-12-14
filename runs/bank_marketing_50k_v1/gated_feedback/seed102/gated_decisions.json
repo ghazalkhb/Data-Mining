@@ -1,0 +1,274 @@
+[
+  {
+    "iteration": 0,
+    "previous_outcomes": [],
+    "multiplier": "1",
+    "reason": "no evidence yet",
+    "completed_step_costs": [],
+    "step_cost": 6500,
+    "estimate_source": "initial value (no completed step yet)",
+    "budget_aborts_since_last_completed": 0,
+    "step_cost_estimate": 8450,
+    "tokens_used_so_far": 0,
+    "fair_share": 5000.0,
+    "base_ceiling": 5000,
+    "cumulative_ceiling": 8450,
+    "available_this_attempt": 8450,
+    "binding": "gate"
+  },
+  {
+    "iteration": 1,
+    "previous_outcomes": [
+      "improved"
+    ],
+    "multiplier": "3/2",
+    "reason": "previous counted attempt improved the best validation score",
+    "completed_step_costs": [
+      5722
+    ],
+    "step_cost": 5722,
+    "estimate_source": "latest completed step",
+    "budget_aborts_since_last_completed": 0,
+    "step_cost_estimate": 7439,
+    "tokens_used_so_far": 5722,
+    "fair_share": 4616.666666666667,
+    "base_ceiling": 15375,
+    "cumulative_ceiling": 15375,
+    "available_this_attempt": 9653,
+    "binding": "feedback rule"
+  },
+  {
+    "iteration": 2,
+    "previous_outcomes": [
+      "improved",
+      "missed"
+    ],
+    "multiplier": "1",
+    "reason": "single counted attempt without improvement",
+    "completed_step_costs": [
+      5722,
+      6591
+    ],
+    "step_cost": 6591,
+    "estimate_source": "latest completed step",
+    "budget_aborts_since_last_completed": 0,
+    "step_cost_estimate": 8569,
+    "tokens_used_so_far": 12313,
+    "fair_share": 4328.125,
+    "base_ceiling": 19703,
+    "cumulative_ceiling": 20882,
+    "available_this_attempt": 8569,
+    "binding": "gate"
+  },
+  {
+    "iteration": 3,
+    "previous_outcomes": [
+      "improved",
+      "missed",
+      "missed"
+    ],
+    "multiplier": "3/4",
+    "reason": "two consecutive counted attempts without improvement",
+    "completed_step_costs": [
+      5722,
+      6591,
+      6240
+    ],
+    "step_cost": 6240,
+    "estimate_source": "latest completed step",
+    "budget_aborts_since_last_completed": 0,
+    "step_cost_estimate": 8112,
+    "tokens_used_so_far": 18553,
+    "fair_share": 4159.714285714285,
+    "base_ceiling": 24001,
+    "cumulative_ceiling": 26665,
+    "available_this_attempt": 8112,
+    "binding": "gate"
+  },
+  {
+    "iteration": 4,
+    "previous_outcomes": [
+      "improved",
+      "missed",
+      "missed",
+      "missed"
+    ],
+    "multiplier": "3/4",
+    "reason": "two consecutive counted attempts without improvement",
+    "completed_step_costs": [
+      5722,
+      6591,
+      6240,
+      7447
+    ],
+    "step_cost": 7447,
+    "estimate_source": "latest completed step",
+    "budget_aborts_since_last_completed": 0,
+    "step_cost_estimate": 9682,
+    "tokens_used_so_far": 26000,
+    "fair_share": 3889.1666666666665,
+    "base_ceiling": 29581,
+    "cumulative_ceiling": 35682,
+    "available_this_attempt": 9682,
+    "binding": "gate"
+  },
+  {
+    "iteration": 5,
+    "previous_outcomes": [
+      "improved",
+      "missed",
+      "missed",
+      "missed",
+      "missed"
+    ],
+    "multiplier": "3/4",
+    "reason": "two consecutive counted attempts without improvement",
+    "completed_step_costs": [
+      5722,
+      6591,
+      6240,
+      7447,
+      7797
+    ],
+    "step_cost": 7797,
+    "estimate_source": "latest completed step",
+    "budget_aborts_since_last_completed": 0,
+    "step_cost_estimate": 10137,
+    "tokens_used_so_far": 33797,
+    "fair_share": 2863.6,
+    "base_ceiling": 37829,
+    "cumulative_ceiling": 50000,
+    "available_this_attempt": 16203,
+    "binding": "tail: remainder cannot fund another step"
+  },
+  {
+    "iteration": 6,
+    "previous_outcomes": [
+      "improved",
+      "missed",
+      "missed",
+      "missed",
+      "missed",
+      "missed"
+    ],
+    "multiplier": "3/4",
+    "reason": "two consecutive counted attempts without improvement",
+    "completed_step_costs": [
+      5722,
+      6591,
+      6240,
+      7447,
+      7797,
+      8248
+    ],
+    "step_cost": 8248,
+    "estimate_source": "latest completed step",
+    "budget_aborts_since_last_completed": 0,
+    "step_cost_estimate": 10723,
+    "tokens_used_so_far": 42045,
+    "fair_share": 0.0,
+    "base_ceiling": 50000,
+    "cumulative_ceiling": 50000,
+    "available_this_attempt": 7955,
+    "binding": "tail: remainder cannot fund another step"
+  },
+  {
+    "iteration": 7,
+    "previous_outcomes": [
+      "improved",
+      "missed",
+      "missed",
+      "missed",
+      "missed",
+      "missed",
+      "absorbed"
+    ],
+    "multiplier": "3/4",
+    "reason": "two consecutive counted attempts without improvement",
+    "completed_step_costs": [
+      5722,
+      6591,
+      6240,
+      7447,
+      7797,
+      8248
+    ],
+    "step_cost": 8248,
+    "estimate_source": "latest completed step",
+    "budget_aborts_since_last_completed": 1,
+    "step_cost_estimate": 13940,
+    "tokens_used_so_far": 50000,
+    "fair_share": 0.0,
+    "base_ceiling": 50000,
+    "cumulative_ceiling": 50000,
+    "available_this_attempt": 0,
+    "binding": "tail: remainder cannot fund another step"
+  },
+  {
+    "iteration": 8,
+    "previous_outcomes": [
+      "improved",
+      "missed",
+      "missed",
+      "missed",
+      "missed",
+      "missed",
+      "absorbed",
+      "skipped"
+    ],
+    "multiplier": "3/4",
+    "reason": "two consecutive counted attempts without improvement",
+    "completed_step_costs": [
+      5722,
+      6591,
+      6240,
+      7447,
+      7797,
+      8248
+    ],
+    "step_cost": 8248,
+    "estimate_source": "latest completed step",
+    "budget_aborts_since_last_completed": 1,
+    "step_cost_estimate": 13940,
+    "tokens_used_so_far": 50000,
+    "fair_share": 0.0,
+    "base_ceiling": 50000,
+    "cumulative_ceiling": 50000,
+    "available_this_attempt": 0,
+    "binding": "tail: remainder cannot fund another step"
+  },
+  {
+    "iteration": 9,
+    "previous_outcomes": [
+      "improved",
+      "missed",
+      "missed",
+      "missed",
+      "missed",
+      "missed",
+      "absorbed",
+      "skipped",
+      "skipped"
+    ],
+    "multiplier": "3/4",
+    "reason": "two consecutive counted attempts without improvement",
+    "completed_step_costs": [
+      5722,
+      6591,
+      6240,
+      7447,
+      7797,
+      8248
+    ],
+    "step_cost": 8248,
+    "estimate_source": "latest completed step",
+    "budget_aborts_since_last_completed": 1,
+    "step_cost_estimate": 13940,
+    "tokens_used_so_far": 50000,
+    "fair_share": 0.0,
+    "base_ceiling": 50000,
+    "cumulative_ceiling": 50000,
+    "available_this_attempt": 0,
+    "binding": "last attempt releases everything"
+  }
+]

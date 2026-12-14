@@ -1,0 +1,34 @@
+{
+  "baseline": "aide_capped",
+  "task": "california_housing",
+  "role": "evaluation",
+  "seed": 42,
+  "status": "budget_exhausted",
+  "error": null,
+  "metric": "rmse",
+  "maximize": false,
+  "best_validation_metric": 0.42617,
+  "completed_iterations": 7,
+  "attempted_iterations": 8,
+  "tokens_used": 49955,
+  "total_tokens": 50000,
+  "usage_exact": true,
+  "within_budget": true,
+  "experiment": {
+    "total_tokens": 50000,
+    "iterations": 10,
+    "model": "claude-sonnet-5-5",
+    "provider": "anthropic",
+    "output_limit": 4096,
+    "timeout": 300,
+    "search": {
+      "num_drafts": 5,
+      "debug_prob": 0.5,
+      "max_debug_depth": 3
+    }
+  },
+  "weights": null,
+  "upstream_commit": "ad73d227af481bea3de06f884f41b2993dd6453a",
+  "source_sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
+  "split_manifest_sha256": "0a40bef6faa22d9f0983a1f9054d94faf00a48dcedb69aeac24ddfa8ae7dd38d"
+}

@@ -1,0 +1,38 @@
+{
+  "task": "bank_marketing",
+  "seed": 102,
+  "run_budget": 50000,
+  "curves": {
+    "explore": {
+      "a": 0.85,
+      "tokens_basic": 6500.0,
+      "tokens_great": 19500.0,
+      "b": 0.00011221388302722964
+    },
+    "refine": {
+      "a": 0.15,
+      "tokens_basic": 6500.0,
+      "tokens_great": 19500.0,
+      "b": 0.00011221388302722964
+    }
+  },
+  "controller": {
+    "controller_tokens": 702,
+    "reply": "{\"explore\": {\"a\": 0.85, \"tokens_basic\": 6500, \"tokens_great\": 19500}, \"refine\": {\"a\": 0.15, \"tokens_basic\": 6500, \"tokens_great\": 19500}}",
+    "fallback": false
+  },
+  "agent_budget": 49298,
+  "allocation_tokens": {
+    "explore": 32377.99488365223,
+    "refine": 16920.005116347773
+  },
+  "num_drafts": 5,
+  "step_cost_tokens": 6500,
+  "status": "iteration_limit",
+  "error": null,
+  "best_validation_metric": 0.9017,
+  "agent_tokens": 47499,
+  "total_tokens_charged": 48201,
+  "usage_exact": true,
+  "within_run_budget": true
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "run": "runs/three_state_feedback_50k_v1/evaluation/california_housing/three_state_feedback/seed42",
+    "policy": "three_state_feedback",
+    "task": "california_housing",
+    "total_tokens": 50000,
+    "tokens_used": 48908,
+    "ledger_reconciles": true,
+    "completed_steps": 3,
+    "aborted_attempts": 6,
+    "skipped_attempts": 1,
+    "aborted_with_printed_score": 5,
+    "tokens_in_completed_steps": 17610,
+    "tokens_in_aborted_attempts": 31298,
+    "waste_share_of_used": 0.6399,
+    "step_cost_min": 5025,
+    "step_cost_max": 6653,
+    "step_costs": [
+      5025,
+      5932,
+      6653
+    ],
+    "stages_reached": {
+      "draft": 3
+    },
+    "buggy_nodes": 0,
+    "gate_bindings": null
+  },
+  {
+    "run": "runs/three_state_feedback_50k_v1/evaluation/credit_g/three_state_feedback/seed42",
+    "policy": "three_state_feedback",
+    "task": "credit_g",
+    "total_tokens": 50000,
+    "tokens_used": 49372,
+    "ledger_reconciles": true,
+    "completed_steps": 4,
+    "aborted_attempts": 6,
+    "skipped_attempts": 0,
+    "aborted_with_printed_score": 3,
+    "tokens_in_completed_steps": 24451,
+    "tokens_in_aborted_attempts": 24921,
+    "waste_share_of_used": 0.5048,
+    "step_cost_min": 5622,
+    "step_cost_max": 6771,
+    "step_costs": [
+      5622,
+      5645,
+      6413,
+      6771
+    ],
+    "stages_reached": {
+      "draft": 4
+    },
+    "buggy_nodes": 0,
+    "gate_bindings": null
+  },
+  {
+    "run": "runs/three_state_feedback_50k_v1/evaluation/kc1/three_state_feedback/seed42",
+    "policy": "three_state_feedback",
+    "task": "kc1",
+    "total_tokens": 50000,
+    "tokens_used": 50000,
+    "ledger_reconciles": true,
+    "completed_steps": 3,
+    "aborted_attempts": 7,
+    "skipped_attempts": 0,
+    "aborted_with_printed_score": 6,
+    "tokens_in_completed_steps": 19544,
+    "tokens_in_aborted_attempts": 30456,
+    "waste_share_of_used": 0.6091,
+    "step_cost_min": 5690,
+    "step_cost_max": 7536,
+    "step_costs": [
+      5690,
+      6318,
+      7536
+    ],
+    "stages_reached": {
+      "draft": 3
+    },
+    "buggy_nodes": 0,
+    "gate_bindings": null
+  }
+]

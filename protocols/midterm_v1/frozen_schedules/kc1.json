@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "weights": [
+    4,
+    4,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+  ],
+  "experiment": {
+    "total_tokens": 50000,
+    "iterations": 10,
+    "model": "claude-sonnet-5-5",
+    "provider": "anthropic",
+    "output_limit": 4096,
+    "timeout": 300,
+    "search": {
+      "num_drafts": 5,
+      "debug_prob": 0.5,
+      "max_debug_depth": 3
+    }
+  },
+  "selection_rule": "lowest mean within-task/seed rank; lexical weights break ties",
+  "mean_ranks": {
+    "[1, 1, 1, 1, 1, 1, 1, 1, 1, 1]": 2.8333333333333335,
+    "[4, 4, 3, 3, 2, 2, 1, 1, 1, 1]": 1.4166666666666667,
+    "[1, 1, 1, 1, 2, 2, 3, 3, 4, 4]": 1.75
+  },
+  "development_source_sha256": [
+    "768be84ef749110d5fcac109a6541f2df190e8c6987e1dc432c0a4f29d0642f5",
+    "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f"
+  ],
+  "evidence": [
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/uniform/california_housing/seed42/result.json",
+      "sha256": "5a12fe12cb98380f0ae8dabb3d92fdc190e8a20500eabf7a0cb1884f5bd4fbd7"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/uniform/california_housing/seed43/result.json",
+      "sha256": "100e92096279ead23d7a033c0a57326ec661308f6e8f86c3dd8210cf3414b382"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/uniform/california_housing/seed44/result.json",
+      "sha256": "bab8f9ca3c9d741ef873b15880b76057b05ed8f5082a7364fd30e6d7079514d1"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/uniform/credit_g/seed42/result.json",
+      "sha256": "e4c7e1badb5b0df6b8a7a6704fb601a2157080cd7cd004a4a53c1b8f917e20ec"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/uniform/credit_g/seed43/result.json",
+      "sha256": "7ba5381577388007504d6b18cd566fb1cc8efcec3414ac6bf1c6ef733e9c1290"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/uniform/credit_g/seed44/result.json",
+      "sha256": "bebaa37a1af86de94ed39f816e2b1b0ebd660005b71b77a5ce7fb4ac01c8d337"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/front_loaded/california_housing/seed42/result.json",
+      "sha256": "509a43ab96e7a8b2d000f006238f153c3dcecf996cd060c3ac77350341851715"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/front_loaded/california_housing/seed43/result.json",
+      "sha256": "97070f9f61ccb5c9a016eea2eee68bc6c04f7afc5d001ed72d314799a807d689"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/front_loaded/california_housing/seed44/result.json",
+      "sha256": "2304cde3e85743cbed88212a13f1bf84882f17540bc8e72fe700d93a78b8148a"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/front_loaded/credit_g/seed42/result.json",
+      "sha256": "84c110d777fb00ee9536b53dfa668f10f88d399b89d2a2932026b3663e696d27"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/front_loaded/credit_g/seed43/result.json",
+      "sha256": "eda69a9f12823041f65c5bee91b37524eb22a1281d9f8307949a60d216d4fa27"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/front_loaded/credit_g/seed44/result.json",
+      "sha256": "1ec8383aa6894527f9cf748573dd557722d91a98cadcd3d9027d97123aa1227f"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/california_housing/seed42/result.json",
+      "sha256": "aea77aa21dce783838e738c3182f61e99d8729b43950a4495addbf08afd660d7"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/california_housing/seed43/result.json",
+      "sha256": "0c300864a82a0fa9141a549e6e1ce7886055387005fe35e3357532d215f5ac8c"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/california_housing/seed44/result.json",
+      "sha256": "91caa2050e1b74650bc593c3e1cc3bcdb7c95a9d25239ab1c3a99fa8270dcc22"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/credit_g/seed42/result.json",
+      "sha256": "9aa86be1f8483de26107884ef33a2e9a49be3e5571a7abba240e3964b3958b23"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/credit_g/seed43/result.json",
+      "sha256": "928dda7d5ce8cbec69f00c7809d420b7c4f5cdd3ea081e25a96952146b9c2a2a"
+    },
+    {
+      "path": "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/credit_g/seed44/result.json",
+      "sha256": "824fda4b9268593cc8fe240d41949fdab2b1257875e39e276a21f745f7699ac9"
+    }
+  ]
+}

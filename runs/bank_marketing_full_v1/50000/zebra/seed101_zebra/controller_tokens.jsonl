@@ -1,0 +1,1 @@
+{"kind": "zebra_controller", "provider": "anthropic", "model": "claude-sonnet-5-5", "preflight_input_tokens": 625, "max_output_tokens": 1024, "input_tokens": 625, "cached_input_tokens": 0, "total_input_tokens": 625, "output_tokens": 77, "charged_tokens": 702, "usage_known": true, "status": "end_turn", "response_id": "msg_011Ci2Mejmt5L8XufqhPYpaW", "seconds": 1.4962040829996113}

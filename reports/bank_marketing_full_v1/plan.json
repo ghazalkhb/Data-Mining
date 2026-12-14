@@ -1,0 +1,54 @@
+{
+  "policies": [
+    "aide_capped",
+    "equal_allocation",
+    "fixed_schedule",
+    "budget_aware",
+    "feedback_heuristic",
+    "zebra",
+    "sela",
+    "three_state_feedback",
+    "gated_feedback"
+  ],
+  "seeds": [
+    101,
+    102
+  ],
+  "budgets": [
+    50000,
+    100000
+  ],
+  "fixed_weights": [
+    4,
+    4,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+  ],
+  "split": "59086b0ce1f66d31c8322481caf2f3155332a664646a9652386f020bbcd5f8e2",
+  "config": {
+    "total_tokens": 50000,
+    "iterations": 10,
+    "model": "claude-sonnet-5-5",
+    "provider": "anthropic",
+    "output_limit": 4096,
+    "timeout": 300,
+    "search": {
+      "num_drafts": 5,
+      "debug_prob": 0.5,
+      "max_debug_depth": 3
+    }
+  },
+  "existing_50k_cells": [
+    "aide_capped",
+    "feedback_heuristic",
+    "three_state_feedback",
+    "gated_feedback"
+  ],
+  "runner_sha256": "b51eb8f5b2caa65766a179111182c262eb4d92a4d7e7a2d28581fa1e428c878e"
+}

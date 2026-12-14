@@ -1,0 +1,84 @@
+{
+  "scope": "Independent original-split test scoring of three_state_feedback at 50,000 tokens (protocols/amendment_three_state_feedback_v1)",
+  "policy": "three_state_feedback",
+  "budget": 50000,
+  "evaluator_functions": "scripts/evaluate_original_test_splits.py",
+  "evaluator_sha256": "3f7d26434e10c925ce30fdc9a61994928ac0caccdc37868454b7d485c6e53bbe",
+  "wrapper_sha256": "268dccb5772c175f32578182afbbcef7a512ac7cbda003bc317bee8c175c72c1",
+  "amendment_checksums_sha256": "75cc03cfd68119f31d8cf98da3404b6cc053e99d2489a0d271710a6a23b2cff4",
+  "llm_calls": 0,
+  "cells": [
+    {
+      "task": "california_housing",
+      "baseline": "three_state_feedback",
+      "run": "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/runs/three_state_feedback_50k_v1/evaluation/california_housing/three_state_feedback/seed42",
+      "status": "iteration_limit",
+      "error": null,
+      "agent_tokens": 48908,
+      "admission": {
+        "baseline": true,
+        "task": true,
+        "role_evaluation": true,
+        "seed_42": true,
+        "frozen_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "within_budget": true,
+        "ledger_reconciles": true
+      },
+      "attempted_iterations": 10,
+      "completed_iterations": 3,
+      "selected_node_id": "b955564cb3aa490f900328dcd2e59d9f",
+      "saved_validation_metric": 0.44033,
+      "source_sha256": "0f695c4231d91a22497d37648f9870df504971baaf08d466a7ecd0ad0e19c359"
+    },
+    {
+      "task": "credit_g",
+      "baseline": "three_state_feedback",
+      "run": "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/runs/three_state_feedback_50k_v1/evaluation/credit_g/three_state_feedback/seed42",
+      "status": "iteration_limit",
+      "error": null,
+      "agent_tokens": 49372,
+      "admission": {
+        "baseline": true,
+        "task": true,
+        "role_evaluation": true,
+        "seed_42": true,
+        "frozen_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "within_budget": true,
+        "ledger_reconciles": true
+      },
+      "attempted_iterations": 10,
+      "completed_iterations": 4,
+      "selected_node_id": "3affb5f549a3408f98d12e5679d310f2",
+      "saved_validation_metric": 0.805,
+      "source_sha256": "0b5cb19ee36c8980732777e4589ceb18a41c814a338b7675e30cdd8e2cf394bf"
+    },
+    {
+      "task": "kc1",
+      "baseline": "three_state_feedback",
+      "run": "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/runs/three_state_feedback_50k_v1/evaluation/kc1/three_state_feedback/seed42",
+      "status": "iteration_limit",
+      "error": null,
+      "agent_tokens": 50000,
+      "admission": {
+        "baseline": true,
+        "task": true,
+        "role_evaluation": true,
+        "seed_42": true,
+        "frozen_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "within_budget": true,
+        "ledger_reconciles": true
+      },
+      "attempted_iterations": 10,
+      "completed_iterations": 3,
+      "selected_node_id": "04e6e39f8e694939976a83d4809fccf8",
+      "saved_validation_metric": 0.862559,
+      "source_sha256": "8f453a018c476a4f120e5e5483b580650d26d0f8438019a87083531e58282561"
+    }
+  ]
+}

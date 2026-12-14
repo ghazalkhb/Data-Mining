@@ -1,0 +1,27 @@
+{
+  "task": "bank_marketing",
+  "status": "budget_exhausted",
+  "error": "current allowance cannot fit the prompt plus output",
+  "admission": {
+    "sela_task_seed": true,
+    "within_50k": true,
+    "usage_exact": true,
+    "ledger_reconciles": true,
+    "train_split_frozen": true,
+    "dev_split_frozen": true,
+    "test_never_given": true
+  },
+  "finished_simulations": 1,
+  "selected_node": "0",
+  "agent_tokens": 45374,
+  "api_calls": 14,
+  "saved_validation_metric": 0.9020393299344501,
+  "metrics": {},
+  "replay_errors": [
+    {
+      "task": 3,
+      "error": "DuplicateError: Expected unique column names, got:\n- 'poutcome_success' 2 times"
+    }
+  ],
+  "scoring": "error: FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/pv/lhln_lbd3qq1yl11njvfmj6c0000gn/T/sela-replay-3dpiti65/replay/workspace/bank_marketing/dev_predictions.csv'"
+}

@@ -1,0 +1,22 @@
+{
+  "amendment": "sela_v1",
+  "base_protocol": "midterm_v1",
+  "date": "2026-11-01",
+  "metagpt_commit": "b710365fabc4a150b2a6cb90ca0ec44d01f1e38b",
+  "files": {
+    "protocols/amendment_sela_v1/AMENDMENT.md": "5d9d7580c5075e6a0eb5dd7e252c240626782307ee5468c14ded8672f764da7e",
+    "sela_baseline/__init__.py": "09e37378e1f3fa2e72437267bed6f9556feb028d5ae760688b4c46a4e9ca1481",
+    "sela_baseline/capped_llm.py": "20c6d50efe1c6fade196abce97c55ea2ec3946c252ab366bf987809429934221",
+    "sela_baseline/evaluate.py": "04844cfcbc1334f8b0d52e8febc338cfc81cb245f72e1ea8815c377b91e75b7e",
+    "sela_baseline/overrides.txt": "025ba2c68866a68453be10eb59635a8ea35caf7874c3d6fe91deff469f04208a",
+    "sela_baseline/prepare.py": "f0fbbf6c6576ca8c868dbebb0ce0e08bbde5447a2e2496749276774f3f2e32e9",
+    "sela_baseline/requirements.txt": "c111328aaa76db0bedab84eafd2e1dfb1a70606d80c11a20cc5809f874dfe52e",
+    "sela_baseline/run.py": "a23cdd4cce92db429984922c6395378a8586eeda719a6b761d6e5dbc85dc7c74",
+    "sela_baseline/selftest.py": "0fe2728ba5269ffb759e1f91c120e68f41ba9d935e8530269c20da4853c1884f",
+    "sela_baseline/setup_sela.sh": "83d99dc58a786b98488777115702c46b8f8b16d5e5c11934ddf833364f5af6f6",
+    "protocols/midterm_v1/agent_config.json": "d451bcd0f2df520f9a3c5c675b613810f5fddce155a114b879ad003ab456736b",
+    "protocols/midterm_v1/checksums.json": "a0a44863d8b9a03da6ba93323c09d17497b78ec0205a8b1e89a58e93c9fc5af8",
+    "baselines/common/budget.py": "a0187b95b8eef782050a52a9245e662a482fe37a32f891e52ec119fad2ae90ef",
+    "scripts/evaluate_original_test_splits.py": "3f7d26434e10c925ce30fdc9a61994928ac0caccdc37868454b7d485c6e53bbe"
+  }
+}

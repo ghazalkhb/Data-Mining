@@ -1,0 +1,308 @@
+{
+  "agent": {
+    "config": {
+      "iterations": 10,
+      "model": "claude-sonnet-5-5",
+      "output_limit": 4096,
+      "provider": "anthropic",
+      "search": {
+        "debug_prob": 0.5,
+        "max_debug_depth": 3,
+        "num_drafts": 5
+      },
+      "timeout": 300,
+      "total_tokens": 50000
+    },
+    "development_seeds": [
+      42,
+      43,
+      44
+    ],
+    "evaluation_seeds": [
+      42
+    ],
+    "new_tuning_authorized": false,
+    "provider_timeout_seconds": 120,
+    "remote_sampling_seed": null,
+    "sdk_retries": 0,
+    "temperature": "provider default; not sent",
+    "upstream_commit": "ad73d227af481bea3de06f884f41b2993dd6453a"
+  },
+  "allocation": {
+    "budget_unit": "all generation input + output tokens; cached input counted fully",
+    "carry": "forward only; no borrowing; final unused balance expires",
+    "fixed_rounding": "largest remainder; iteration index breaks fractional ties",
+    "partial_attempts_consume_tokens_and_iteration": true,
+    "require_completed_feedback_for_selection": true,
+    "uniform_allowance": 5000
+  },
+  "amendment_required_for": [
+    "changed split/grouping/labels",
+    "changed primary metric",
+    "changed model/budget/limits",
+    "new schedule candidates or retuning",
+    "code fixes or new method implementation",
+    "new evaluation seed",
+    "whole-run restart"
+  ],
+  "freeze_date": "2026-10-29",
+  "frozen_schedules": {
+    "california_housing": {
+      "snapshot": "frozen_schedules/california_housing.json",
+      "source": "runs/all_baselines_anthropic_50k_v2/frozen_schedules/exclude_california_housing/frozen_schedule.json",
+      "weights": [
+        4,
+        4,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "credit_g": {
+      "snapshot": "frozen_schedules/credit_g.json",
+      "source": "runs/all_baselines_anthropic_50k_v2/frozen_schedules/exclude_credit_g/frozen_schedule.json",
+      "weights": [
+        4,
+        4,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "kc1": {
+      "snapshot": "frozen_schedules/kc1.json",
+      "source": "runs/all_baselines_anthropic_50k_v2/frozen_schedules/exclude_kc1/frozen_schedule.json",
+      "weights": [
+        4,
+        4,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "limitations": [
+    "original KC1 splits have exact feature overlap",
+    "grouped sensitivity programs were selected using earlier source-data partitions",
+    "known selected-program audit caveats persist",
+    "generic baseline CLI is not automatically gated by verifier",
+    "hashes detect drift but are not externally signed timestamps"
+  ],
+  "metrics": {
+    "classification_positive_labels": {
+      "credit_g": "bad",
+      "kc1": true
+    },
+    "final_scoring": "independent evaluator; feature-only queries; no train+validation refit; no test-based selection",
+    "grouped_secondary": [
+      "feature_group_weighted_accuracy"
+    ],
+    "primary_locked": true,
+    "repetitions": "n=1; descriptive comparisons; no significance or stability claims",
+    "secondary_classification": [
+      "balanced_accuracy",
+      "positive_precision",
+      "positive_recall",
+      "positive_f1",
+      "confusion_matrix",
+      "training_majority_reference"
+    ],
+    "selection": "best completed nonbuggy validation-scored node; pinned upstream tie behavior"
+  },
+  "observed_before_freeze": [
+    "12 original single-seed agent evaluation outcomes",
+    "54 successful schedule-development runs and historical recovery attempts",
+    "selected-program and KC1 duplicate audits",
+    "four frozen-program grouped sensitivity outcomes"
+  ],
+  "prospective_failure_policy": {
+    "api_or_runner_error": "stop cell, retain all artifacts and costs, report failure",
+    "execution_failures": "upstream debug only within original run cap and iteration limit",
+    "historical_retries": "predate freeze; preserve and disclose, not retroactively compliant",
+    "infrastructure_recovery": "requires documented amendment before rerun; preserve all attempts and costs",
+    "no_valid_solution": "report failure and N/A, no silent omission or numeric zero substitution",
+    "normal_stopping": "budget_exhausted, iteration_limit or agent_stopped may retain a valid completed solution",
+    "sdk_retries": 0,
+    "unknown_provider_usage": "retain reservation and flag unknown; exclude exact-budget scored comparison; include failure and costs",
+    "whole_run_restarts": 0
+  },
+  "protocol_id": "midterm_v1",
+  "runtime_versions": {
+    "anthropic": "2.3.0",
+    "numpy": "2.5.4",
+    "openai": "3.41.0",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  },
+  "schedule_candidates": {
+    "front_loaded": [
+      4,
+      4,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "refinement_reserved": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4
+    ],
+    "uniform": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "schedule_selection": {
+    "candidate_count": 3,
+    "development_scope": "other two original datasets for each target",
+    "reuse_existing": true,
+    "rule": "lowest mean within-development-task/seed rank; average tied ranks; lexical JSON weights break ties"
+  },
+  "schema_version": 1,
+  "timing": "Post-pilot and post-sensitivity freeze; not a preregistration of existing outcomes",
+  "tracks": {
+    "grouped_frozen_program_sensitivity": {
+      "agent_search": false,
+      "data_root": "prepared_data/kc1_grouped_sensitivity",
+      "files": {
+        "test": "prepared_data/kc1_grouped_sensitivity/test.csv",
+        "train": "prepared_data/kc1_grouped_sensitivity/train.csv",
+        "validation": "prepared_data/kc1_grouped_sensitivity/validation.csv"
+      },
+      "fold_assignment": {
+        "test": [
+          0
+        ],
+        "train": [
+          2,
+          3,
+          4
+        ],
+        "validation": [
+          1
+        ]
+      },
+      "llm_calls": 0,
+      "maximize": true,
+      "model_seed": 42,
+      "new_llm_tokens": 0,
+      "partition": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)",
+      "primary_metric": "accuracy",
+      "source_programs": {
+        "aide_capped": "runs/kc1_grouped_sensitivity/sources/aide_capped.py",
+        "budget_aware": "runs/kc1_grouped_sensitivity/sources/budget_aware.py",
+        "equal_allocation": "runs/kc1_grouped_sensitivity/sources/equal_allocation.py",
+        "fixed_schedule": "runs/kc1_grouped_sensitivity/sources/fixed_schedule.py"
+      },
+      "target": "defects",
+      "test_exposure_limit": "New fitting excludes grouped test; program selection previously used original training/validation data."
+    },
+    "original_agent_pilot": {
+      "datasets": {
+        "california_housing": {
+          "data_root": "prepared_data/california_housing",
+          "files": {
+            "test": "prepared_data/california_housing/test.csv",
+            "train": "prepared_data/california_housing/train.csv",
+            "validation": "prepared_data/california_housing/validation.csv"
+          },
+          "manifest": "prepared_data/california_housing/manifest.json",
+          "maximize": false,
+          "primary_metric": "rmse",
+          "source": "Data/california_housing.csv",
+          "source_sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
+          "split_rows": {
+            "test": 4128,
+            "train": 12384,
+            "validation": 4128
+          },
+          "split_seed": 42,
+          "target": "MedHouseVal"
+        },
+        "credit_g": {
+          "data_root": "prepared_data/credit_g",
+          "files": {
+            "test": "prepared_data/credit_g/test.csv",
+            "train": "prepared_data/credit_g/train.csv",
+            "validation": "prepared_data/credit_g/validation.csv"
+          },
+          "manifest": "prepared_data/credit_g/manifest.json",
+          "maximize": true,
+          "primary_metric": "accuracy",
+          "source": "Data/dataset_31_credit-g.arff",
+          "source_sha256": "768be84ef749110d5fcac109a6541f2df190e8c6987e1dc432c0a4f29d0642f5",
+          "split_rows": {
+            "test": 200,
+            "train": 600,
+            "validation": 200
+          },
+          "split_seed": 42,
+          "target": "class"
+        },
+        "kc1": {
+          "data_root": "prepared_data/kc1",
+          "files": {
+            "test": "prepared_data/kc1/test.csv",
+            "train": "prepared_data/kc1/train.csv",
+            "validation": "prepared_data/kc1/validation.csv"
+          },
+          "manifest": "prepared_data/kc1/manifest.json",
+          "maximize": true,
+          "primary_metric": "accuracy",
+          "source": "Data/kc1.arff",
+          "source_sha256": "fe0ea9ab3977bf3d2411dc72eefed2462ef4bf750a77668bdcf2acbb351c521d",
+          "split_rows": {
+            "test": 422,
+            "train": 1265,
+            "validation": 422
+          },
+          "split_seed": 42,
+          "target": "defects"
+        }
+      },
+      "policies": [
+        "aide_capped",
+        "equal_allocation",
+        "fixed_schedule",
+        "budget_aware"
+      ],
+      "result_interpretation": "single-seed preliminary original-split comparison"
+    }
+  }
+}

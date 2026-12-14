@@ -1,0 +1,5 @@
+lancedb>=0.5
+anthropic==0.47.2
+numpy==1.26.4
+typing-extensions==4.15.0
+anyio==4.14.2

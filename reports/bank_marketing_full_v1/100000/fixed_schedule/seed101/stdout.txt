@@ -1,0 +1,2 @@
+Majority baseline: 0.8873512988589464
+Validation accuracy: 0.9017965525613013

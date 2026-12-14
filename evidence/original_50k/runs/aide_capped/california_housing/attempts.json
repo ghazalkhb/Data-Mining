@@ -1,0 +1,52 @@
+[
+  {
+    "iteration": 0,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 5309
+  },
+  {
+    "iteration": 1,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 5809
+  },
+  {
+    "iteration": 2,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 6335
+  },
+  {
+    "iteration": 3,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 6835
+  },
+  {
+    "iteration": 4,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 7092
+  },
+  {
+    "iteration": 5,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 8761
+  },
+  {
+    "iteration": 6,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 9814
+  },
+  {
+    "iteration": 7,
+    "cumulative_allowance": 50000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {},
+    "tokens_used": 0
+  }
+]

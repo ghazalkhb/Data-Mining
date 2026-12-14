@@ -1,0 +1,422 @@
+{
+  "llm_calls": 0,
+  "budget": 100000,
+  "results": [
+    {
+      "method": "feedback_heuristic",
+      "task": "california_housing",
+      "run": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/budget100k_v1_run2/evaluation/california_housing/feedback_heuristic/seed42",
+      "metrics": {
+        "validation": {
+          "rows": 4128,
+          "rmse": 0.4216327377611145,
+          "units": "$100,000"
+        },
+        "test": {
+          "rows": 4128,
+          "rmse": 0.4119072121108818,
+          "units": "$100,000"
+        }
+      },
+      "agent_tokens": 79857,
+      "attempted_iterations": 10,
+      "completed_iterations": 10,
+      "status": "iteration_limit",
+      "error": null,
+      "saved_validation_metric": 0.42163,
+      "controller_tokens": 0,
+      "total_tokens_charged": 79857,
+      "admission": {
+        "baseline_task": true,
+        "role_seed": true,
+        "amendment_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "agent_ledger_reconciles": true,
+        "total_within_100k": true
+      },
+      "source_sha256": "c307f4290bae1aa1b5dabdbae793bd7e848931050c215a2cb12e8ea4ecc3b640",
+      "selected_node_id": "7ac33a1744b84f069f6e4c30784700c1",
+      "scoring": "completed"
+    },
+    {
+      "method": "feedback_heuristic",
+      "task": "credit_g",
+      "run": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/budget100k_v1_run2/evaluation/credit_g/feedback_heuristic/seed42",
+      "metrics": {
+        "validation": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 33,
+          "correct": 163,
+          "accuracy": 0.815,
+          "balanced_accuracy": 0.7154761904761905,
+          "positive_precision": 0.8484848484848485,
+          "positive_recall": 0.4666666666666667,
+          "positive_f1": 0.6021505376344086,
+          "confusion_matrix_negative_positive": [
+            [
+              135,
+              5
+            ],
+            [
+              32,
+              28
+            ]
+          ]
+        },
+        "test": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 42,
+          "correct": 146,
+          "accuracy": 0.73,
+          "balanced_accuracy": 0.6357142857142857,
+          "positive_precision": 0.5714285714285714,
+          "positive_recall": 0.4,
+          "positive_f1": 0.47058823529411764,
+          "confusion_matrix_negative_positive": [
+            [
+              122,
+              18
+            ],
+            [
+              36,
+              24
+            ]
+          ]
+        }
+      },
+      "agent_tokens": 73522,
+      "attempted_iterations": 10,
+      "completed_iterations": 10,
+      "status": "iteration_limit",
+      "error": null,
+      "saved_validation_metric": 0.815,
+      "controller_tokens": 0,
+      "total_tokens_charged": 73522,
+      "admission": {
+        "baseline_task": true,
+        "role_seed": true,
+        "amendment_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "agent_ledger_reconciles": true,
+        "total_within_100k": true
+      },
+      "source_sha256": "dbbce498b1ee0b585ef3e87f425ae78c9ac7779e9c1db5812cfd896bbd106fee",
+      "selected_node_id": "5e6c6e5a65bb418f80d3676cca91d87e",
+      "scoring": "completed"
+    },
+    {
+      "method": "feedback_heuristic",
+      "task": "kc1",
+      "run": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/budget100k_v1_run2/evaluation/kc1/feedback_heuristic/seed42",
+      "metrics": {
+        "validation": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 22,
+          "correct": 365,
+          "accuracy": 0.8649289099526066,
+          "balanced_accuracy": 0.6055806938159879,
+          "positive_precision": 0.6818181818181818,
+          "positive_recall": 0.23076923076923078,
+          "positive_f1": 0.3448275862068966,
+          "confusion_matrix_negative_positive": [
+            [
+              350,
+              7
+            ],
+            [
+              50,
+              15
+            ]
+          ]
+        },
+        "test": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 28,
+          "correct": 365,
+          "accuracy": 0.8649289099526066,
+          "balanced_accuracy": 0.6244559362206421,
+          "positive_precision": 0.6428571428571429,
+          "positive_recall": 0.27692307692307694,
+          "positive_f1": 0.3870967741935484,
+          "confusion_matrix_negative_positive": [
+            [
+              347,
+              10
+            ],
+            [
+              47,
+              18
+            ]
+          ]
+        }
+      },
+      "agent_tokens": 75416,
+      "attempted_iterations": 10,
+      "completed_iterations": 10,
+      "status": "iteration_limit",
+      "error": null,
+      "saved_validation_metric": 0.8649289099526066,
+      "controller_tokens": 0,
+      "total_tokens_charged": 75416,
+      "admission": {
+        "baseline_task": true,
+        "role_seed": true,
+        "amendment_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "agent_ledger_reconciles": true,
+        "total_within_100k": true
+      },
+      "source_sha256": "96818126a14131fe97668ed7b0ad28077c78ff49558267965f2a7889ed2538f8",
+      "selected_node_id": "899f561839ca4a82af192caf414e85a4",
+      "scoring": "completed"
+    },
+    {
+      "method": "zebra",
+      "task": "california_housing",
+      "run": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/budget100k_v1_run2/evaluation/california_housing/zebra/seed42",
+      "metrics": {
+        "validation": {
+          "rows": 4128,
+          "rmse": 0.4093539952053097,
+          "units": "$100,000"
+        },
+        "test": {
+          "rows": 4128,
+          "rmse": 0.3956050092803894,
+          "units": "$100,000"
+        }
+      },
+      "agent_tokens": 91030,
+      "attempted_iterations": 10,
+      "completed_iterations": 10,
+      "status": "iteration_limit",
+      "error": null,
+      "saved_validation_metric": 0.40935,
+      "num_drafts": 8,
+      "fallback": false,
+      "allocation_tokens": {
+        "explore": 53483.45796899345,
+        "refine": 45809.542031006546
+      },
+      "controller_tokens": 707,
+      "total_tokens_charged": 91737,
+      "admission": {
+        "controller_usage_exact": true,
+        "controller_ledger_reconciles": true,
+        "run_budget_100k": true,
+        "baseline_task": true,
+        "role_seed": true,
+        "amendment_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "agent_ledger_reconciles": true,
+        "total_within_100k": true
+      },
+      "source_sha256": "878b7555015b13038c9ae39268681bf705332c69b9eba3091146f052890ffe9d",
+      "selected_node_id": "52a30b6be6a3433db1af861dd219fc31",
+      "scoring": "completed"
+    },
+    {
+      "method": "zebra",
+      "task": "credit_g",
+      "run": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/budget100k_v1_run2/evaluation/credit_g/zebra/seed42",
+      "metrics": {
+        "validation": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 32,
+          "correct": 162,
+          "accuracy": 0.81,
+          "balanced_accuracy": 0.7071428571428572,
+          "positive_precision": 0.84375,
+          "positive_recall": 0.45,
+          "positive_f1": 0.5869565217391305,
+          "confusion_matrix_negative_positive": [
+            [
+              135,
+              5
+            ],
+            [
+              33,
+              27
+            ]
+          ]
+        },
+        "test": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 44,
+          "correct": 146,
+          "accuracy": 0.73,
+          "balanced_accuracy": 0.6404761904761905,
+          "positive_precision": 0.5681818181818182,
+          "positive_recall": 0.4166666666666667,
+          "positive_f1": 0.4807692307692308,
+          "confusion_matrix_negative_positive": [
+            [
+              121,
+              19
+            ],
+            [
+              35,
+              25
+            ]
+          ]
+        }
+      },
+      "agent_tokens": 76563,
+      "attempted_iterations": 10,
+      "completed_iterations": 10,
+      "status": "iteration_limit",
+      "error": null,
+      "saved_validation_metric": 0.81,
+      "num_drafts": 9,
+      "fallback": false,
+      "allocation_tokens": {
+        "explore": 55469.46436161994,
+        "refine": 43828.53563838007
+      },
+      "controller_tokens": 702,
+      "total_tokens_charged": 77265,
+      "admission": {
+        "controller_usage_exact": true,
+        "controller_ledger_reconciles": true,
+        "run_budget_100k": true,
+        "baseline_task": true,
+        "role_seed": true,
+        "amendment_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "agent_ledger_reconciles": true,
+        "total_within_100k": true
+      },
+      "source_sha256": "0c8bcd91b988fc634a4ac3b6da9a16d401d34015c7d3ecdb77c43ce385e16944",
+      "selected_node_id": "0a855376392d4cb28576d79fe2f0eccf",
+      "scoring": "completed"
+    },
+    {
+      "method": "zebra",
+      "task": "kc1",
+      "run": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/budget100k_v1_run2/evaluation/kc1/zebra/seed42",
+      "metrics": {
+        "validation": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 16,
+          "correct": 367,
+          "accuracy": 0.8696682464454977,
+          "balanced_accuracy": 0.5957983193277311,
+          "positive_precision": 0.8125,
+          "positive_recall": 0.2,
+          "positive_f1": 0.32098765432098764,
+          "confusion_matrix_negative_positive": [
+            [
+              354,
+              3
+            ],
+            [
+              52,
+              13
+            ]
+          ]
+        },
+        "test": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 17,
+          "correct": 366,
+          "accuracy": 0.8672985781990521,
+          "balanced_accuracy": 0.5943977591036415,
+          "positive_precision": 0.7647058823529411,
+          "positive_recall": 0.2,
+          "positive_f1": 0.3170731707317073,
+          "confusion_matrix_negative_positive": [
+            [
+              353,
+              4
+            ],
+            [
+              52,
+              13
+            ]
+          ]
+        }
+      },
+      "agent_tokens": 76600,
+      "attempted_iterations": 10,
+      "completed_iterations": 10,
+      "status": "iteration_limit",
+      "error": null,
+      "saved_validation_metric": 0.8697,
+      "num_drafts": 9,
+      "fallback": false,
+      "allocation_tokens": {
+        "explore": 59626.688585168486,
+        "refine": 39670.31141483149
+      },
+      "controller_tokens": 703,
+      "total_tokens_charged": 77303,
+      "admission": {
+        "controller_usage_exact": true,
+        "controller_ledger_reconciles": true,
+        "run_budget_100k": true,
+        "baseline_task": true,
+        "role_seed": true,
+        "amendment_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "agent_ledger_reconciles": true,
+        "total_within_100k": true
+      },
+      "source_sha256": "413f7804545159f0fd5e98a8694c1e297d1507983effa0d7a3ef07aa8be539b7",
+      "selected_node_id": "b84144a0e0fb4443a14342b3c030cbe1",
+      "scoring": "completed"
+    },
+    {
+      "method": "sela",
+      "task": "california_housing",
+      "run": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/budget100k_v1_run2/evaluation/california_housing/sela/seed42",
+      "metrics": {},
+      "admission": {
+        "artifacts_readable": false
+      },
+      "scoring": "not scored: FileNotFoundError: [Errno 2] No such file or directory: '/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/budget100k_v1_run2/evaluation/california_housing/sela/seed42/tokens.jsonl'"
+    },
+    {
+      "method": "sela",
+      "task": "credit_g",
+      "run": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/budget100k_v1_run2/evaluation/credit_g/sela/seed42",
+      "metrics": {},
+      "admission": {
+        "artifacts_readable": false
+      },
+      "scoring": "not scored: FileNotFoundError: [Errno 2] No such file or directory: '/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/budget100k_v1_run2/evaluation/credit_g/sela/seed42/tokens.jsonl'"
+    },
+    {
+      "method": "sela",
+      "task": "kc1",
+      "run": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/budget100k_v1_run2/evaluation/kc1/sela/seed42",
+      "metrics": {},
+      "admission": {
+        "artifacts_readable": false
+      },
+      "scoring": "not scored: FileNotFoundError: [Errno 2] No such file or directory: '/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/budget100k_v1_run2/evaluation/kc1/sela/seed42/tokens.jsonl'"
+    }
+  ],
+  "evaluation_plan_sha256": "54e6370665d873375105c2ecdb0d46903344940d46544a390454ac08ec59af7a"
+}

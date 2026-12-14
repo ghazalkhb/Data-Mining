@@ -1,0 +1,12 @@
+{
+  "policy": "sela",
+  "seed": 102,
+  "budget": 50000,
+  "status": "budget_exhausted",
+  "tokens_used": 45374,
+  "completed_iterations": 1,
+  "best_validation_metric": 0.9020393299344501,
+  "scoring": "completed",
+  "accuracy": 0.9026462733673222,
+  "balanced_accuracy": 0.6196312326053115
+}

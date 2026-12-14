@@ -1,0 +1,10 @@
+{
+  "source_sha256": "f436751c35c31bf3c3b47139de9e2514bb1f30a752289a141a886b2b71307d58",
+  "model_csv_reads": [
+    "/private/var/folders/pv/lhln_lbd3qq1yl11njvfmj6c0000gn/T/bank-marketing-test-gpchrtry/input/train.csv",
+    "/private/var/folders/pv/lhln_lbd3qq1yl11njvfmj6c0000gn/T/bank-marketing-test-gpchrtry/input/validation.csv"
+  ],
+  "blocked_accesses": [],
+  "status": "completed",
+  "seconds": 0.4181980829889653
+}

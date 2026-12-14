@@ -1,0 +1,34 @@
+{
+  "all_available_ledger_arithmetic_and_per_attempt_caps_pass": true,
+  "all_saved_result_totals_match_ledgers": true,
+  "successful_original_evaluation_cells_within_50000": 12,
+  "duplicate_response_ids": 0,
+  "failed_partial_directories_preserved": 8,
+  "archived_files_verified_against_originals": 51,
+  "historical_development_recovery_cells_exceeding_one_cap": 2,
+  "orphans_without_ledger": 1,
+  "all_scope_totals": {
+    "known_usage_tokens": 3235506,
+    "unknown_usage_reserved_tokens": 11009,
+    "ledger_accounted_tokens": 3246515,
+    "recorded_generation_calls": 942,
+    "unknown_usage_calls": 3
+  },
+  "fresh_install_and_lock_check_passed": true,
+  "fresh_venv_and_package_cache": true,
+  "same_host_and_base_interpreter": true,
+  "original_test_suite": {
+    "passed": 62,
+    "failed": 1,
+    "reason": "outdated synthetic selection fixture missing provider"
+  },
+  "test_suite_with_documented_fixture_copy": {
+    "passed": 63,
+    "failed": 0
+  },
+  "frozen_original_test_unchanged": true,
+  "fresh_preparation_bitwise_matches_original_splits": true,
+  "all_12_programs_reproduce_24_prediction_arrays": true,
+  "external_network_attempts_during_offline_execution": 0,
+  "new_paid_api_calls": 0
+}

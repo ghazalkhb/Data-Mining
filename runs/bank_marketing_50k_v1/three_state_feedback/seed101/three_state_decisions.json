@@ -1,0 +1,210 @@
+[
+  {
+    "iteration": 0,
+    "previous_outcomes": [],
+    "absorbed_scores": [],
+    "multiplier": "1",
+    "reason": "no evidence yet",
+    "fair_share": 5000.0,
+    "released": 5000,
+    "cumulative_ceiling": 5000
+  },
+  {
+    "iteration": 1,
+    "previous_outcomes": [
+      "absorbed_improved"
+    ],
+    "absorbed_scores": [
+      0.8994
+    ],
+    "multiplier": "3/2",
+    "reason": "previous counted attempt improved the best validation score",
+    "fair_share": 5000.0,
+    "released": 7500,
+    "cumulative_ceiling": 12500
+  },
+  {
+    "iteration": 2,
+    "previous_outcomes": [
+      "absorbed_improved",
+      "improved"
+    ],
+    "absorbed_scores": [
+      0.8994,
+      null
+    ],
+    "multiplier": "3/2",
+    "reason": "previous counted attempt improved the best validation score",
+    "fair_share": 4687.5,
+    "released": 7031,
+    "cumulative_ceiling": 19531
+  },
+  {
+    "iteration": 3,
+    "previous_outcomes": [
+      "absorbed_improved",
+      "improved",
+      "missed"
+    ],
+    "absorbed_scores": [
+      0.8994,
+      null,
+      null
+    ],
+    "multiplier": "1",
+    "reason": "single counted attempt without improvement",
+    "fair_share": 4352.714285714285,
+    "released": 4352,
+    "cumulative_ceiling": 23883
+  },
+  {
+    "iteration": 4,
+    "previous_outcomes": [
+      "absorbed_improved",
+      "improved",
+      "missed",
+      "absorbed"
+    ],
+    "absorbed_scores": [
+      0.8994,
+      null,
+      null,
+      null
+    ],
+    "multiplier": "1",
+    "reason": "single counted attempt without improvement",
+    "fair_share": 4352.833333333333,
+    "released": 4352,
+    "cumulative_ceiling": 28235
+  },
+  {
+    "iteration": 5,
+    "previous_outcomes": [
+      "absorbed_improved",
+      "improved",
+      "missed",
+      "absorbed",
+      "absorbed"
+    ],
+    "absorbed_scores": [
+      0.8994,
+      null,
+      null,
+      null,
+      0.8992
+    ],
+    "multiplier": "1",
+    "reason": "single counted attempt without improvement",
+    "fair_share": 4353.0,
+    "released": 4353,
+    "cumulative_ceiling": 32588
+  },
+  {
+    "iteration": 6,
+    "previous_outcomes": [
+      "absorbed_improved",
+      "improved",
+      "missed",
+      "absorbed",
+      "absorbed",
+      "absorbed"
+    ],
+    "absorbed_scores": [
+      0.8994,
+      null,
+      null,
+      null,
+      0.8992,
+      0.8991
+    ],
+    "multiplier": "1",
+    "reason": "single counted attempt without improvement",
+    "fair_share": 4353.0,
+    "released": 4353,
+    "cumulative_ceiling": 36941
+  },
+  {
+    "iteration": 7,
+    "previous_outcomes": [
+      "absorbed_improved",
+      "improved",
+      "missed",
+      "absorbed",
+      "absorbed",
+      "absorbed",
+      "absorbed"
+    ],
+    "absorbed_scores": [
+      0.8994,
+      null,
+      null,
+      null,
+      0.8992,
+      0.8991,
+      0.8994
+    ],
+    "multiplier": "1",
+    "reason": "single counted attempt without improvement",
+    "fair_share": 4353.0,
+    "released": 4353,
+    "cumulative_ceiling": 41294
+  },
+  {
+    "iteration": 8,
+    "previous_outcomes": [
+      "absorbed_improved",
+      "improved",
+      "missed",
+      "absorbed",
+      "absorbed",
+      "absorbed",
+      "absorbed",
+      "absorbed"
+    ],
+    "absorbed_scores": [
+      0.8994,
+      null,
+      null,
+      null,
+      0.8992,
+      0.8991,
+      0.8994,
+      0.9
+    ],
+    "multiplier": "1",
+    "reason": "single counted attempt without improvement",
+    "fair_share": 4353.0,
+    "released": 4353,
+    "cumulative_ceiling": 45647
+  },
+  {
+    "iteration": 9,
+    "previous_outcomes": [
+      "absorbed_improved",
+      "improved",
+      "missed",
+      "absorbed",
+      "absorbed",
+      "absorbed",
+      "absorbed",
+      "absorbed",
+      "absorbed"
+    ],
+    "absorbed_scores": [
+      0.8994,
+      null,
+      null,
+      null,
+      0.8992,
+      0.8991,
+      0.8994,
+      0.9,
+      0.9002
+    ],
+    "multiplier": "1",
+    "reason": "single counted attempt without improvement",
+    "fair_share": 4353.0,
+    "released": 4353,
+    "cumulative_ceiling": 50000
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "status": "iteration_limit",
+  "completed_iterations": 6,
+  "attempted_iterations": 10,
+  "best_validation_metric": 0.9001,
+  "policy": "zebra",
+  "seed": 101,
+  "budget": 50000,
+  "tokens_used": 50000,
+  "accuracy": 0.9030104394270454,
+  "balanced_accuracy": 0.6330074531817539,
+  "scoring": "completed"
+}

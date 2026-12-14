@@ -1,0 +1,34 @@
+{
+  "baseline": "three_state_feedback",
+  "task": "bank_marketing",
+  "role": "evaluation",
+  "seed": 101,
+  "status": "iteration_limit",
+  "error": null,
+  "metric": "accuracy",
+  "maximize": true,
+  "best_validation_metric": 0.9011896091284293,
+  "completed_iterations": 10,
+  "attempted_iterations": 10,
+  "tokens_used": 90657,
+  "total_tokens": 100000,
+  "usage_exact": true,
+  "within_budget": true,
+  "experiment": {
+    "total_tokens": 100000,
+    "iterations": 10,
+    "model": "claude-sonnet-5-5",
+    "provider": "anthropic",
+    "output_limit": 4096,
+    "timeout": 300,
+    "search": {
+      "num_drafts": 5,
+      "debug_prob": 0.5,
+      "max_debug_depth": 3
+    }
+  },
+  "weights": null,
+  "upstream_commit": "ad73d227af481bea3de06f884f41b2993dd6453a",
+  "source_sha256": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
+  "split_manifest_sha256": "59086b0ce1f66d31c8322481caf2f3155332a664646a9652386f020bbcd5f8e2"
+}

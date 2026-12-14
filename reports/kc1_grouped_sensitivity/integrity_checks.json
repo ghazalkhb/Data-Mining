@@ -1,0 +1,12 @@
+{
+  "zero_shared_feature_groups": true,
+  "source_rows_exactly_once": true,
+  "conflicting_groups_retained": 20,
+  "all_frozen_code_hashes_match": true,
+  "all_split_hashes_match": true,
+  "all_prediction_metrics_independently_recomputed": true,
+  "model_fitting_csv_reads_train_validation_only": true,
+  "test_queries_feature_only": true,
+  "llm_calls": 0,
+  "new_llm_tokens": 0
+}

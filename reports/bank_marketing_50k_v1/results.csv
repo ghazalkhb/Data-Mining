@@ -1,0 +1,9 @@
+policy,seed,status,tokens_used,completed_iterations,attempted_iterations,best_validation_metric,accuracy,balanced_accuracy,scoring
+aide_capped,101,budget_exhausted,45437,6,7,0.9017,0.9026462733673222,0.6144569024482287,completed
+aide_capped,102,budget_exhausted,50000,6,7,0.9017,0.902889050740471,0.6202384251615642,completed
+feedback_heuristic,101,iteration_limit,48962,3,10,0.9019,0.9026462733673222,0.617749658002736,completed
+feedback_heuristic,102,iteration_limit,47667,3,10,0.9013,0.9031318281136198,0.6194344367658852,completed
+three_state_feedback,101,iteration_limit,48635,2,10,0.9002,0.902282107307599,0.6147220977404595,completed
+three_state_feedback,102,iteration_limit,48644,3,10,0.9017,0.902889050740471,0.6202384251615642,completed
+gated_feedback,101,iteration_limit,47323,6,10,0.9010682204418549,0.9025248846807478,0.6237963760083023,completed
+gated_feedback,102,iteration_limit,50000,6,10,0.9021607186210245,0.9038601602330663,0.6245487699891504,completed

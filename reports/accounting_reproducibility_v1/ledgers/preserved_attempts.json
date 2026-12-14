@@ -1,0 +1,14 @@
+{
+  "attempt_directories": [
+    "runs/all_baselines/schedule_development/exclude_california_housing/uniform/credit_g/seed42",
+    "runs/all_baselines_anthropic_50k/schedule_development/exclude_california_housing/uniform/credit_g/seed42",
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/california_housing/seed42.interrupted.partial",
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/california_housing/seed42.interrupted_partial",
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/california_housing/seed42.interrupted_partial_1",
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/california_housing/seed42.invalid_previous",
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/california_housing/seed43.invalid_previous_1",
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/california_housing/seed43.invalid_previous_2"
+  ],
+  "archive_sha256": "76337a9b2150c2a276e1fafd227c65774c92602bf0472f11c81ad1ae4864a2e6",
+  "original_files_unchanged": true
+}

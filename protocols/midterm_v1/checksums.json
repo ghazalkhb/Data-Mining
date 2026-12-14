@@ -1,0 +1,670 @@
+{
+  "external_files": {
+    "Data/california_housing.csv": {
+      "bytes": 1895154,
+      "sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f"
+    },
+    "Data/dataset_31_credit-g.arff": {
+      "bytes": 162291,
+      "sha256": "768be84ef749110d5fcac109a6541f2df190e8c6987e1dc432c0a4f29d0642f5"
+    },
+    "Data/kc1.arff": {
+      "bytes": 167423,
+      "sha256": "fe0ea9ab3977bf3d2411dc72eefed2462ef4bf750a77668bdcf2acbb351c521d"
+    },
+    "baselines/__init__.py": {
+      "bytes": 72,
+      "sha256": "b9d79a4948708187ec1f3b2331d7c43e774c3867af1ce1fe5876d9b81aa45c85"
+    },
+    "baselines/__main__.py": {
+      "bytes": 6514,
+      "sha256": "ba8f8f18e12b9874b3a89b9b41bbfe000078402c36f3d6cb280af0d653170177"
+    },
+    "baselines/aide_capped/__init__.py": {
+      "bytes": 57,
+      "sha256": "1d09d335eb89a0db58d543ce6f9b887412d4549d903d512c8208423d1edb9321"
+    },
+    "baselines/aide_capped/policy.py": {
+      "bytes": 225,
+      "sha256": "0d56385a6112a2d4e58517719e62bf561cdee3c3937192de6d8126d72bcc8bf0"
+    },
+    "baselines/budget_aware/__init__.py": {
+      "bytes": 59,
+      "sha256": "efc953ebf8f7fe53080232b4e5593d8a8d4958a7888ea08f34a51b466667f8d7"
+    },
+    "baselines/budget_aware/policy.py": {
+      "bytes": 373,
+      "sha256": "537a90b865ffc8642ac30d0fd86f390294f5727fb9b3ee16c719c5fcee41c1ca"
+    },
+    "baselines/common/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baselines/common/backend.py": {
+      "bytes": 9080,
+      "sha256": "6c5eac9bd0900f570485828cf4f7990266629a5a8c7b5bcccbfa20136460b901"
+    },
+    "baselines/common/budget.py": {
+      "bytes": 1981,
+      "sha256": "a0187b95b8eef782050a52a9245e662a482fe37a32f891e52ec119fad2ae90ef"
+    },
+    "baselines/common/data.py": {
+      "bytes": 3784,
+      "sha256": "05dc8b8f9bb7d0b4e45d14636913652094d3f2fc247d8241b69a12d00acb31ad"
+    },
+    "baselines/common/report.py": {
+      "bytes": 4593,
+      "sha256": "1206a5c808c6debd63247bb08a0d7017cbcd57c0ecd399a4d6c507f7df6d6451"
+    },
+    "baselines/common/runner.py": {
+      "bytes": 8425,
+      "sha256": "fc107bb0e19c82db485017d6d9039bfaf1847f106f2333b356ed1863f9f6ca2a"
+    },
+    "baselines/common/upstream.py": {
+      "bytes": 778,
+      "sha256": "d214562c59726b20cf255a1a87d0b7271017591df917a48591f0e496b7373461"
+    },
+    "baselines/configs/anthropic_sonnet_50k.json": {
+      "bytes": 221,
+      "sha256": "d451bcd0f2df520f9a3c5c675b613810f5fddce155a114b879ad003ab456736b"
+    },
+    "baselines/configs/default.json": {
+      "bytes": 214,
+      "sha256": "4491cac7cc85c7b414c8f715d8af7c6037103218877128074bab00e67cce21d3"
+    },
+    "baselines/configs/schedule_candidates.json": {
+      "bytes": 155,
+      "sha256": "bf7b4bd8d1e475a5646507714b281edbbfee0e9e996b78de84b2369ca974db78"
+    },
+    "baselines/equal_allocation/__init__.py": {
+      "bytes": 67,
+      "sha256": "02c27a59dfdd263234d5c20b62cb87ac354a4326b0cf050a187f60e8bbdbd68a"
+    },
+    "baselines/equal_allocation/policy.py": {
+      "bytes": 498,
+      "sha256": "f554d29090eb78bdedd965bb4a1010d1c5d9428c61644e6df0a2bad477feb8df"
+    },
+    "baselines/fixed_schedule/__init__.py": {
+      "bytes": 63,
+      "sha256": "a6653304ec41ff438f1c877a8b1367f40dd577a0028ff3b2986239b0c5392019"
+    },
+    "baselines/fixed_schedule/policy.py": {
+      "bytes": 1125,
+      "sha256": "654e8785703a20f7faf0a9ba8e59afc9efb25ab388677d6ab82a38662396d86b"
+    },
+    "baselines/fixed_schedule/select.py": {
+      "bytes": 4482,
+      "sha256": "adb940d469b8545cc4ea15739b13eb1435cf6c5daccc14f21463b5c0eb30ce4e"
+    },
+    "baselines/run_all.py": {
+      "bytes": 5887,
+      "sha256": "fee3f91e768f2074affb56b2e1b3446c730c1dd9213b5393b4e1829277aa2aeb"
+    },
+    "baselines/tests/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baselines/tests/fakes.py": {
+      "bytes": 1143,
+      "sha256": "5fdc2ce935a4133f3c7aa728f5d06bd2590a0da03c0734b4b6a51ce0366d62df"
+    },
+    "baselines/tests/test_backend.py": {
+      "bytes": 4044,
+      "sha256": "a56857a5eb0dbdbd6c2fdfff15e83bf19f537518051589bc7978743b2490a333"
+    },
+    "baselines/tests/test_integration.py": {
+      "bytes": 4568,
+      "sha256": "3f68ad2663df928ff392806dc390c19ae69d7fe9e9c96c3540846ff1f6a07019"
+    },
+    "baselines/tests/test_policies.py": {
+      "bytes": 1972,
+      "sha256": "8c537de3ce2a5dca64cb1a4bdd8786b102298b84a0896eda5d97b89a4ca838c8"
+    },
+    "baselines/tests/test_selection.py": {
+      "bytes": 2794,
+      "sha256": "8d3e8c87d6d9ec866d689cb52556d484af9bc1389c71fc634749505b70589cfa"
+    },
+    "prepared_data/california_housing/manifest.json": {
+      "bytes": 257527,
+      "sha256": "0a40bef6faa22d9f0983a1f9054d94faf00a48dcedb69aeac24ddfa8ae7dd38d"
+    },
+    "prepared_data/california_housing/test.csv": {
+      "bytes": 378579,
+      "sha256": "2b721402dffe19382d780b5473bfaf5a0f75862f0a8016583ee94dabdfca8875"
+    },
+    "prepared_data/california_housing/train.csv": {
+      "bytes": 1137904,
+      "sha256": "7dd1d63428ccd8b53ef513940f875abe58d0a18cf199ef0271e4b1108058f2c5"
+    },
+    "prepared_data/california_housing/validation.csv": {
+      "bytes": 378843,
+      "sha256": "80a20836fb6dd1360a51077d0c11b75621b7097e0136ed74b7863c059ce6881d"
+    },
+    "prepared_data/credit_g/manifest.json": {
+      "bytes": 11198,
+      "sha256": "781248bc283792e229e6b9dbafad11eb89984d9978e0b4f3e9895c60b9f9a4db"
+    },
+    "prepared_data/credit_g/test.csv": {
+      "bytes": 30665,
+      "sha256": "00297d0dc2a0e1836798e09c3edcf14119f4ea71e27a698f35bd67016824bcbd"
+    },
+    "prepared_data/credit_g/train.csv": {
+      "bytes": 91998,
+      "sha256": "c8bb2d0ba95961f88ff6f39b7139c0b428a0f0e7cb86fb50b811280575abf327"
+    },
+    "prepared_data/credit_g/validation.csv": {
+      "bytes": 30911,
+      "sha256": "046e9657884af658cdc8bdba8fedc07e55cddf962911f5913bc35a09ace01af0"
+    },
+    "prepared_data/kc1/manifest.json": {
+      "bytes": 24503,
+      "sha256": "bfe234a168460b88c971fd718b30392441993599be1d379d82415ac140d206b3"
+    },
+    "prepared_data/kc1/test.csv": {
+      "bytes": 43305,
+      "sha256": "7a11bee1e9ab312c1701243cfd7d8c23bd0c513b9e351c79dbfa3d7a5098834b"
+    },
+    "prepared_data/kc1/train.csv": {
+      "bytes": 130521,
+      "sha256": "6be07ba920d3c0f66076599ec27bc0062cf840a11f25d9e5fc8715540a74584b"
+    },
+    "prepared_data/kc1/validation.csv": {
+      "bytes": 43608,
+      "sha256": "506ebd7924bdd532ea88fa360470fb91e4f1971d022d41a1bc8507373de38a64"
+    },
+    "prepared_data/kc1_grouped_sensitivity/manifest.json": {
+      "bytes": 27358,
+      "sha256": "a6ab4308f87b216a9e37220436b25dff15fd4a10970c0898a5fbe432af167017"
+    },
+    "prepared_data/kc1_grouped_sensitivity/row_assignments.csv": {
+      "bytes": 58209,
+      "sha256": "c7bccf5ac5368b1542c7865d8d149b790a54107f5d9cc476dd430a057a0843f7"
+    },
+    "prepared_data/kc1_grouped_sensitivity/test.csv": {
+      "bytes": 43308,
+      "sha256": "d9618ff03b3640565f8b9969c707f9bc74f248c68978f6e9098e4794207ba31c"
+    },
+    "prepared_data/kc1_grouped_sensitivity/train.csv": {
+      "bytes": 130665,
+      "sha256": "25809d9d8fc7ef93aced56531d2c607c38daad0231fee8fd057b76432fb1e542"
+    },
+    "prepared_data/kc1_grouped_sensitivity/validation.csv": {
+      "bytes": 43461,
+      "sha256": "a53f86fc90c3e8cfc4b3a60e8724603d1484bb73e7110276343024f7c11c5567"
+    },
+    "protocols/protocol_v1_spec.md": {
+      "bytes": 12240,
+      "sha256": "cdfaf54d74525acbcb485b20f48b123f37f01776f738cd146256b1a6c930d1af"
+    },
+    "pyproject.toml": {
+      "bytes": 710,
+      "sha256": "597a9db320cb428e5e40bdb077ea2afc2e0641dece88a92c938e0d5883919ea7"
+    },
+    "reports/kc1_grouped_sensitivity/protocol.json": {
+      "bytes": 27358,
+      "sha256": "a6ab4308f87b216a9e37220436b25dff15fd4a10970c0898a5fbe432af167017"
+    },
+    "runs/all_baselines_anthropic_50k_v2/evaluation/kc1/aide_capped/seed42/best_solution.py": {
+      "bytes": 1845,
+      "sha256": "eb90ed0430596704078455e185d7734e938c9c820cda02f88b5047b3f0b928cc"
+    },
+    "runs/all_baselines_anthropic_50k_v2/evaluation/kc1/budget_aware/seed42/best_solution.py": {
+      "bytes": 1360,
+      "sha256": "d497e8624fe4e6f2b4752ca95635da189f433f5bf58d609499b6d4e4dd160336"
+    },
+    "runs/all_baselines_anthropic_50k_v2/evaluation/kc1/equal_allocation/seed42/best_solution.py": {
+      "bytes": 1685,
+      "sha256": "a79502ef0823ce1650e4ef83e549d484df3935c7ad1df75ce19c83ff51be9f49"
+    },
+    "runs/all_baselines_anthropic_50k_v2/evaluation/kc1/fixed_schedule/seed42/best_solution.py": {
+      "bytes": 2037,
+      "sha256": "33592962fd273ede0ea5085dcfda69e5d58060454714b04f62978f51f6087e65"
+    },
+    "runs/all_baselines_anthropic_50k_v2/frozen_schedules/exclude_california_housing/frozen_schedule.json": {
+      "bytes": 5112,
+      "sha256": "fa6cf42ecc842af4d31fb9856298976bc84a405ef4466504919683679b09831f"
+    },
+    "runs/all_baselines_anthropic_50k_v2/frozen_schedules/exclude_credit_g/frozen_schedule.json": {
+      "bytes": 5036,
+      "sha256": "7c54d08f3e22d56b74b02524cd0b93bcf40d596f3bf430ec847b9ca60a1eb780"
+    },
+    "runs/all_baselines_anthropic_50k_v2/frozen_schedules/exclude_kc1/frozen_schedule.json": {
+      "bytes": 4977,
+      "sha256": "67482d27bee298fd4792f34674fc2f6f0216b3ae1ea215b7086fcd277edc8ffd"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/front_loaded/credit_g/seed42/result.json": {
+      "bytes": 991,
+      "sha256": "a8796a4afa9d6b2b709741333711b7afed9991cc1605bfebd1b74a604e1d1d01"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/front_loaded/credit_g/seed43/result.json": {
+      "bytes": 993,
+      "sha256": "d6db8d3635da7624a09cc2b1a1c279e3a9b657089501a69d2ee43423b763b178"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/front_loaded/credit_g/seed44/result.json": {
+      "bytes": 993,
+      "sha256": "4c760fe582b10dbd57a0f876c87526613e1a68952f87f4e1c9770321241895cc"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/front_loaded/kc1/seed42/result.json": {
+      "bytes": 989,
+      "sha256": "21033d81a36f86acc5259f0b372fbaf788bf17af5314cb1ee74780b51fe0cc38"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/front_loaded/kc1/seed43/result.json": {
+      "bytes": 1001,
+      "sha256": "82260dfadfa866a3f30a9ca14015ce5858b5e8f99e48cd87ed33e2eced2cca07"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/front_loaded/kc1/seed44/result.json": {
+      "bytes": 1001,
+      "sha256": "dcf2fcb909aadbb07dd870795cbcca40ec91e6ef313790e9070f21753ed682bb"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/refinement_reserved/credit_g/seed42/result.json": {
+      "bytes": 993,
+      "sha256": "9e2d99be9d1ad140e959f6244f6e98a08045a8c4743183ff5ea02f537f57c113"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/refinement_reserved/credit_g/seed43/result.json": {
+      "bytes": 992,
+      "sha256": "c7365eeb02e97a808948dc41fd77ca64062d7679c6addb56cadd5fdbfa06a80e"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/refinement_reserved/credit_g/seed44/result.json": {
+      "bytes": 993,
+      "sha256": "d188fcfb0a1702c2bae658752f28e3c46a00e403abca9060bbfd2bc05dbfe6aa"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/refinement_reserved/kc1/seed42/result.json": {
+      "bytes": 989,
+      "sha256": "b2f636457680de37b3125c6c0f032ba538cc0fbeb1254fac50c7255a2d9735d2"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/refinement_reserved/kc1/seed43/result.json": {
+      "bytes": 989,
+      "sha256": "2db22dc37ac8cf76a949342bd8ad23227cee2af27cb0a191c0d7941dcf429e99"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/refinement_reserved/kc1/seed44/result.json": {
+      "bytes": 989,
+      "sha256": "872a15aa4ca02d2b79a0ea5445895324374c583c0df6a9e6029b37ffe434fbf6"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/uniform/credit_g/seed42/result.json": {
+      "bytes": 991,
+      "sha256": "deef3b687fd7dc6acb136092d61834a771908600ec5e24b70b943c26102d0853"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/uniform/credit_g/seed43/result.json": {
+      "bytes": 992,
+      "sha256": "71026f2bb55fc78a30d3382a658c8388daaacc76f133ace753eaff4f384a75e5"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/uniform/credit_g/seed44/result.json": {
+      "bytes": 993,
+      "sha256": "6e1f388cf81a898885c5574a6a5479209f8e4e720e19ddfd76d3e32fa3c19f5a"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/uniform/kc1/seed42/result.json": {
+      "bytes": 989,
+      "sha256": "69fb2e1cf4ecb81bf7fc7bf9ae6dae25f8df0469afb703ff38225f072e626a66"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/uniform/kc1/seed43/result.json": {
+      "bytes": 989,
+      "sha256": "94e8364ec6d84b564bdfb0fc254e0f4f4466dacf42aee52f542a8cd09a5a5678"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_california_housing/uniform/kc1/seed44/result.json": {
+      "bytes": 989,
+      "sha256": "319ddcc463fa9286047ed4dc772408aaaa924f47914ab43b39e8950fc7a80c64"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/front_loaded/california_housing/seed42/result.json": {
+      "bytes": 1002,
+      "sha256": "f9e658da15759efbae885ce5c4cb5acc0d2099be99d2d9a06ce515a6d4c0108b"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/front_loaded/california_housing/seed43/result.json": {
+      "bytes": 1002,
+      "sha256": "ec143a8a236b8d7debc6681294bb52e06c994302ba3a02397ba9594fed918a7b"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/front_loaded/california_housing/seed44/result.json": {
+      "bytes": 1002,
+      "sha256": "ee383b40e91577f86bc682fd46e3623942a3875ea617b007aadb5b57f41815cd"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/front_loaded/kc1/seed42/result.json": {
+      "bytes": 989,
+      "sha256": "c9c11b2d227689ae0b73fe04c05677cf96bdf3b3453ef40f239cf0a44efadcc0"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/front_loaded/kc1/seed43/result.json": {
+      "bytes": 989,
+      "sha256": "75c53ff0ec99f9672b652ca8f85ed8b1b780ed5153db971431843e3cb9db5afc"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/front_loaded/kc1/seed44/result.json": {
+      "bytes": 989,
+      "sha256": "6995708ebd070b1197e5f46cceaecfc19821c0c4036a6de80a7ca5dd070c0ea8"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/refinement_reserved/california_housing/seed42/result.json": {
+      "bytes": 1002,
+      "sha256": "2668d8edd5ffabd4273d6d5b92ebc54fda9dd98f8e546877bed4019f555403d7"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/refinement_reserved/california_housing/seed43/result.json": {
+      "bytes": 1002,
+      "sha256": "1570d3af5601d150c4e6e270a4d44ec3b9bac530a4f0f16a3a9e2f429db58d2a"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/refinement_reserved/california_housing/seed44/result.json": {
+      "bytes": 1002,
+      "sha256": "3e9b59e013babfc0d1590f470555684fe1b59603dcc894ba09e9cc7295e2be86"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/refinement_reserved/kc1/seed42/result.json": {
+      "bytes": 989,
+      "sha256": "7ff51813165018b7e55b12ceb34e62f877af1db4038c45dad6b6285cbb36e9fa"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/refinement_reserved/kc1/seed43/result.json": {
+      "bytes": 1001,
+      "sha256": "b0bda01e9186bda40e3d6726fa067b9b61c56d831475c03c40b5d8f65067000c"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/refinement_reserved/kc1/seed44/result.json": {
+      "bytes": 1001,
+      "sha256": "84a28103a4de7754336fb06b015b20b746af12050381b6a9f190130411df5ff1"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/uniform/california_housing/seed42/result.json": {
+      "bytes": 1002,
+      "sha256": "92a12fd844a7e83e7a114250545fa59cc215e51599cf1d8c7300d9e19df28f93"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/uniform/california_housing/seed43/result.json": {
+      "bytes": 1002,
+      "sha256": "4affd3dede2100459e6711d72c94df1537d73bd2ebbf220f5bade5d3300b1213"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/uniform/california_housing/seed44/result.json": {
+      "bytes": 1001,
+      "sha256": "a2e362651a326f759ec14674c92517d7f29cca0b69d94cfd4841590b9434adf3"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/uniform/kc1/seed42/result.json": {
+      "bytes": 989,
+      "sha256": "f8289654a3b754c4e345716272528c9190ddc1673f3b0b529ee5e4f9642be3cf"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/uniform/kc1/seed43/result.json": {
+      "bytes": 990,
+      "sha256": "2e60143d914dc32e9a9b2acadec686b94b4dfa7763f18f0a9790dc3aa1a5bdd1"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_credit_g/uniform/kc1/seed44/result.json": {
+      "bytes": 989,
+      "sha256": "cf15d5a4dbe09bef70762f2df40431393e70c6effe8c94d85876a500dcb475e6"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/front_loaded/california_housing/seed42/result.json": {
+      "bytes": 1002,
+      "sha256": "509a43ab96e7a8b2d000f006238f153c3dcecf996cd060c3ac77350341851715"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/front_loaded/california_housing/seed43/result.json": {
+      "bytes": 1002,
+      "sha256": "97070f9f61ccb5c9a016eea2eee68bc6c04f7afc5d001ed72d314799a807d689"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/front_loaded/california_housing/seed44/result.json": {
+      "bytes": 1002,
+      "sha256": "2304cde3e85743cbed88212a13f1bf84882f17540bc8e72fe700d93a78b8148a"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/front_loaded/credit_g/seed42/result.json": {
+      "bytes": 993,
+      "sha256": "84c110d777fb00ee9536b53dfa668f10f88d399b89d2a2932026b3663e696d27"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/front_loaded/credit_g/seed43/result.json": {
+      "bytes": 993,
+      "sha256": "eda69a9f12823041f65c5bee91b37524eb22a1281d9f8307949a60d216d4fa27"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/front_loaded/credit_g/seed44/result.json": {
+      "bytes": 992,
+      "sha256": "1ec8383aa6894527f9cf748573dd557722d91a98cadcd3d9027d97123aa1227f"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/california_housing/seed42/result.json": {
+      "bytes": 1002,
+      "sha256": "aea77aa21dce783838e738c3182f61e99d8729b43950a4495addbf08afd660d7"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/california_housing/seed43/result.json": {
+      "bytes": 1002,
+      "sha256": "0c300864a82a0fa9141a549e6e1ce7886055387005fe35e3357532d215f5ac8c"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/california_housing/seed44/result.json": {
+      "bytes": 1002,
+      "sha256": "91caa2050e1b74650bc593c3e1cc3bcdb7c95a9d25239ab1c3a99fa8270dcc22"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/credit_g/seed42/result.json": {
+      "bytes": 993,
+      "sha256": "9aa86be1f8483de26107884ef33a2e9a49be3e5571a7abba240e3964b3958b23"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/credit_g/seed43/result.json": {
+      "bytes": 991,
+      "sha256": "928dda7d5ce8cbec69f00c7809d420b7c4f5cdd3ea081e25a96952146b9c2a2a"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/credit_g/seed44/result.json": {
+      "bytes": 992,
+      "sha256": "824fda4b9268593cc8fe240d41949fdab2b1257875e39e276a21f745f7699ac9"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/uniform/california_housing/seed42/result.json": {
+      "bytes": 1002,
+      "sha256": "5a12fe12cb98380f0ae8dabb3d92fdc190e8a20500eabf7a0cb1884f5bd4fbd7"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/uniform/california_housing/seed43/result.json": {
+      "bytes": 1002,
+      "sha256": "100e92096279ead23d7a033c0a57326ec661308f6e8f86c3dd8210cf3414b382"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/uniform/california_housing/seed44/result.json": {
+      "bytes": 1002,
+      "sha256": "bab8f9ca3c9d741ef873b15880b76057b05ed8f5082a7364fd30e6d7079514d1"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/uniform/credit_g/seed42/result.json": {
+      "bytes": 993,
+      "sha256": "e4c7e1badb5b0df6b8a7a6704fb601a2157080cd7cd004a4a53c1b8f917e20ec"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/uniform/credit_g/seed43/result.json": {
+      "bytes": 993,
+      "sha256": "7ba5381577388007504d6b18cd566fb1cc8efcec3414ac6bf1c6ef733e9c1290"
+    },
+    "runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/uniform/credit_g/seed44/result.json": {
+      "bytes": 992,
+      "sha256": "bebaa37a1af86de94ed39f816e2b1b0ebd660005b71b77a5ce7fb4ac01c8d337"
+    },
+    "runs/kc1_grouped_sensitivity/sources/aide_capped.py": {
+      "bytes": 1845,
+      "sha256": "eb90ed0430596704078455e185d7734e938c9c820cda02f88b5047b3f0b928cc"
+    },
+    "runs/kc1_grouped_sensitivity/sources/budget_aware.py": {
+      "bytes": 1360,
+      "sha256": "d497e8624fe4e6f2b4752ca95635da189f433f5bf58d609499b6d4e4dd160336"
+    },
+    "runs/kc1_grouped_sensitivity/sources/equal_allocation.py": {
+      "bytes": 1685,
+      "sha256": "a79502ef0823ce1650e4ef83e549d484df3935c7ad1df75ce19c83ff51be9f49"
+    },
+    "runs/kc1_grouped_sensitivity/sources/fixed_schedule.py": {
+      "bytes": 2037,
+      "sha256": "33592962fd273ede0ea5085dcfda69e5d58060454714b04f62978f51f6087e65"
+    },
+    "scripts/audit_kc1_duplicates.py": {
+      "bytes": 6953,
+      "sha256": "e5eebfa6d3d316219c67f5c7ce5c33bce61a837a9cfdbda3e1f93fc94532f065"
+    },
+    "scripts/audit_selected_solutions.py": {
+      "bytes": 13581,
+      "sha256": "7d4712b448bbd2daace9702503d3a0d21d8208d0a152bf287916c40935968954"
+    },
+    "scripts/freeze_experiment_protocol.py": {
+      "bytes": 21268,
+      "sha256": "39693a68b9da058451f10c9502f0618ab12900849800574bd25562bd6cf2bee6"
+    },
+    "scripts/run_kc1_grouped_sensitivity.py": {
+      "bytes": 22795,
+      "sha256": "5e0e94484b9da174c918fb76593380082c7f832afb3b33000ea1c31f52d755f7"
+    },
+    "scripts/tests/test_frozen_protocol.py": {
+      "bytes": 4706,
+      "sha256": "cce74fb6a01b0b9f743a76b9d5cf6b2c1f1e1f2409e8486b0d588ab50e7780b5"
+    },
+    "third_party/aideml/LICENSE": {
+      "bytes": 1068,
+      "sha256": "723b16d1701dfb2d280d229ff84f3056df65b6b00ad8419ec6cb7da2fdd8f616"
+    },
+    "third_party/aideml/UPSTREAM.json": {
+      "bytes": 3523,
+      "sha256": "9b1ce21ba2418fc0cd003193db859429018292b49a6f92ed56efcea6cab4e851"
+    },
+    "third_party/aideml/aide/__init__.py": {
+      "bytes": 2127,
+      "sha256": "8bd6b86802b87893863cf1f7c9c3d918fad9fef69cad429132a20a545d6ab5e1"
+    },
+    "third_party/aideml/aide/agent.py": {
+      "bytes": 18784,
+      "sha256": "2748e393b4fa1bd9291a50d03dcaf0d62aaea908b4576c9131e9fb7d2b04607a"
+    },
+    "third_party/aideml/aide/backend/__init__.py": {
+      "bytes": 3032,
+      "sha256": "28c4ef69db91acf842f37e9e7eb64be7c0845f5499ae0a57a25f7172eb99dd03"
+    },
+    "third_party/aideml/aide/backend/backend_anthropic.py": {
+      "bytes": 4590,
+      "sha256": "a96d98e582f1c8547f445243c2e08f4535e649fca1499ea52d73ed44c36ace3c"
+    },
+    "third_party/aideml/aide/backend/backend_gemini.py": {
+      "bytes": 5143,
+      "sha256": "54646afdee9567f19acc4658dbcffe75b7229db25f7d71c72c064a50e2e49cda"
+    },
+    "third_party/aideml/aide/backend/backend_openai.py": {
+      "bytes": 5133,
+      "sha256": "9477c62523c154bfff0a8be86a00484b6d4bef72125acd4b6e3c68141c29c035"
+    },
+    "third_party/aideml/aide/backend/backend_openrouter.py": {
+      "bytes": 2408,
+      "sha256": "8be1b3908c02d9448dbbb3404cbcd94ec0d595c0c4f36cdb56091da0e262cdc3"
+    },
+    "third_party/aideml/aide/backend/utils.py": {
+      "bytes": 3386,
+      "sha256": "cd36aabb776391404a7d29608a4dad420f2929948ad0dd737bd36b67e2282089"
+    },
+    "third_party/aideml/aide/example_tasks/bitcoin_price.md": {
+      "bytes": 207,
+      "sha256": "961c7ef44271fcc9c1adecfbada5f0e27b868e445153015ba612333e75fadf9e"
+    },
+    "third_party/aideml/aide/example_tasks/bitcoin_price/BTC-USD.csv": {
+      "bytes": 41966,
+      "sha256": "ca388783a9c655f256dc1ce5af5d6b876846e1ca428979a1d096f7b25324e487"
+    },
+    "third_party/aideml/aide/example_tasks/house_prices.md": {
+      "bytes": 1356,
+      "sha256": "5e2b26784a774ffb284a32e39292c12ae67c6fb7712a40e9e7926b9bb8c4b915"
+    },
+    "third_party/aideml/aide/example_tasks/house_prices/data_description.txt": {
+      "bytes": 13370,
+      "sha256": "356a4670aa688afa8ba44b1365b633fbbac2dae535fe4638532630607d64070d"
+    },
+    "third_party/aideml/aide/example_tasks/house_prices/sample_submission.csv": {
+      "bytes": 31939,
+      "sha256": "f19e99699b925aa3085c8d2ae43c62f15fbcd35e4a953b98025f8392c3ffa807"
+    },
+    "third_party/aideml/aide/example_tasks/house_prices/test.csv": {
+      "bytes": 451405,
+      "sha256": "8fdd3d829d4d986b58f845c9553b225e67dd8383624d90fb6ca1d4bed5798c1e"
+    },
+    "third_party/aideml/aide/example_tasks/house_prices/train.csv": {
+      "bytes": 460676,
+      "sha256": "1e18addf81e5e4d347cc17ee6075bbe4a42b7fa26b9e5b063e8f692a5f929d41"
+    },
+    "third_party/aideml/aide/interpreter.py": {
+      "bytes": 12281,
+      "sha256": "a0b6a16302dd15bd189be79c604bf2300870e174370c59243114ad10a2b2b7b6"
+    },
+    "third_party/aideml/aide/journal.py": {
+      "bytes": 8807,
+      "sha256": "6539cac937ef65af1ee6f05c6434ec66c2d3c268460c74f13eba4fa7bf9b6020"
+    },
+    "third_party/aideml/aide/journal2report.py": {
+      "bytes": 1427,
+      "sha256": "54c6a88a9b081d6152367bd30ab6d42bc273a33f489017704c29154b1f29b6ba"
+    },
+    "third_party/aideml/aide/run.py": {
+      "bytes": 4612,
+      "sha256": "71191f2795a43928a99951508a344784e739a2b4e3742eb56070890d539d4fe1"
+    },
+    "third_party/aideml/aide/utils/__init__.py": {
+      "bytes": 3322,
+      "sha256": "3b8cd224551d398763d9f16e10eae6280b8e0e653a316890e5c1cc9572928ac8"
+    },
+    "third_party/aideml/aide/utils/config.py": {
+      "bytes": 6008,
+      "sha256": "d7421b997a45289904ae4d394cf301c7e7317209eb7a8eb5883a50ab6a771a8d"
+    },
+    "third_party/aideml/aide/utils/config.yaml": {
+      "bytes": 2156,
+      "sha256": "a4932a02a2e397168338fc58cafa17e1d6f1579d9f0e01016d66e1190dff1ac3"
+    },
+    "third_party/aideml/aide/utils/data_preview.py": {
+      "bytes": 5288,
+      "sha256": "dfdce7327e7554370aca5b111d4a766393f01360773fbf2968bae7f8c2bef6f4"
+    },
+    "third_party/aideml/aide/utils/metric.py": {
+      "bytes": 2936,
+      "sha256": "0e99884a28720fc2487c6d2e3825ce8ec2cac5390018f343a79fbcb0e2907eb8"
+    },
+    "third_party/aideml/aide/utils/response.py": {
+      "bytes": 2755,
+      "sha256": "d166ee59f885fa5becb17d269f9f9ab1a7296054fce22a053d726a785fdd0ae8"
+    },
+    "third_party/aideml/aide/utils/serialize.py": {
+      "bytes": 1463,
+      "sha256": "e434f2ddd97a1894a9b724fe375be7f9fb892e5a6a27290d5f45d5bc1211bf35"
+    },
+    "third_party/aideml/aide/utils/tree_export.py": {
+      "bytes": 2844,
+      "sha256": "082be6c05bafcc9963e6f9dbaea789629e4b0e0506ee545d85cea5537a6cfd84"
+    },
+    "third_party/aideml/aide/utils/viz_templates/template.html": {
+      "bytes": 1675,
+      "sha256": "ebaf0e5b9797646f88ba53c6a65ae2664de604b36e1867d371fbecd176d5477d"
+    },
+    "third_party/aideml/aide/utils/viz_templates/template.js": {
+      "bytes": 8969,
+      "sha256": "d90fb11fc5f60a76e69774968a58005c2b427e0cbab2e6167940ea466c7ade9e"
+    },
+    "third_party/aideml/aide/webui/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "third_party/aideml/aide/webui/app.py": {
+      "bytes": 21257,
+      "sha256": "040cfe3fb38891d63d699e2ea6312e21059e6d86d99c364f58c6d0458a30956f"
+    },
+    "third_party/aideml/aide/webui/style.css": {
+      "bytes": 3449,
+      "sha256": "e1d3a0e8eb3c9518ca18fcea8700aaa2bc81c51065a00713f2c75616b637a42d"
+    },
+    "uv.lock": {
+      "bytes": 194870,
+      "sha256": "8f4efedfcb447126214c56c0a479c97a70808a97887fa76ee1eca9d889a47bf7"
+    }
+  },
+  "frozen_files": {
+    "protocols/midterm_v1/PROTOCOL.md": {
+      "bytes": 12240,
+      "sha256": "cdfaf54d74525acbcb485b20f48b123f37f01776f738cd146256b1a6c930d1af"
+    },
+    "protocols/midterm_v1/agent_config.json": {
+      "bytes": 221,
+      "sha256": "d451bcd0f2df520f9a3c5c675b613810f5fddce155a114b879ad003ab456736b"
+    },
+    "protocols/midterm_v1/frozen_schedules/california_housing.json": {
+      "bytes": 5112,
+      "sha256": "fa6cf42ecc842af4d31fb9856298976bc84a405ef4466504919683679b09831f"
+    },
+    "protocols/midterm_v1/frozen_schedules/credit_g.json": {
+      "bytes": 5036,
+      "sha256": "7c54d08f3e22d56b74b02524cd0b93bcf40d596f3bf430ec847b9ca60a1eb780"
+    },
+    "protocols/midterm_v1/frozen_schedules/kc1.json": {
+      "bytes": 4977,
+      "sha256": "67482d27bee298fd4792f34674fc2f6f0216b3ae1ea215b7086fcd277edc8ffd"
+    },
+    "protocols/midterm_v1/grouped_protocol.json": {
+      "bytes": 27358,
+      "sha256": "388f9cf3750bef0ccdb28cf6022099618327259a455629def8cf65ade5743071"
+    },
+    "protocols/midterm_v1/historical/grouped_sensitivity_results.json": {
+      "bytes": 7206,
+      "sha256": "be1a3bbe5ee31687b7d345a248eb68d293a6a8f531abdc3c1a61692ed0950e7a"
+    },
+    "protocols/midterm_v1/historical/original_pilot_report.json": {
+      "bytes": 14159,
+      "sha256": "92803388fe8cd5be7b2ae3a4f69255c8c6a697a8172277def055fb1db2a0c881"
+    },
+    "protocols/midterm_v1/protocol.json": {
+      "bytes": 9433,
+      "sha256": "0b77f6c7ecdd83a22eb722bd1dcf013538423ff24f110eef37833b34aa61750a"
+    },
+    "protocols/midterm_v1/schedule_candidates.json": {
+      "bytes": 155,
+      "sha256": "bf7b4bd8d1e475a5646507714b281edbbfee0e9e996b78de84b2369ca974db78"
+    }
+  }
+}

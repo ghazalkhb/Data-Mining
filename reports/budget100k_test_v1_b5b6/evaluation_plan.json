@@ -1,0 +1,9 @@
+{
+  "scope": "Independent original-split test scoring under amendment_budget100k_v1",
+  "runs": "/Users/sarafehresti/Documents/GitHub/Data-Mining/runs/budget100k_v1_run2",
+  "evaluator_sha256": "3f7d26434e10c925ce30fdc9a61994928ac0caccdc37868454b7d485c6e53bbe",
+  "sela_evaluator_sha256": "0909492877afcb7ef2ffd33450bce6858e4d3e712e3ac25e3a3bc4e7afb077ae",
+  "wrapper_sha256": "19470a7145c9cc2c34d79aa459321583109ee399f9868238e08b083912732152",
+  "amendment_checksums_sha256": "e3dca34993ab49189dd3678c67ffd3abc123a240cc3fd6fc5efc2e8f36afc422",
+  "llm_calls": 0
+}

@@ -1,0 +1,9 @@
+{
+  "errors": [
+    {
+      "task": 3,
+      "error": "DuplicateError: Expected unique column names, got:\n- 'poutcome_success' 2 times"
+    }
+  ],
+  "blocked": []
+}

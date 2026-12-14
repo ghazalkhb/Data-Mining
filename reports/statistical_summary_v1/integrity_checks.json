@@ -1,0 +1,13 @@
+{
+  "individual_records_including_references": 20,
+  "final_metric_summaries_with_n1_and_null_sd": 170,
+  "pairwise_difference_rows_checked": 204,
+  "development_runs": 54,
+  "development_groups_with_verified_sample_sd": 18,
+  "development_sd_ddof": 1,
+  "input_and_summary_script_hashes_verified": true,
+  "tracks_splits_and_datasets_not_pooled": true,
+  "targeted_summary_tests_passed": 9,
+  "new_model_fits": 0,
+  "new_llm_calls": 0
+}

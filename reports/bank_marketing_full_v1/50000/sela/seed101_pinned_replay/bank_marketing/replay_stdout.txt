@@ -1,0 +1,162 @@
+Dataset info:
+{
+  "name": "bank_marketing",
+  "description": "",
+  "target_col": "y",
+  "metadata": {
+    "NumberOfClasses": 2,
+    "NumberOfFeatures": 20,
+    "NumberOfInstances": 24712,
+    "NumberOfInstancesWithMissingValues": 0,
+    "NumberOfMissingValues": 0,
+    "NumberOfNumericFeatures": 9,
+    "NumberOfSymbolicFeatures": 11
+  },
+  "df_head": " age         job  marital           education default housing loan   contact month day_of_week  campaign  pdays  previous    poutcome  emp.var.rate  cons.price.idx  cons.conf.idx  euribor3m  nr.employed  y\n  53     retired  married            basic.4y      no      no   no telephone   may         thu        23    999         0 nonexistent           1.1          93.994          -36.4      4.860       5191.0 no\n  55     retired divorced professional.course      no      no  yes telephone   may         wed         2    999         0 nonexistent           1.1          93.994          -36.4      4.857       5191.0 no\n  27     student   single   university.degree      no     yes   no telephone   aug         wed         1      0         5     success          -1.7          94.027          -38.3      0.900       4991.6 no\n  33  technician   single   university.degree      no      no   no  cellular   nov         mon         1    999         0 nonexistent          -0.1          93.200          -42.0      4.191       5195.8 no\n  27 blue-collar  married            basic.9y      no     yes   no  cellular   may         tue         1     11         1     success          -1.8          92.893          -46.2      1.291       5099.1 no"
+}
+
+Shapes: train (24712, 20) dev (8238, 20) test (8238, 19)
+
+Columns in train but not test: {'y'}
+Columns in test but not train: set()
+
+Dtypes:
+age                 int64
+job                object
+marital            object
+education          object
+default            object
+housing            object
+loan               object
+contact            object
+month              object
+day_of_week        object
+campaign            int64
+pdays               int64
+previous            int64
+poutcome           object
+emp.var.rate      float64
+cons.price.idx    float64
+cons.conf.idx     float64
+euribor3m         float64
+nr.employed       float64
+y                  object
+dtype: object
+
+Missing values (train/dev/test):
+                train  dev  test
+age                 0    0   0.0
+campaign            0    0   0.0
+cons.conf.idx       0    0   0.0
+cons.price.idx      0    0   0.0
+contact             0    0   0.0
+day_of_week         0    0   0.0
+default             0    0   0.0
+education           0    0   0.0
+emp.var.rate        0    0   0.0
+euribor3m           0    0   0.0
+housing             0    0   0.0
+job                 0    0   0.0
+loan                0    0   0.0
+marital             0    0   0.0
+month               0    0   0.0
+nr.employed         0    0   0.0
+pdays               0    0   0.0
+poutcome            0    0   0.0
+previous            0    0   0.0
+y                   0    0   NaN
+
+Target distribution (train):
+y
+no     21928
+yes     2784
+Name: count, dtype: int64
+y
+no     0.887342
+yes    0.112658
+Name: proportion, dtype: float64
+
+Target distribution (dev):
+y
+no     0.887351
+yes    0.112649
+Name: proportion, dtype: float64
+
+Categorical columns: ['job', 'marital', 'education', 'default', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'poutcome']
+Numeric columns: ['age', 'campaign', 'pdays', 'previous', 'emp.var.rate', 'cons.price.idx', 'cons.conf.idx', 'euribor3m', 'nr.employed']
+
+Categorical cardinality and top values:
+- job: 12 unique; unseen in test: set()
+{'admin.': 6200, 'blue-collar': 5607, 'technician': 4046, 'services': 2388, 'management': 1756, 'retired': 1033, 'entrepreneur': 885, 'self-employed': 837, 'housemaid': 647, 'unemployed': 586, 'student': 528, 'unknown': 199}
+- marital: 4 unique; unseen in test: set()
+{'married': 14984, 'single': 6885, 'divorced': 2793, 'unknown': 50}
+- education: 8 unique; unseen in test: set()
+{'university.degree': 7289, 'high.school': 5661, 'basic.9y': 3671, 'professional.course': 3146, 'basic.4y': 2489, 'basic.6y': 1392, 'unknown': 1052, 'illiterate': 12}
+- default: 3 unique; unseen in test: set()
+{'no': 19522, 'unknown': 5188, 'yes': 2}
+- housing: 3 unique; unseen in test: set()
+{'yes': 12950, 'no': 11161, 'unknown': 601}
+- loan: 3 unique; unseen in test: set()
+{'no': 20345, 'yes': 3766, 'unknown': 601}
+- contact: 2 unique; unseen in test: set()
+{'cellular': 15653, 'telephone': 9059}
+- month: 10 unique; unseen in test: set()
+{'may': 8262, 'jul': 4313, 'aug': 3740, 'jun': 3190, 'nov': 2430, 'apr': 1543, 'oct': 453, 'sep': 359, 'mar': 319, 'dec': 103}
+- day_of_week: 5 unique; unseen in test: set()
+{'thu': 5143, 'mon': 5111, 'wed': 4880, 'tue': 4815, 'fri': 4763}
+- poutcome: 3 unique; unseen in test: set()
+{'nonexistent': 21316, 'failure': 2575, 'success': 821}
+
+Numeric summary:
+                  count         mean         std  ...       50%       75%       max
+age             24712.0    40.005261   10.427477  ...    38.000    47.000    98.000
+campaign        24712.0     2.570856    2.781306  ...     2.000     3.000    56.000
+pdays           24712.0   962.074377  187.891516  ...   999.000   999.000   999.000
+previous        24712.0     0.175097    0.500389  ...     0.000     0.000     7.000
+emp.var.rate    24712.0     0.085234    1.570108  ...     1.100     1.400     1.400
+cons.price.idx  24712.0    93.578030    0.580569  ...    93.749    93.994    94.767
+cons.conf.idx   24712.0   -40.499753    4.632525  ...   -41.800   -36.400   -26.900
+euribor3m       24712.0     3.621349    1.736385  ...     4.857     4.961     5.045
+nr.employed     24712.0  5166.958947   72.602219  ...  5191.000  5228.100  5228.100
+
+[9 rows x 8 columns]
+
+Special value checks:
+pdays == -1 share: 0.0
+previous == 0 share: 0.8625768857235351
+
+Correlation of numeric features with binary target:
+Positive (minority) class: yes
+previous          0.229826
+cons.conf.idx     0.057415
+age               0.031009
+campaign         -0.063747
+cons.price.idx   -0.130371
+emp.var.rate     -0.293157
+euribor3m        -0.303993
+pdays            -0.321591
+nr.employed      -0.351930
+dtype: float64
+
+Duplicate rows in train: 698
+Shapes: (24712, 30) (8238, 30) (8238, 30)
+Features: ['age', 'education', 'default', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'campaign', 'previous', 'poutcome', 'emp.var.rate', 'cons.price.idx', 'cons.conf.idx', 'euribor3m', 'nr.employed', 'n_unknown', 'job_code', 'job_freq', 'marital_code', 'marital_freq', 'was_contacted_before', 'pdays_clean', 'prev_contacted_flag', 'age_bin', 'is_senior', 'campaign_log', 'campaign_high', 'month_quarter', 'euribor_x_emp']
+Remaining NaNs (train/dev/test): 0 0 0
+Non-numeric columns: []
+Target in features? False
+y_train distribution: {'no': 21928, 'yes': 2784}
+hgb: train acc=0.9045, dev acc=0.9017 (0.4s)
+hgb_shallow: train acc=0.9062, dev acc=0.9006 (1.5s)
+rf: train acc=0.9425, dev acc=0.8986 (2.6s)
+et: train acc=0.9499, dev acc=0.8946 (2.8s)
+lr: train acc=0.8990, dev acc=0.8984 (0.6s)
+
+Ensemble dev acc @0.5: 0.9005; best threshold 0.48 -> 0.9014
+Best single: hgb 0.9016751638747269
+Ensemble threshold used: 0.500, dev acc: 0.9005
+
+Final model: hgb
+Train accuracy: 0.9045
+Dev accuracy: 0.9017
+Saved: 8238 dev preds, 8238 test preds; label values: ['no' 'yes']
+

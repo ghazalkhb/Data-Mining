@@ -1,0 +1,162 @@
+[
+  {
+    "iteration": 0,
+    "cumulative_allowance": 5000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import HistGradientBoostingClassifier\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import FunctionTransformer\nfrom sklearn.metrics import accuracy_score\n\nTARGET = \"defects\"\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nfeature_cols = [c for c in train.columns if c != TARGET]\n\n\ndef _prep(X):\n    X = X[feature_cols].apply(pd.to_numeric, errors=\"coerce\")\n    X = X.replace([np.inf, -np.inf], np.nan)\n    return (\n        X.clip(lower=0).to_numpy(dtype=float)\n        if False\n        else np.log1p(X.clip(lower=0)).to_numpy(dtype=float)\n    )\n\n\nmodel = Pipeline(\n    [\n        (\"log\", FunctionTransformer(_prep, validate=False)),\n        (\"imp\", SimpleImputer(strategy=\"median\")),\n        (\n            \"clf\",\n            HistGradientBoostingClassifier(\n                learning_rate=0.03,\n                max_iter=200,\n                max_depth=3,\n                min_samples_leaf=20,\n                l2_regularization=1.0,\n                random_state=42,\n            ),\n        ),\n    ]\n)\n\ny_train = train[TARGET].astype(int)\ny_val = val[TARGET].astype(int)\nmodel.fit(train[feature_cols], y_train)\n\n\ndef predict(X: pd.DataFrame) -> np.ndarray:\n    \"\"\"Predict defect labels (bool) for a DataFrame containing the feature columns.\n\n    X: pandas DataFrame with the same feature columns as train.csv (target optional).\n    Returns a 1-D numpy array of booleans.\n    \"\"\"\n    return model.predict(X[feature_cols]).astype(bool)\n\n\nval_pred = predict(val)\nacc = accuracy_score(y_val.astype(bool), val_pred)\nprint(f\"Validation accuracy: {acc:.4f}\")\n\n# Save test predictions if a test file exists\ntest_path = \"./input/test.csv\"\nif os.path.exists(test_path):\n    os.makedirs(\"./working\", exist_ok=True)\n    test = pd.read_csv(test_path)\n    pd.DataFrame({TARGET: predict(test)}).to_csv(\n        \"./working/submission.csv\", index=False\n    )\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.8602",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.5595388412475586,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 3464
+  },
+  {
+    "iteration": 1,
+    "cumulative_allowance": 12500,
+    "status": "completed",
+    "tokens_used": 5690
+  },
+  {
+    "iteration": 2,
+    "cumulative_allowance": 17187,
+    "status": "completed",
+    "tokens_used": 6318
+  },
+  {
+    "iteration": 3,
+    "cumulative_allowance": 24218,
+    "status": "completed",
+    "tokens_used": 7536
+  },
+  {
+    "iteration": 4,
+    "cumulative_allowance": 28515,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler, FunctionTransformer\nfrom sklearn.svm import SVC\nfrom sklearn.metrics import accuracy_score\n\nTARGET = \"defects\"\n\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nFEATURES = [c for c in train.columns if c != TARGET]\n\n\ndef _to_int(y):\n    s = pd.Series(y)\n    if s.dtype == object:\n        s = s.astype(str).str.lower().map({\"true\": 1, \"false\": 0, \"1\": 1, \"0\": 0})\n    return s.astype(int).values\n\n\ndef _coerce(X):\n    \"\"\"Coerce to numeric DataFrame with the training feature columns (missing columns -> NaN).\"\"\"\n    X = pd.DataFrame(X).copy()\n    X = X.reindex(columns=FEATURES)\n    X = X.apply(pd.to_numeric, errors=\"coerce\")\n    X = X.replace([np.inf, -np.inf], np.nan)\n    return X.values.astype(float)\n\n\ndef _slog(A):\n    return np.sign(A) * np.log1p(np.abs(A))\n\n\nmodel = Pipeline(\n    [\n        (\"impute\", SimpleImputer(strategy=\"median\")),\n        (\"slog\", FunctionTransformer(_slog)),\n        (\"scale\", StandardScaler()),\n        (\"clf\", SVC(C=1.0, kernel=\"rbf\", gamma=\"scale\", random_state=42)),\n    ]\n)\n\nX_train = _coerce(train[FEATURES])\ny_train = _to_int(train[TARGET])\nmodel.fit(X_train, y_train)\n\nX_val = _coerce(val[FEATURES])\ny_val = _to_int(val[TARGET])\nacc = accuracy_score(y_val, model.predict(X_val))\nprint(f\"Validation accuracy: {acc:.6f}\")\n\n\ndef predict(X):\n    \"\"\"Predict defect labels (0/1 ints) for a pandas DataFrame X of feature columns.\n    Returns a one-dimensional numpy array.\"\"\"\n    return model.predict(_coerce(X))\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.857820",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.4279439449310303,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 4470
+  },
+  {
+    "iteration": 5,
+    "cumulative_allowance": 32812,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler, FunctionTransformer\nfrom sklearn.svm import SVC\nfrom sklearn.metrics import accuracy_score\n\nTARGET = \"defects\"\n\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nFEATURES = [c for c in train.columns if c != TARGET]\n\n\ndef to_int(y):\n    return (\n        y.astype(str)\n        .str.strip()\n        .str.lower()\n        .map({\"true\": 1, \"false\": 0, \"1\": 1, \"0\": 0, \"1.0\": 1, \"0.0\": 0})\n        .astype(int)\n        .values\n    )\n\n\ndef coerce(X):\n    X = pd.DataFrame(X).copy()\n    for c in FEATURES:\n        if c not in X.columns:\n            X[c] = np.nan\n    X = X[FEATURES].apply(pd.to_numeric, errors=\"coerce\")\n    return X.replace([np.inf, -np.inf], np.nan).values.astype(float)\n\n\ndef signed_log(A):\n    return np.sign(A) * np.log1p(np.abs(A))\n\n\nmodel = Pipeline(\n    [\n        (\"coerce\", FunctionTransformer(coerce, validate=False)),\n        (\"impute\", SimpleImputer(strategy=\"median\", keep_empty_features=True)),\n        (\"log\", FunctionTransformer(signed_log, validate=False)),\n        (\"scale\", StandardScaler()),\n        (\"svc\", SVC(kernel=\"rbf\", C=1.0, gamma=\"scale\", random_state=42)),\n    ]\n)\n\ny_train = to_int(train[TARGET])\ny_val = to_int(val[TARGET])\n\nmodel.fit(train[FEATURES], y_train)\n\n\ndef predict(X):\n    \"\"\"Predict defect labels (0/1) for a pandas DataFrame X of feature columns.\n    Returns a 1-D numpy array of ints.\"\"\"\n    return np.asarray(model.predict(X)).ravel()\n\n\npreds = predict(val[FEATURES])\nacc = accuracy_score(y_val, preds)\nprint(\"Validation accuracy:\", acc)\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy:",
+          " ",
+          "0.8578199052132701",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.4260261058807373,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 4476
+  },
+  {
+    "iteration": 6,
+    "cumulative_allowance": 37109,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler, FunctionTransformer\nfrom sklearn.svm import SVC\nfrom sklearn.metrics import accuracy_score\n\nTARGET = \"defects\"\n\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nFEATURES = [c for c in train.columns if c != TARGET]\n\n\ndef to_int(y):\n    return y.astype(str).str.lower().isin([\"true\", \"1\", \"1.0\"]).astype(int).values\n\n\ndef prep_numeric(X):\n    \"\"\"Coerce to numeric, replace inf by NaN, apply signed log1p.\"\"\"\n    X = pd.DataFrame(X).copy()\n    X = X.apply(pd.to_numeric, errors=\"coerce\")\n    X = X.replace([np.inf, -np.inf], np.nan)\n    A = X.values.astype(float)\n    return np.sign(A) * np.log1p(np.abs(A))\n\n\ndef build_model():\n    return Pipeline(\n        [\n            (\"log\", FunctionTransformer(prep_numeric, validate=False)),\n            (\"imp\", SimpleImputer(strategy=\"median\")),\n            (\"scale\", StandardScaler()),\n            (\"clf\", SVC(C=1.0, kernel=\"rbf\", gamma=\"scale\", random_state=42)),\n        ]\n    )\n\n\nX_train, y_train = train[FEATURES], to_int(train[TARGET])\nX_val, y_val = val[FEATURES], to_int(val[TARGET])\n\nmodel = build_model()\nmodel.fit(X_train, y_train)\n\n\ndef predict(X):\n    \"\"\"Predict defect labels (0/1 ints) for a pandas DataFrame of feature columns.\n\n    X: pandas DataFrame containing the feature columns used in training.\n    Returns a 1-D numpy array of predicted labels.\n    \"\"\"\n    X = pd.DataFrame(X).reindex(columns=FEATURES)\n    return model.predict(X)\n\n\npreds = predict(X_val)\nacc = accuracy_score(y_val, preds)\nprint(\"Validation accuracy:\", acc)\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy:",
+          " ",
+          "0.8578199052132701",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.4213869571685791,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 4462
+  },
+  {
+    "iteration": 7,
+    "cumulative_allowance": 41406,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler, FunctionTransformer\nfrom sklearn.svm import SVC\nfrom sklearn.metrics import accuracy_score\n\nTARGET = \"defects\"\n\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nfeature_cols = [c for c in train.columns if c != TARGET]\n\n\ndef to_int(y):\n    s = pd.Series(y)\n    if s.dtype == object:\n        s = (\n            s.astype(str)\n            .str.strip()\n            .str.lower()\n            .map({\"true\": 1, \"false\": 0, \"1\": 1, \"0\": 0, \"yes\": 1, \"no\": 0})\n        )\n    return s.astype(int).values\n\n\ndef coerce_numeric(X):\n    \"\"\"Coerce a DataFrame/array to numeric float array in training column order.\"\"\"\n    if not isinstance(X, pd.DataFrame):\n        X = pd.DataFrame(X, columns=feature_cols)\n    X = X.reindex(columns=feature_cols)\n    X = X.apply(pd.to_numeric, errors=\"coerce\")\n    X = X.replace([np.inf, -np.inf], np.nan)\n    return X.values.astype(float)\n\n\ndef signed_log(A):\n    return np.sign(A) * np.log1p(np.abs(A))\n\n\nmodel = Pipeline(\n    [\n        (\"coerce\", FunctionTransformer(coerce_numeric, validate=False)),\n        (\"impute\", SimpleImputer(strategy=\"median\")),\n        (\"log\", FunctionTransformer(signed_log, validate=False)),\n        (\"scale\", StandardScaler()),\n        (\"clf\", SVC(C=1.0, kernel=\"rbf\", gamma=\"scale\", random_state=42)),\n    ]\n)\n\ny_train = to_int(train[TARGET])\ny_val = to_int(val[TARGET])\n\nmodel.fit(train[feature_cols], y_train)\n\n\ndef predict(X):\n    \"\"\"Predict defect labels (0/1) for a pandas DataFrame X of feature columns.\n    Returns a 1-D numpy array of ints.\"\"\"\n    return np.asarray(model.predict(X)).ravel()\n\n\npreds = predict(val[feature_cols])\nacc = accuracy_score(y_val, preds)\nprint(\"Validation accuracy:\", acc)\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy:",
+          " ",
+          "0.8578199052132701",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.42417001724243164,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 4541
+  },
+  {
+    "iteration": 8,
+    "cumulative_allowance": 45703,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import ExtraTreesClassifier\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.metrics import accuracy_score\n\nTARGET = \"defects\"\n\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nfeature_cols = [c for c in train.columns if c != TARGET]\n\n\ndef to_int_target(s):\n    if s.dtype == bool:\n        return s.astype(int).values\n    m = {\"true\": 1, \"false\": 0, \"1\": 1, \"0\": 0, \"yes\": 1, \"no\": 0}\n    if s.dtype == object:\n        return s.astype(str).str.strip().str.lower().map(m).fillna(0).astype(int).values\n    return s.astype(int).values\n\n\ndef build_features(X):\n    X = X.reindex(columns=feature_cols).copy()\n    X = X.apply(pd.to_numeric, errors=\"coerce\")\n    X = X.replace([np.inf, -np.inf], np.nan)\n    eps = 1.0\n    X[\"comment_code_ratio\"] = (X[\"lOComment\"] + 0) / (X[\"lOCode\"] + eps)\n    X[\"opnd_op_ratio\"] = X[\"total_Opnd\"] / (X[\"total_Op\"] + eps)\n    X[\"uniq_ratio\"] = X[\"uniq_Opnd\"] / (X[\"uniq_Op\"] + eps)\n    X[\"blank_loc_ratio\"] = X[\"lOBlank\"] / (X[\"loc\"] + eps)\n    X[\"cplx_per_loc\"] = X[\"v(g)\"] / (X[\"loc\"] + eps)\n    return X\n\n\ndef signed_log(A):\n    return np.sign(A) * np.log1p(np.abs(A))\n\n\nimputer = SimpleImputer(strategy=\"median\")\n\nXtr_raw = build_features(train[feature_cols])\nytr = to_int_target(train[TARGET])\nXtr = signed_log(imputer.fit_transform(Xtr_raw))\n\nmodel = ExtraTreesClassifier(\n    n_estimators=600,\n    min_samples_leaf=2,\n    max_features=0.5,\n    random_state=42,\n    n_jobs=-1,\n)\nmodel.fit(Xtr, ytr)\n\n\ndef predict(X):\n    \"\"\"Predict defect labels (0/1) for a pandas DataFrame of feature columns.\n    Uses preprocessing (imputer) and model fitted on train.csv only.\"\"\"\n    Xf = build_features(pd.DataFrame(X))\n    Xp = signed_log(imputer.transform(Xf))\n    return model.predict(Xp).ravel()\n\n\nyval = to_int_target(val[TARGET])\npred = predict(val[feature_cols])\nacc = accuracy_score(yval, pred)\nprint(\"Validation accuracy:\", acc)\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy:",
+          " ",
+          "0.8554502369668247",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.7513778209686279,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 4732
+  },
+  {
+    "iteration": 9,
+    "cumulative_allowance": 50000,
+    "status": "allowance_exhausted",
+    "reason": "allowance-limited response incomplete; usage was charged",
+    "partial": {},
+    "tokens_used": 4311
+  }
+]

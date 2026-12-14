@@ -1,0 +1,85 @@
+[
+  {
+    "iteration": 0,
+    "cumulative_allowance": 9091,
+    "status": "completed",
+    "tokens_used": 6364
+  },
+  {
+    "iteration": 1,
+    "cumulative_allowance": 18182,
+    "status": "completed",
+    "tokens_used": 6358
+  },
+  {
+    "iteration": 2,
+    "cumulative_allowance": 25000,
+    "status": "completed",
+    "tokens_used": 6563
+  },
+  {
+    "iteration": 3,
+    "cumulative_allowance": 31818,
+    "status": "completed",
+    "tokens_used": 7157
+  },
+  {
+    "iteration": 4,
+    "cumulative_allowance": 36363,
+    "status": "completed",
+    "tokens_used": 7085
+  },
+  {
+    "iteration": 5,
+    "cumulative_allowance": 40908,
+    "status": "allowance_exhausted",
+    "reason": "allowance-limited response incomplete; usage was charged",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import HistGradientBoostingClassifier\nfrom sklearn.preprocessing import OrdinalEncoder\nfrom sklearn.metrics import accuracy_score\n\nRS = 102\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\ntarget = \"y\"\nfeats = [c for c in train.columns if c != target]\ncat_cols = [\n    c\n    for c in feats\n    if train[c].dtype == object or str(train[c].dtype).startswith(\"str\")\n]\nnum_cols = [c for c in feats if c not in cat_cols]\n\nenc = OrdinalEncoder(\n    handle_unknown=\"use_encoded_value\", unknown_value=-1, encoded_missing_value=-1\n)\nenc.fit(train[cat_cols].astype(object))\n\n\ndef preprocess(X):\n    \"\"\"Convert raw feature DataFrame into model matrix using fitted encoders.\"\"\"\n    X = X.copy()\n    num = X[num_cols].astype(float).copy()\n    num[\"pdays_flag\"] = (X[\"pdays\"] == 999).astype(float)\n    cats = enc.transform(X[cat_cols].astype(object))\n    cats = pd.DataFrame(cats, columns=cat_cols, index=X.index)\n    return pd.concat([cats, num], axis=1)\n\n\nXtr = preprocess(train[feats])\nytr = (train[target] == \"yes\").astype(int).values\nXva = preprocess(val[feats])\nyva = (val[target] == \"yes\").astype(int).values\n\ncat_mask = [c in cat_cols for c in Xtr.columns]\nmodel = HistGradientBoostingClassifier(\n    learning_rate=0.03,\n    max_iter=400,\n    max_leaf_nodes=15,\n    min_samples_leaf=40,\n    l2_regularization=1.0,\n    categorical_features=cat_mask,\n    early_stopping=False,\n    random_state=RS,\n)\nXtr_m = Xtr.copy()\nfor c in cat_cols:\n    Xtr_m[c] = Xtr_m[c] + 1\nmodel.fit(Xtr_m, ytr)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a pandas DataFrame of feature columns.\"\"\"\n    P = preprocess(X[feats])\n    for c in cat_cols:\n        P[c] = P[c] + 1\n    pred = model.predict(P)\n    return np.where(pred == 1, \"yes\", \"no\")\n\n\nacc = accuracy_score(val[target].values, predict(val[feats]))\nprint(f\"Validation accuracy: {acc:.4f}\")\n\nos.makedirs(\"./working\", exist_ok=True)\nif os.path.exists(\"./input/test.csv\"):\n    test = pd.read_csv(\"./input/test.csv\")\n    pd.DataFrame({\"y\": predict(test[feats])}).to_csv(\n        \"./working/submission.csv\", index=False\n    )\nelse:\n    pd.DataFrame({\"y\": predict(val[feats])}).to_csv(\n        \"./working/submission.csv\", index=False\n    )\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.9006",
+          "\n",
+          "Execution time: 2 seconds seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 2.6569998264312744,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 7381
+  },
+  {
+    "iteration": 6,
+    "cumulative_allowance": 43181,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {},
+    "tokens_used": 0
+  },
+  {
+    "iteration": 7,
+    "cumulative_allowance": 45454,
+    "status": "allowance_exhausted",
+    "reason": "allowance-limited response incomplete; usage was charged",
+    "partial": {},
+    "tokens_used": 4546
+  },
+  {
+    "iteration": 8,
+    "cumulative_allowance": 47727,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {},
+    "tokens_used": 0
+  },
+  {
+    "iteration": 9,
+    "cumulative_allowance": 50000,
+    "status": "allowance_exhausted",
+    "reason": "allowance-limited response incomplete; usage was charged",
+    "partial": {},
+    "tokens_used": 4546
+  }
+]

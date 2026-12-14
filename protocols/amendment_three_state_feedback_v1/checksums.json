@@ -1,0 +1,26 @@
+{
+  "amendment": "three_state_feedback_v1",
+  "base_protocol": "midterm_v1",
+  "date": "2026-12-12",
+  "files": {
+    "protocols/amendment_three_state_feedback_v1/AMENDMENT.md": "20bd6a5f762d27ce9519bb86bffcbe04c325a0d9378b5ebb0df80a7d1cf2e8e0",
+    "baselines/three_state_feedback/__init__.py": "85d0debcc325713f6e8a4b9be38f21a02564580a34953336a2d64f6de7ff6a5b",
+    "baselines/three_state_feedback/policy.py": "6d817f384400102a7bfe0a719d20cac57e1e0930b8f1d5f8aadfe8db8d48c91c",
+    "baselines/three_state_feedback/__main__.py": "f5a7ac7a628dced2fce6c6d17f6d5c223649e029d6af6ad261f2a0fc0fe093ae",
+    "baselines/tests/test_three_state_feedback.py": "f77d38a655e5696b6380daa27ef2498af8b3d5c8e733bc6f4c9748844c73e3b4",
+    "baselines/tests/test_gated_feedback.py": "c947406e1e7d6523cbdfbe0d67cef73619eb750972574ec96a26ae25f0b80bea",
+    "scripts/evaluate_final_methods_test.py": "268dccb5772c175f32578182afbbcef7a512ac7cbda003bc317bee8c175c72c1",
+    "scripts/analyse_token_ledgers.py": "e123a650fcadbabf2ae8eba6456f84561416f6ce544fa4e2d20a4edec65059d3",
+    "baselines/feedback_heuristic/policy.py": "bef905c2b907d1b177619c21af761e33ce1be280db7d97c54c3e9b186d71d674",
+    "scripts/evaluate_original_test_splits.py": "3f7d26434e10c925ce30fdc9a61994928ac0caccdc37868454b7d485c6e53bbe",
+    "protocols/midterm_v1/agent_config.json": "d451bcd0f2df520f9a3c5c675b613810f5fddce155a114b879ad003ab456736b",
+    "protocols/midterm_v1/checksums.json": "a0a44863d8b9a03da6ba93323c09d17497b78ec0205a8b1e89a58e93c9fc5af8",
+    "baselines/common/runner.py": "fc107bb0e19c82db485017d6d9039bfaf1847f106f2333b356ed1863f9f6ca2a",
+    "baselines/common/backend.py": "6c5eac9bd0900f570485828cf4f7990266629a5a8c7b5bcccbfa20136460b901",
+    "baselines/common/budget.py": "a0187b95b8eef782050a52a9245e662a482fe37a32f891e52ec119fad2ae90ef",
+    "uv.lock": "8f4efedfcb447126214c56c0a479c97a70808a97887fa76ee1eca9d889a47bf7",
+    "baselines/gated_feedback/__init__.py": "25b54e69bf2ab0119c0c08146c030c57d8fe6dca476a8f289c2aac103fb23350",
+    "baselines/gated_feedback/policy.py": "57f44c9ca8440462d8c3869d2a68bb0547ae10e00ce9d4c69ec84da00579aa51",
+    "baselines/gated_feedback/__main__.py": "8b5bc0862d807fd9cf257cab88638ed28a1ba25fbdfd576a3b93956b11af425a"
+  }
+}

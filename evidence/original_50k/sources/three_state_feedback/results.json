@@ -1,0 +1,185 @@
+{
+  "llm_calls": 0,
+  "results": [
+    {
+      "task": "california_housing",
+      "baseline": "three_state_feedback",
+      "run": "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/runs/three_state_feedback_50k_v1/evaluation/california_housing/three_state_feedback/seed42",
+      "status": "iteration_limit",
+      "error": null,
+      "agent_tokens": 48908,
+      "admission": {
+        "baseline": true,
+        "task": true,
+        "role_evaluation": true,
+        "seed_42": true,
+        "frozen_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "within_budget": true,
+        "ledger_reconciles": true
+      },
+      "attempted_iterations": 10,
+      "completed_iterations": 3,
+      "selected_node_id": "b955564cb3aa490f900328dcd2e59d9f",
+      "saved_validation_metric": 0.44033,
+      "source_sha256": "0f695c4231d91a22497d37648f9870df504971baaf08d466a7ecd0ad0e19c359",
+      "metrics": {
+        "validation": {
+          "rows": 4128,
+          "rmse": 0.44032901416232456,
+          "units": "$100,000"
+        },
+        "test": {
+          "rows": 4128,
+          "rmse": 0.4392443657535682,
+          "units": "$100,000"
+        }
+      },
+      "scoring": "completed"
+    },
+    {
+      "task": "credit_g",
+      "baseline": "three_state_feedback",
+      "run": "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/runs/three_state_feedback_50k_v1/evaluation/credit_g/three_state_feedback/seed42",
+      "status": "iteration_limit",
+      "error": null,
+      "agent_tokens": 49372,
+      "admission": {
+        "baseline": true,
+        "task": true,
+        "role_evaluation": true,
+        "seed_42": true,
+        "frozen_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "within_budget": true,
+        "ledger_reconciles": true
+      },
+      "attempted_iterations": 10,
+      "completed_iterations": 4,
+      "selected_node_id": "3affb5f549a3408f98d12e5679d310f2",
+      "saved_validation_metric": 0.805,
+      "source_sha256": "0b5cb19ee36c8980732777e4589ceb18a41c814a338b7675e30cdd8e2cf394bf",
+      "metrics": {
+        "validation": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 39,
+          "correct": 161,
+          "accuracy": 0.805,
+          "balanced_accuracy": 0.7178571428571429,
+          "positive_precision": 0.7692307692307693,
+          "positive_recall": 0.5,
+          "positive_f1": 0.6060606060606061,
+          "confusion_matrix_negative_positive": [
+            [
+              131,
+              9
+            ],
+            [
+              30,
+              30
+            ]
+          ]
+        },
+        "test": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 49,
+          "correct": 141,
+          "accuracy": 0.705,
+          "balanced_accuracy": 0.6226190476190476,
+          "positive_precision": 0.5102040816326531,
+          "positive_recall": 0.4166666666666667,
+          "positive_f1": 0.45871559633027525,
+          "confusion_matrix_negative_positive": [
+            [
+              116,
+              24
+            ],
+            [
+              35,
+              25
+            ]
+          ]
+        }
+      },
+      "scoring": "completed"
+    },
+    {
+      "task": "kc1",
+      "baseline": "three_state_feedback",
+      "run": "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/runs/three_state_feedback_50k_v1/evaluation/kc1/three_state_feedback/seed42",
+      "status": "iteration_limit",
+      "error": null,
+      "agent_tokens": 50000,
+      "admission": {
+        "baseline": true,
+        "task": true,
+        "role_evaluation": true,
+        "seed_42": true,
+        "frozen_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "within_budget": true,
+        "ledger_reconciles": true
+      },
+      "attempted_iterations": 10,
+      "completed_iterations": 3,
+      "selected_node_id": "04e6e39f8e694939976a83d4809fccf8",
+      "saved_validation_metric": 0.862559,
+      "source_sha256": "8f453a018c476a4f120e5e5483b580650d26d0f8438019a87083531e58282561",
+      "metrics": {
+        "validation": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 27,
+          "correct": 364,
+          "accuracy": 0.8625592417061612,
+          "balanced_accuracy": 0.6167636285283344,
+          "positive_precision": 0.6296296296296297,
+          "positive_recall": 0.26153846153846155,
+          "positive_f1": 0.3695652173913043,
+          "confusion_matrix_negative_positive": [
+            [
+              347,
+              10
+            ],
+            [
+              48,
+              17
+            ]
+          ]
+        },
+        "test": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 31,
+          "correct": 368,
+          "accuracy": 0.8720379146919431,
+          "balanced_accuracy": 0.6475328592975652,
+          "positive_precision": 0.6774193548387096,
+          "positive_recall": 0.3230769230769231,
+          "positive_f1": 0.4375,
+          "confusion_matrix_negative_positive": [
+            [
+              347,
+              10
+            ],
+            [
+              44,
+              21
+            ]
+          ]
+        }
+      },
+      "scoring": "completed"
+    }
+  ],
+  "evaluation_plan_sha256": "ca96460663e8c6d4a5c73fb82ed4ce8c944bff7acfca0fe1e57bc42609722caf"
+}

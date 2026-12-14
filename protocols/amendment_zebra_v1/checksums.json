@@ -1,0 +1,21 @@
+{
+  "amendment": "zebra_v1",
+  "base_protocol": "midterm_v1",
+  "date": "2026-11-01",
+  "files": {
+    "protocols/amendment_zebra_v1/AMENDMENT.md": "66cde828f406a16d082ef6828e5c99191a1982eff66bf4d56c9e1c41ae381c3e",
+    "baselines/zebra/__init__.py": "e76a8c660804f02dbcb82f2ee6affcdc4deaee89cada6f061fff652658be369e",
+    "baselines/zebra/allocation.py": "f8ff6c8287218614080091bcf519c9bce4d5bc704b5bd914126d461e30a86495",
+    "baselines/zebra/controller.py": "f34ebdd665189c62d60a493248ec89b63f91512c3344f2c8313faa4cdef8da43",
+    "baselines/zebra/policy.py": "0508f2f5294f7da3a2226bb739bd5af00857344adc8849786d9c35d9fd459af9",
+    "baselines/zebra/__main__.py": "05556938f26303912e74239afe9f579068d611503839965a70044a88befe2cc9",
+    "baselines/tests/test_zebra.py": "0e76c945cdaffa9eecdb0ced5a86f3f75092493d8bd24d0f596f177d09c8fcfe",
+    "protocols/midterm_v1/agent_config.json": "d451bcd0f2df520f9a3c5c675b613810f5fddce155a114b879ad003ab456736b",
+    "protocols/midterm_v1/checksums.json": "a0a44863d8b9a03da6ba93323c09d17497b78ec0205a8b1e89a58e93c9fc5af8",
+    "baselines/common/runner.py": "fc107bb0e19c82db485017d6d9039bfaf1847f106f2333b356ed1863f9f6ca2a",
+    "baselines/common/backend.py": "6c5eac9bd0900f570485828cf4f7990266629a5a8c7b5bcccbfa20136460b901",
+    "baselines/common/budget.py": "a0187b95b8eef782050a52a9245e662a482fe37a32f891e52ec119fad2ae90ef",
+    "uv.lock": "8f4efedfcb447126214c56c0a479c97a70808a97887fa76ee1eca9d889a47bf7",
+    "scripts/evaluate_zebra_test.py": "a3e142b609120e4fc9b52b049f71270d428e04ed0c8b76335aafb43ce4ee14d5"
+  }
+}

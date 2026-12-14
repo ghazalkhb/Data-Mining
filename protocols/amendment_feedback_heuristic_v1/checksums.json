@@ -1,0 +1,18 @@
+{
+  "amendment": "feedback_heuristic_v1",
+  "base_protocol": "midterm_v1",
+  "date": "2026-11-01",
+  "files": {
+    "protocols/amendment_feedback_heuristic_v1/AMENDMENT.md": "ca9f172a64f9e6f2745feb4c355b95a00c58a83036a7e1505022e4a69221acde",
+    "baselines/feedback_heuristic/__init__.py": "05c6ff7a84839c546bc0dd4dd2cfa33aa52e20c79867625f162e0a27d4e22b78",
+    "baselines/feedback_heuristic/policy.py": "bef905c2b907d1b177619c21af761e33ce1be280db7d97c54c3e9b186d71d674",
+    "baselines/feedback_heuristic/__main__.py": "620f06daf1855b16a8d652e51bf1bf14218443465f6f30e41130a916490a0632",
+    "baselines/tests/test_feedback_heuristic.py": "e7ca1655ddb69817a757390ebce1cb35c4ec908deae68b96c8e47e1f42ae551b",
+    "protocols/midterm_v1/agent_config.json": "d451bcd0f2df520f9a3c5c675b613810f5fddce155a114b879ad003ab456736b",
+    "protocols/midterm_v1/checksums.json": "a0a44863d8b9a03da6ba93323c09d17497b78ec0205a8b1e89a58e93c9fc5af8",
+    "baselines/common/runner.py": "fc107bb0e19c82db485017d6d9039bfaf1847f106f2333b356ed1863f9f6ca2a",
+    "baselines/common/backend.py": "6c5eac9bd0900f570485828cf4f7990266629a5a8c7b5bcccbfa20136460b901",
+    "baselines/common/budget.py": "a0187b95b8eef782050a52a9245e662a482fe37a32f891e52ec119fad2ae90ef",
+    "uv.lock": "8f4efedfcb447126214c56c0a479c97a70808a97887fa76ee1eca9d889a47bf7"
+  }
+}

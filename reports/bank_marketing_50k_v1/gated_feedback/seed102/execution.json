@@ -1,0 +1,10 @@
+{
+  "source_sha256": "e2061f9c2a3fe9397c5398e9e159c8752b6c9f817ee13bc2f85275a7de62c446",
+  "model_csv_reads": [
+    "/private/var/folders/pv/lhln_lbd3qq1yl11njvfmj6c0000gn/T/bank-marketing-test-lp5m3607/input/train.csv",
+    "/private/var/folders/pv/lhln_lbd3qq1yl11njvfmj6c0000gn/T/bank-marketing-test-lp5m3607/input/validation.csv"
+  ],
+  "blocked_accesses": [],
+  "status": "completed",
+  "seconds": 0.6028157499968074
+}

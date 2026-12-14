@@ -1,0 +1,68 @@
+[
+  {
+    "iteration": 0,
+    "cumulative_allowance": 49298,
+    "status": "completed",
+    "tokens_used": 5427
+  },
+  {
+    "iteration": 1,
+    "cumulative_allowance": 49298,
+    "status": "completed",
+    "tokens_used": 6415
+  },
+  {
+    "iteration": 2,
+    "cumulative_allowance": 49298,
+    "status": "completed",
+    "tokens_used": 6131
+  },
+  {
+    "iteration": 3,
+    "cumulative_allowance": 49298,
+    "status": "completed",
+    "tokens_used": 6646
+  },
+  {
+    "iteration": 4,
+    "cumulative_allowance": 49298,
+    "status": "completed",
+    "tokens_used": 7047
+  },
+  {
+    "iteration": 5,
+    "cumulative_allowance": 49298,
+    "status": "completed",
+    "tokens_used": 7924
+  },
+  {
+    "iteration": 6,
+    "cumulative_allowance": 49298,
+    "status": "completed",
+    "tokens_used": 7909
+  },
+  {
+    "iteration": 7,
+    "cumulative_allowance": 49298,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {},
+    "tokens_used": 0
+  },
+  {
+    "iteration": 8,
+    "cumulative_allowance": 49298,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {},
+    "tokens_used": 0
+  },
+  {
+    "iteration": 9,
+    "cumulative_allowance": 49298,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {},
+    "tokens_used": 0
+  }
+]

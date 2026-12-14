@@ -1,0 +1,106 @@
+[
+  {
+    "iteration": 0,
+    "cumulative_allowance": 5000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import numpy as np\nimport pandas as pd\nimport os\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.ensemble import HistGradientBoostingClassifier\nfrom sklearn.metrics import accuracy_score\n\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\n\ndef add_features(X):\n    X = X.copy()\n    X[\"pdays_never\"] = (X[\"pdays\"] == 999).astype(int)\n    X[\"pdays\"] = X[\"pdays\"].replace(999, np.nan)\n    return X\n\n\ny_train = (train[\"y\"] == \"yes\").astype(int)\ny_val = (val[\"y\"] == \"yes\").astype(int)\nX_train = add_features(train.drop(columns=[\"y\"]))\nX_val = add_features(val.drop(columns=[\"y\"]))\n\ncat_cols = [\n    c\n    for c in X_train.columns\n    if X_train[c].dtype == object or str(X_train[c].dtype).startswith(\"str\")\n]\nnum_cols = [c for c in X_train.columns if c not in cat_cols]\n\npre = ColumnTransformer(\n    [\n        (\n            \"cat\",\n            Pipeline(\n                [\n                    (\"imp\", SimpleImputer(strategy=\"most_frequent\")),\n                    (\"oh\", OneHotEncoder(handle_unknown=\"ignore\", sparse_output=False)),\n                ]\n            ),\n            cat_cols,\n        ),\n        (\"num\", SimpleImputer(strategy=\"median\", keep_empty_features=True), num_cols),\n    ]\n)\n\nmodel = Pipeline(\n    [\n        (\"pre\", pre),\n        (\n            \"clf\",\n            HistGradientBoostingClassifier(\n                learning_rate=0.05,\n                max_iter=200,\n                max_leaf_nodes=15,\n                l2_regularization=1.0,\n                random_state=102,\n            ),\n        ),\n    ]\n)\nmodel.fit(X_train, y_train)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a DataFrame X of raw feature columns (without 'y').\"\"\"\n    X = add_features(X.drop(columns=[\"y\"], errors=\"ignore\"))\n    p = model.predict(X[X_train.columns])\n    return np.where(p == 1, \"yes\", \"no\")\n\n\npreds = predict(val)\nprint(\"Validation accuracy:\", accuracy_score(val[\"y\"], preds))\n\nos.makedirs(\"./working\", exist_ok=True)\npd.DataFrame({\"prediction\": preds}).to_csv(\"./working/submission.csv\", index=False)\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy:",
+          " ",
+          "0.9021607186210245",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.45501017570495605,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 3397
+  },
+  {
+    "iteration": 1,
+    "cumulative_allowance": 12500,
+    "status": "completed",
+    "tokens_used": 6485
+  },
+  {
+    "iteration": 2,
+    "cumulative_allowance": 17187,
+    "status": "completed",
+    "tokens_used": 6900
+  },
+  {
+    "iteration": 3,
+    "cumulative_allowance": 20702,
+    "status": "allowance_exhausted",
+    "reason": "allowance-limited response incomplete; usage was charged",
+    "partial": {},
+    "tokens_used": 3920
+  },
+  {
+    "iteration": 4,
+    "cumulative_allowance": 24364,
+    "status": "allowance_exhausted",
+    "reason": "allowance-limited response incomplete; usage was charged",
+    "partial": {},
+    "tokens_used": 3662
+  },
+  {
+    "iteration": 5,
+    "cumulative_allowance": 28209,
+    "status": "allowance_exhausted",
+    "reason": "allowance-limited response incomplete; usage was charged",
+    "partial": {},
+    "tokens_used": 3845
+  },
+  {
+    "iteration": 6,
+    "cumulative_allowance": 32294,
+    "status": "allowance_exhausted",
+    "reason": "allowance-limited response incomplete; usage was charged",
+    "partial": {},
+    "tokens_used": 4085
+  },
+  {
+    "iteration": 7,
+    "cumulative_allowance": 36720,
+    "status": "allowance_exhausted",
+    "reason": "allowance-limited response incomplete; usage was charged",
+    "partial": {},
+    "tokens_used": 4426
+  },
+  {
+    "iteration": 8,
+    "cumulative_allowance": 41700,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler, SplineTransformer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\nRS = 102\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\n\ndef add_features(X):\n    X = X.copy()\n    X[\"pdays_never\"] = (X[\"pdays\"] == 999).astype(int)\n    X[\"pdays_clean\"] = X[\"pdays\"].where(X[\"pdays\"] != 999, np.nan)\n    X[\"prev_flag\"] = (X[\"previous\"] > 0).astype(int)\n    X[\"log_campaign\"] = np.log1p(X[\"campaign\"])\n    X[\"age_bin\"] = (\n        pd.cut(X[\"age\"], [0, 25, 35, 45, 55, 65, 200], labels=False)\n        .astype(float)\n        .astype(str)\n    )\n    return X\n\n\ntarget = \"y\"\nfeat_cols = [c for c in train.columns if c != target]\nclasses = sorted(train[target].unique())\ny_train = (train[target] == \"yes\").astype(int).values\ny_val = (val[target] == \"yes\").astype(int).values\n\nXtr = add_features(train[feat_cols])\ncat_cols = [\n    c\n    for c in Xtr.columns\n    if Xtr[c].dtype == object or str(Xtr[c].dtype).startswith(\"str\")\n]\nnum_cols = [c for c in Xtr.columns if c not in cat_cols]\nspline_cols = [\n    \"age\",\n    \"campaign\",\n    \"cons.conf.idx\",\n    \"cons.price.idx\",\n    \"emp.var.rate\",\n    \"euribor3m\",\n    \"nr.employed\",\n]\n\nnum_pipe = Pipeline(\n    [\n        (\"imp\", SimpleImputer(strategy=\"median\", add_indicator=True)),\n        (\"sc\", StandardScaler()),\n    ]\n)\nspl_pipe = Pipeline(\n    [\n        (\"imp\", SimpleImputer(strategy=\"median\")),\n        (\n            \"sp\",\n            SplineTransformer(\n                n_knots=6, degree=3, knots=\"quantile\", extrapolation=\"constant\"\n            ),\n        ),\n        (\"sc\", StandardScaler()),\n    ]\n)\ncat_pipe = Pipeline(\n    [\n        (\"imp\", SimpleImputer(strategy=\"most_frequent\")),\n        (\"oh\", OneHotEncoder(handle_unknown=\"ignore\")),\n    ]\n)\n\npre = ColumnTransformer(\n    [\n        (\"num\", num_pipe, num_cols),\n        (\"spl\", spl_pipe, spline_cols),\n        (\"cat\", cat_pipe, cat_cols),\n    ]\n)\nmodel = Pipeline(\n    [(\"pre\", pre), (\"clf\", LogisticRegression(C=0.1, max_iter=2000, random_state=RS))]\n)\nmodel.fit(Xtr, y_train)\n\n\ndef predict(X):\n    \"\"\"X: pandas DataFrame with the original feature columns (no target).\n    Returns a 1-D numpy array of string labels ('no'/'yes').\"\"\"\n    Xf = add_features(X[feat_cols])\n    p = model.predict(Xf)\n    return np.array([\"yes\" if v == 1 else \"no\" for v in p])\n\n\npred = predict(val[feat_cols])\nprint(\"Validation accuracy:\", accuracy_score(val[target].values, pred))\n\nif os.path.exists(\"./input/test.csv\"):\n    test = pd.read_csv(\"./input/test.csv\")\n    os.makedirs(\"./working\", exist_ok=True)\n    pd.DataFrame({\"prediction\": predict(test[feat_cols])}).to_csv(\n        \"./working/submission.csv\", index=False\n    )\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy:",
+          " ",
+          "0.8998543335761107",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.32326197624206543,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 4721
+  },
+  {
+    "iteration": 9,
+    "cumulative_allowance": 50000,
+    "status": "completed",
+    "tokens_used": 7203
+  }
+]

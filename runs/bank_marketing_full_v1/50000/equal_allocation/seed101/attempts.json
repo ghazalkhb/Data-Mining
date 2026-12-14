@@ -1,0 +1,303 @@
+[
+  {
+    "iteration": 0,
+    "cumulative_allowance": 5000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import HistGradientBoostingClassifier\nfrom sklearn.preprocessing import OrdinalEncoder\nfrom sklearn.metrics import accuracy_score\n\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\ntarget = \"y\"\nfeature_cols = [c for c in train.columns if c != target]\ncat_cols = [\n    c\n    for c in feature_cols\n    if train[c].dtype == object or str(train[c].dtype).startswith(\"str\")\n]\nnum_cols = [c for c in feature_cols if c not in cat_cols]\n\nencoder = OrdinalEncoder(\n    handle_unknown=\"use_encoded_value\", unknown_value=-1, encoded_missing_value=-1\n)\nencoder.fit(train[cat_cols])\n\n\ndef preprocess(X):\n    \"\"\"Convert a DataFrame of raw feature columns to a numeric matrix.\"\"\"\n    X = X.copy()\n    for c in feature_cols:\n        if c not in X.columns:\n            X[c] = np.nan\n    X = X[feature_cols]\n    cats = encoder.transform(X[cat_cols].astype(object)) + 1  # shift so unseen -> 0\n    nums = X[num_cols].apply(pd.to_numeric, errors=\"coerce\").values.astype(float)\n    extra = np.zeros((len(X), 1))\n    if \"pdays\" in X.columns:\n        extra[:, 0] = (pd.to_numeric(X[\"pdays\"], errors=\"coerce\") == 999).astype(float)\n    return np.hstack([cats, nums, extra])\n\n\nn_cat = len(cat_cols)\ncat_mask = [True] * n_cat + [False] * (len(num_cols) + 1)\n\nclasses = sorted(train[target].unique())\ny_train = (train[target] == \"yes\").astype(int).values\ny_val = (val[target] == \"yes\").astype(int).values\n\nX_train = preprocess(train[feature_cols])\nX_val = preprocess(val[feature_cols])\n\nmodel = HistGradientBoostingClassifier(\n    learning_rate=0.05,\n    max_iter=300,\n    max_leaf_nodes=15,\n    min_samples_leaf=40,\n    l2_regularization=1.0,\n    early_stopping=True,\n    validation_fraction=0.1,\n    categorical_features=cat_mask,\n    random_state=101,\n)\nmodel.fit(X_train, y_train)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a pandas DataFrame of feature columns.\"\"\"\n    p = model.predict(preprocess(X))\n    return np.where(p == 1, \"yes\", \"no\")\n\n\nval_pred = predict(val[feature_cols])\nacc = accuracy_score(val[target].values, val_pred)\nprint(f\"Validation accuracy: {acc:.4f}\")\n\nos.makedirs(\"./working\", exist_ok=True)\ntest_path = \"./input/test.csv\"\nif os.path.exists(test_path):\n    test = pd.read_csv(test_path)\n    pd.DataFrame({\"y\": predict(test)}).to_csv(\"./working/submission.csv\", index=False)\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.8999",
+          "\n",
+          "Execution time: a second seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 1.6774091720581055,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 3604
+  },
+  {
+    "iteration": 1,
+    "cumulative_allowance": 10000,
+    "status": "completed",
+    "tokens_used": 6066
+  },
+  {
+    "iteration": 2,
+    "cumulative_allowance": 15000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nTARGET = \"y\"\nCAT_COLS = [\n    \"contact\",\n    \"day_of_week\",\n    \"default\",\n    \"education\",\n    \"housing\",\n    \"loan\",\n    \"marital\",\n    \"poutcome\",\n]\nNUM_COLS = [\n    \"age\",\n    \"campaign\",\n    \"cons.conf.idx\",\n    \"cons.price.idx\",\n    \"emp.var.rate\",\n    \"euribor3m\",\n    \"nr.employed\",\n    \"pdays\",\n    \"previous\",\n]\nEXTRA_NUM = [\n    \"pdays_never\",\n    \"log_campaign\",\n    \"euribor_x_cell\",\n    \"emp_x_success\",\n    \"age_sq\",\n    \"prev_any\",\n]\n\n\ndef add_features(df):\n    \"\"\"Create engineered features (stateless, safe for new data).\"\"\"\n    df = df.copy()\n    df[\"pdays_never\"] = (df[\"pdays\"] == 999).astype(float)\n    df[\"pdays\"] = df[\"pdays\"].where(df[\"pdays\"] != 999, np.nan)\n    df[\"log_campaign\"] = np.log1p(df[\"campaign\"])\n    cell = (df[\"contact\"] == \"cellular\").astype(float)\n    df[\"euribor_x_cell\"] = df[\"euribor3m\"] * cell\n    succ = (df[\"poutcome\"] == \"success\").astype(float)\n    df[\"emp_x_success\"] = df[\"emp.var.rate\"] * succ\n    df[\"age_sq\"] = (df[\"age\"].astype(float) / 100.0) ** 2\n    df[\"prev_any\"] = (df[\"previous\"] > 0).astype(float)\n    return df\n\n\ny_train = (train[TARGET] == \"yes\").astype(int).values\ny_val = (val[TARGET] == \"yes\").astype(int).values\nX_train = train.drop(columns=[TARGET])\nX_val = val.drop(columns=[TARGET])\n\nnum_all = NUM_COLS + EXTRA_NUM\npreprocess = ColumnTransformer(\n    [\n        (\n            \"num\",\n            Pipeline(\n                [\n                    (\"imp\", SimpleImputer(strategy=\"median\")),\n                    (\"sc\", StandardScaler()),\n                ]\n            ),\n            num_all,\n        ),\n        (\n            \"cat\",\n            Pipeline(\n                [\n                    (\"imp\", SimpleImputer(strategy=\"most_frequent\")),\n                    (\"oh\", OneHotEncoder(handle_unknown=\"ignore\")),\n                ]\n            ),\n            CAT_COLS,\n        ),\n    ]\n)\n\nmodel = Pipeline(\n    [\n        (\"prep\", preprocess),\n        (\"clf\", LogisticRegression(C=0.5, max_iter=2000, random_state=101)),\n    ]\n)\n\nmodel.fit(add_features(X_train), y_train)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a DataFrame X of feature columns\n    (same columns as train.csv without 'y'). Returns a 1-D numpy array.\"\"\"\n    X = X.drop(columns=[TARGET], errors=\"ignore\")\n    pred = model.predict(add_features(X))\n    return np.where(pred == 1, \"yes\", \"no\")\n\n\nval_pred = predict(X_val)\nacc = accuracy_score(val[TARGET].values, val_pred)\nprint(f\"Validation accuracy: {acc:.4f}\")\n\nos.makedirs(\"./working\", exist_ok=True)\npd.DataFrame({\"y\": val_pred}).to_csv(\"./working/submission.csv\", index=False)\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.8991",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.17370009422302246,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 4205
+  },
+  {
+    "iteration": 3,
+    "cumulative_allowance": 20000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\nRS = 101\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\nTARGET = \"y\"\n\n\ndef add_features(X):\n    X = X.copy()\n    if \"pdays\" in X.columns:\n        X[\"pdays_never\"] = (X[\"pdays\"] == 999).astype(int)\n        X[\"pdays_clean\"] = X[\"pdays\"].where(X[\"pdays\"] != 999, 0)\n    if \"campaign\" in X.columns:\n        X[\"log_campaign\"] = np.log1p(X[\"campaign\"].clip(lower=0))\n    if \"age\" in X.columns:\n        X[\"age_bin\"] = (\n            pd.cut(X[\"age\"], bins=[0, 25, 35, 45, 55, 65, 200], labels=False)\n            .astype(\"float\")\n            .astype(str)\n        )\n        X[\"age_sq\"] = X[\"age\"] ** 2\n    if \"poutcome\" in X.columns and \"contact\" in X.columns:\n        X[\"pout_contact\"] = X[\"poutcome\"].astype(str) + \"_\" + X[\"contact\"].astype(str)\n    return X\n\n\ny_train = (train[TARGET] == \"yes\").astype(int).values\ny_val = (val[TARGET] == \"yes\").astype(int).values\nX_train = add_features(train.drop(columns=[TARGET]))\nX_val = add_features(val.drop(columns=[TARGET]))\n\ncat_cols = [\n    c\n    for c in X_train.columns\n    if X_train[c].dtype == object or str(X_train[c].dtype) in (\"str\", \"category\")\n]\nnum_cols = [c for c in X_train.columns if c not in cat_cols]\n\npre = ColumnTransformer(\n    [\n        (\n            \"num\",\n            Pipeline(\n                [(\"imp\", SimpleImputer(strategy=\"median\")), (\"sc\", StandardScaler())]\n            ),\n            num_cols,\n        ),\n        (\n            \"cat\",\n            Pipeline(\n                [\n                    (\"imp\", SimpleImputer(strategy=\"most_frequent\")),\n                    (\"oh\", OneHotEncoder(handle_unknown=\"ignore\")),\n                ]\n            ),\n            cat_cols,\n        ),\n    ]\n)\n\nmodel = Pipeline(\n    [\n        (\"pre\", pre),\n        (\"clf\", LogisticRegression(C=0.3, max_iter=2000, random_state=RS)),\n    ]\n)\nmodel.fit(X_train, y_train)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a DataFrame X of raw feature columns\n    (same columns as train.csv without 'y'). Returns a 1-D numpy array.\"\"\"\n    X = X.drop(columns=[TARGET], errors=\"ignore\")\n    p = model.predict(add_features(X))\n    return np.where(p == 1, \"yes\", \"no\")\n\n\npred = predict(val.drop(columns=[TARGET]))\nacc = accuracy_score(val[TARGET].values, pred)\nprint(f\"Validation accuracy: {acc:.4f}\")\n\nos.makedirs(\"./working\", exist_ok=True)\npd.DataFrame({\"y\": pred}).to_csv(\"./working/submission.csv\", index=False)\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.8995",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.21402406692504883,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 4103
+  },
+  {
+    "iteration": 4,
+    "cumulative_allowance": 25000,
+    "status": "completed",
+    "tokens_used": 6772
+  },
+  {
+    "iteration": 5,
+    "cumulative_allowance": 30000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.preprocessing import OrdinalEncoder\nfrom sklearn.metrics import accuracy_score\n\nSEED = 101\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nTARGET = \"y\"\nfeature_cols = [c for c in train.columns if c != TARGET]\ncat_cols = [\n    c\n    for c in feature_cols\n    if train[c].dtype == object or str(train[c].dtype).startswith(\"str\")\n]\nnum_cols = [c for c in feature_cols if c not in cat_cols]\n\nenc = OrdinalEncoder(\n    handle_unknown=\"use_encoded_value\", unknown_value=-1, encoded_missing_value=-1\n)\nenc.fit(train[cat_cols].astype(object))\n\n\ndef _fe(X):\n    X = X.copy()\n    out = pd.DataFrame(index=X.index)\n    out[cat_cols] = enc.transform(X[cat_cols].astype(object))\n    for c in num_cols:\n        out[c] = pd.to_numeric(X[c], errors=\"coerce\")\n    out[\"pdays_never\"] = (out[\"pdays\"] == 999).astype(int)\n    out[\"pdays\"] = out[\"pdays\"].where(out[\"pdays\"] != 999, -1)\n    out[\"log_campaign\"] = np.log1p(out[\"campaign\"])\n    out[\"eur_x_emp\"] = out[\"euribor3m\"] * out[\"nr.employed\"] / 5000.0\n    out[\"age_bin\"] = pd.cut(out[\"age\"], [0, 25, 35, 45, 55, 65, 120], labels=False)\n    return out\n\n\nXtr = _fe(train[feature_cols])\nmedians = Xtr.median()\nXtr = Xtr.fillna(medians)\nytr = (train[TARGET] == \"yes\").astype(int).values\n\nmodel = RandomForestClassifier(\n    n_estimators=500,\n    min_samples_leaf=5,\n    max_features=\"sqrt\",\n    n_jobs=-1,\n    random_state=SEED,\n)\nmodel.fit(Xtr, ytr)\n\n\ndef predict(X):\n    \"\"\"X: pandas DataFrame with feature columns (no target). Returns array of 'yes'/'no' labels.\"\"\"\n    F = _fe(X[feature_cols]).fillna(medians)\n    p = model.predict(F)\n    return np.where(p == 1, \"yes\", \"no\")\n\n\npred = predict(val)\nacc = accuracy_score(val[TARGET], pred)\nprint(f\"Validation accuracy: {acc:.4f}\")\n\nos.makedirs(\"./working\", exist_ok=True)\npd.DataFrame({\"y\": pred}).to_csv(\"./working/submission.csv\", index=False)\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.9002",
+          "\n",
+          "Execution time: a second seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 1.017270803451538,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 4246
+  },
+  {
+    "iteration": 6,
+    "cumulative_allowance": 35000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\nSEED = 101\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nTARGET = \"y\"\ncat_cols = [\n    c\n    for c in train.columns\n    if c != TARGET and train[c].dtype == object or str(train[c].dtype).startswith(\"str\")\n]\ncat_cols = [c for c in cat_cols if c != TARGET]\nnum_cols = [c for c in train.columns if c not in cat_cols and c != TARGET]\n\ncat_maps = {\n    c: {v: i for i, v in enumerate(sorted(train[c].dropna().astype(str).unique()))}\n    for c in cat_cols\n}\nclasses = sorted(train[TARGET].unique())  # ['no','yes']\n\n\ndef add_features(df):\n    df = df.copy()\n    df[\"pdays_never\"] = (df[\"pdays\"] == 999).astype(int)\n    df[\"pdays_clean\"] = df[\"pdays\"].where(df[\"pdays\"] != 999, np.nan)\n    df[\"log_campaign\"] = np.log1p(df[\"campaign\"])\n    df[\"euribor_x_emp\"] = df[\"euribor3m\"] * df[\"nr.employed\"] / 1000.0\n    df[\"prev_x_success\"] = df[\"previous\"] * (df[\"poutcome\"] == \"success\").astype(int)\n    return df\n\n\ndef _raw_features(X):\n    X = add_features(X)\n    out = pd.DataFrame(index=X.index)\n    for c in cat_cols:\n        out[c] = (\n            X[c]\n            .astype(str)\n            .where(X[c].notna(), None)\n            .map(cat_maps[c])\n            .fillna(-1)\n            .astype(int)\n        )\n    for c in X.columns:\n        if c in cat_cols or c == TARGET:\n            continue\n        out[c] = pd.to_numeric(X[c], errors=\"coerce\")\n    return out\n\n\nX_train_raw = _raw_features(train.drop(columns=[TARGET]))\nfeature_cols = list(X_train_raw.columns)\nmedians = X_train_raw.median()\nfill_values = medians.fillna(0)\n\n\ndef preprocess(X):\n    F = _raw_features(X)\n    F = F.reindex(columns=feature_cols)\n    F = F.fillna(fill_values)\n    # pdays_clean NaN means never contacted -> use -1\n    F[\"pdays_clean\"] = F[\"pdays_clean\"].where(F[\"pdays_never\"] == 0, -1)\n    return F.values.astype(float)\n\n\nXtr = preprocess(train.drop(columns=[TARGET]))\nytr = (train[TARGET] == \"yes\").astype(int).values\n\nmodel = RandomForestClassifier(\n    n_estimators=500,\n    min_samples_leaf=5,\n    max_features=\"sqrt\",\n    n_jobs=-1,\n    random_state=SEED,\n)\nmodel.fit(Xtr, ytr)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a pandas DataFrame X of feature columns\n    (same columns as train.csv without 'y'). Returns a 1-D numpy array.\"\"\"\n    if TARGET in X.columns:\n        X = X.drop(columns=[TARGET])\n    p = model.predict(preprocess(X))\n    return np.where(p == 1, \"yes\", \"no\")\n\n\npreds = predict(val.drop(columns=[TARGET]))\nacc = accuracy_score(val[TARGET].values, preds)\nprint(f\"Validation accuracy: {acc:.4f}\")\n\nos.makedirs(\"./working\", exist_ok=True)\npd.DataFrame({\"y\": preds}).to_csv(\"./working/submission.csv\", index=False)\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.9006",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.919774055480957,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 4555
+  },
+  {
+    "iteration": 7,
+    "cumulative_allowance": 40000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\nSEED = 101\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\n\nTARGET = \"y\"\ncat_cols = [\n    \"contact\",\n    \"day_of_week\",\n    \"default\",\n    \"education\",\n    \"housing\",\n    \"loan\",\n    \"marital\",\n    \"poutcome\",\n]\n\n\ndef add_features(X):\n    X = X.copy()\n    X[\"pdays_never\"] = (X[\"pdays\"] == 999).astype(int)\n    X[\"pdays_clean\"] = X[\"pdays\"].where(X[\"pdays\"] != 999, np.nan)\n    X[\"log_campaign\"] = np.log1p(X[\"campaign\"])\n    return X\n\n\nX_train_raw = train.drop(columns=[TARGET])\ny_train = (train[TARGET] == \"yes\").astype(int).values\nX_val_raw = val.drop(columns=[TARGET])\ny_val = (val[TARGET] == \"yes\").astype(int).values\n\nfeature_cols = list(add_features(X_train_raw.head(5)).columns)\nnum_cols = [c for c in feature_cols if c not in cat_cols]\n\npreproc = ColumnTransformer(\n    [\n        (\"num\", SimpleImputer(strategy=\"median\"), num_cols),\n        (\n            \"cat\",\n            Pipeline(\n                [\n                    (\"imp\", SimpleImputer(strategy=\"most_frequent\")),\n                    (\"ohe\", OneHotEncoder(handle_unknown=\"ignore\")),\n                ]\n            ),\n            cat_cols,\n        ),\n    ]\n)\n\nmodel = Pipeline(\n    [\n        (\"prep\", preproc),\n        (\n            \"rf\",\n            RandomForestClassifier(\n                n_estimators=500,\n                min_samples_leaf=5,\n                max_features=0.4,\n                n_jobs=-1,\n                random_state=SEED,\n            ),\n        ),\n    ]\n)\nmodel.fit(add_features(X_train_raw)[feature_cols], y_train)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a pandas DataFrame X of feature columns\n    (same columns as train.csv without 'y'). Returns a 1-D numpy array of strings.\"\"\"\n    Xf = add_features(X.copy())\n    for c in feature_cols:\n        if c not in Xf.columns:\n            Xf[c] = np.nan\n    pred = model.predict(Xf[feature_cols])\n    return np.where(pred == 1, \"yes\", \"no\")\n\n\nval_pred = predict(X_val_raw)\nacc = accuracy_score(val[TARGET].values, val_pred)\nprint(f\"Validation accuracy: {acc:.4f}\")\n\nos.makedirs(\"./working\", exist_ok=True)\npd.DataFrame({\"y\": val_pred}).to_csv(\"./working/submission.csv\", index=False)\n",
+      "execution": {
+        "term_out": [
+          "Traceback (most recent call last):\n  File \"runfile.py\", line 75, in <module>\n    model.fit(add_features(X_train_raw)[feature_cols], y_train)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 632, in fit\n    Xt = self._fit(\n        X, y, routed_params, raw_params=params, callback_ctx=callback_ctx\n    )\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 561, in _fit\n    X, fitted_transformer = fit_transform_one_cached(\n                            ~~~~~~~~~~~~~~~~~~~~~~~~^\n        cloned_transformer,\n        ^^^^^^^^^^^^^^^^^^^\n    ...<7 lines>...\n        callback_ctx=subcontext,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/memory.py\", line 331, in __call__\n    return self.func(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 1593, in _fit_transform_one_with_callbacks\n    Xt, transformer = _fit_transform_one(\n                      ~~~~~~~~~~~~~~~~~~^\n        transformer, X, y, weight, message_clsname, message, params\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 1566, in _fit_transform_one\n    res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/_set_output.py\", line 327, in wrapped\n    data_to_wrap = f(self, X, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/compose/_column_transformer.py\", line 977, in fit_transform\n    result = self._call_func_on_transformers(\n        X,\n    ...<3 lines>...\n        routed_params=routed_params,\n    )\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/compose/_column_transformer.py\", line 887, in _call_func_on_transformers\n    return Parallel(n_jobs=self.n_jobs)(jobs)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/parallel.py\", line 91, in __call__\n    return super().__call__(iterable_with_config_and_warning_filters)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/parallel.py\", line 2012, in __call__\n    return output if self.return_generator else list(output)\n                                                ~~~~^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/parallel.py\", line 1940, in _get_sequential_output\n    res = func(*args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/parallel.py\", line 184, in __call__\n    return self.function(*args, **kwargs)\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py\", line 1566, in _fit_transform_one\n    res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/_set_output.py\", line 327, in wrapped\n    data_to_wrap = f(self, X, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py\", line 972, in fit_transform\n    return self.fit(X, y, **fit_params).transform(X)\n           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/impute/_base.py\", line 448, in fit\n    X = self._validate_input(X, in_fit=True)\n  File \"/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/impute/_base.py\", line 373, in _validate_input\n    raise new_ve from None\nValueError: Cannot use median strategy with non-numeric data:\ncould not convert string to float: 'retired'\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.1592240333557129,
+        "exc_type": "ValueError",
+        "exc_info": {
+          "args": [
+            "Cannot use median strategy with non-numeric data:\ncould not convert string to float: 'retired'"
+          ]
+        },
+        "exc_stack": [
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/third_party/aideml/aide/interpreter.py",
+            156,
+            "_run_session",
+            "exec(compile(code, self.agent_file_name, \"exec\"), global_scope)"
+          ],
+          [
+            "runfile.py",
+            75,
+            "<module>",
+            "model.fit(add_features(X_train_raw)[feature_cols], y_train)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py",
+            1403,
+            "wrapper",
+            "return fit_method(estimator, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            632,
+            "fit",
+            "Xt = self._fit("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            561,
+            "_fit",
+            "X, fitted_transformer = fit_transform_one_cached("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/memory.py",
+            331,
+            "__call__",
+            "return self.func(*args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            1593,
+            "_fit_transform_one_with_callbacks",
+            "Xt, transformer = _fit_transform_one("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            1566,
+            "_fit_transform_one",
+            "res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/_set_output.py",
+            327,
+            "wrapped",
+            "data_to_wrap = f(self, X, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py",
+            1403,
+            "wrapper",
+            "return fit_method(estimator, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/compose/_column_transformer.py",
+            977,
+            "fit_transform",
+            "result = self._call_func_on_transformers("
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/compose/_column_transformer.py",
+            887,
+            "_call_func_on_transformers",
+            "return Parallel(n_jobs=self.n_jobs)(jobs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/parallel.py",
+            91,
+            "__call__",
+            "return super().__call__(iterable_with_config_and_warning_filters)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/parallel.py",
+            2012,
+            "__call__",
+            "return output if self.return_generator else list(output)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/joblib/parallel.py",
+            1940,
+            "_get_sequential_output",
+            "res = func(*args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/parallel.py",
+            184,
+            "__call__",
+            "return self.function(*args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/pipeline.py",
+            1566,
+            "_fit_transform_one",
+            "res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/utils/_set_output.py",
+            327,
+            "wrapped",
+            "data_to_wrap = f(self, X, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py",
+            972,
+            "fit_transform",
+            "return self.fit(X, y, **fit_params).transform(X)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/base.py",
+            1403,
+            "wrapper",
+            "return fit_method(estimator, *args, **kwargs)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/impute/_base.py",
+            448,
+            "fit",
+            "X = self._validate_input(X, in_fit=True)"
+          ],
+          [
+            "/Users/ghazal/Desktop/Data Minig/Sara/feedback_only_work/Data-Mining-final/.venv/lib/python3.13/site-packages/sklearn/impute/_base.py",
+            373,
+            "_validate_input",
+            "raise new_ve from None"
+          ]
+        ]
+      }
+    },
+    "tokens_used": 4334
+  },
+  {
+    "iteration": 8,
+    "cumulative_allowance": 45000,
+    "status": "completed",
+    "tokens_used": 7019
+  },
+  {
+    "iteration": 9,
+    "cumulative_allowance": 50000,
+    "status": "allowance_exhausted",
+    "reason": "current allowance cannot fit the prompt plus output",
+    "partial": {
+      "code": "import os\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.neural_network import MLPClassifier\nfrom sklearn.metrics import accuracy_score\n\ntrain = pd.read_csv(\"./input/train.csv\")\nval = pd.read_csv(\"./input/validation.csv\")\nTARGET = \"y\"\n\n\ndef add_features(X):\n    X = X.copy()\n    X[\"pdays_never\"] = (X[\"pdays\"] == 999).astype(int)\n    X[\"pdays_clean\"] = X[\"pdays\"].replace(999, np.nan)\n    X[\"log_campaign\"] = np.log1p(X[\"campaign\"].astype(float))\n    X[\"log_age\"] = np.log(X[\"age\"].astype(float).clip(lower=1))\n    return X\n\n\nX_train_raw = train.drop(columns=[TARGET])\ny_train = (train[TARGET] == \"yes\").astype(int).values\nX_val_raw = val.drop(columns=[TARGET])\ny_val = (val[TARGET] == \"yes\").astype(int).values\n\nX_train = add_features(X_train_raw)\ncat_cols = [\n    c\n    for c in X_train.columns\n    if X_train[c].dtype == object\n    or str(X_train[c].dtype) in (\"str\", \"string\", \"category\")\n]\nnum_cols = [c for c in X_train.columns if c not in cat_cols]\n\npreprocess = ColumnTransformer(\n    [\n        (\n            \"num\",\n            Pipeline(\n                [(\"imp\", SimpleImputer(strategy=\"median\")), (\"sc\", StandardScaler())]\n            ),\n            num_cols,\n        ),\n        (\n            \"cat\",\n            Pipeline(\n                [\n                    (\"imp\", SimpleImputer(strategy=\"most_frequent\")),\n                    (\"oh\", OneHotEncoder(handle_unknown=\"ignore\")),\n                ]\n            ),\n            cat_cols,\n        ),\n    ]\n)\n\nmodel = Pipeline(\n    [\n        (\"prep\", preprocess),\n        (\n            \"clf\",\n            MLPClassifier(\n                hidden_layer_sizes=(64, 32),\n                alpha=1e-2,\n                learning_rate_init=1e-3,\n                batch_size=256,\n                max_iter=200,\n                early_stopping=True,\n                validation_fraction=0.1,\n                n_iter_no_change=10,\n                random_state=101,\n            ),\n        ),\n    ]\n)\nmodel.fit(X_train, y_train)\n\n\ndef predict(X):\n    \"\"\"Predict labels ('no'/'yes') for a pandas DataFrame of feature columns\n    (same columns as train.csv without 'y'). Returns a 1-D numpy array.\"\"\"\n    Xf = add_features(X.drop(columns=[TARGET], errors=\"ignore\"))\n    pred = model.predict(Xf)\n    return np.where(pred == 1, \"yes\", \"no\")\n\n\nval_pred = predict(X_val_raw)\nacc = accuracy_score(val[TARGET].values, val_pred)\nprint(f\"Validation accuracy: {acc:.4f}\")\n\nos.makedirs(\"./working\", exist_ok=True)\npd.DataFrame({\"y\": val_pred}).to_csv(\"./working/submission.csv\", index=False)\n",
+      "execution": {
+        "term_out": [
+          "Validation accuracy: 0.8975",
+          "\n",
+          "Execution time: a moment seconds (time limit is 5 minutes)."
+        ],
+        "exec_time": 0.5683438777923584,
+        "exc_type": null,
+        "exc_info": null,
+        "exc_stack": null
+      }
+    },
+    "tokens_used": 4785
+  }
+]

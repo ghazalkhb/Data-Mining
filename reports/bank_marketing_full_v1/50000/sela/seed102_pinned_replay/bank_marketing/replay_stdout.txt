@@ -1,0 +1,280 @@
+Dataset info:
+{
+  "name": "bank_marketing",
+  "description": "",
+  "target_col": "y",
+  "metadata": {
+    "NumberOfClasses": 2,
+    "NumberOfFeatures": 20,
+    "NumberOfInstances": 24712,
+    "NumberOfInstancesWithMissingValues": 0,
+    "NumberOfMissingValues": 0,
+    "NumberOfNumericFeatures": 9,
+    "NumberOfSymbolicFeatures": 11
+  },
+  "df_head": " age         job  marital           education default housing loan   contact month day_of_week  campaign  pdays  previous    poutcome  emp.var.rate  cons.price.idx  cons.conf.idx  euribor3m  nr.employed  y\n  53     retired  married            basic.4y      no      no   no telephone   may         thu        23    999         0 nonexistent           1.1          93.994          -36.4      4.860       5191.0 no\n  55     retired divorced professional.course      no      no  yes telephone   may         wed         2    999         0 nonexistent           1.1          93.994          -36.4      4.857       5191.0 no\n  27     student   single   university.degree      no     yes   no telephone   aug         wed         1      0         5     success          -1.7          94.027          -38.3      0.900       4991.6 no\n  33  technician   single   university.degree      no      no   no  cellular   nov         mon         1    999         0 nonexistent          -0.1          93.200          -42.0      4.191       5195.8 no\n  27 blue-collar  married            basic.9y      no     yes   no  cellular   may         tue         1     11         1     success          -1.8          92.893          -46.2      1.291       5099.1 no"
+}
+
+Shapes: train (24712, 20) dev (8238, 20) test (8238, 19)
+
+Columns match (train vs test, excluding y): True
+
+Dtypes:
+ age                 int64
+job                object
+marital            object
+education          object
+default            object
+housing            object
+loan               object
+contact            object
+month              object
+day_of_week        object
+campaign            int64
+pdays               int64
+previous            int64
+poutcome           object
+emp.var.rate      float64
+cons.price.idx    float64
+cons.conf.idx     float64
+euribor3m         float64
+nr.employed       float64
+y                  object
+dtype: object
+
+Head:
+    age          job   marital  ... euribor3m nr.employed   y
+0   53      retired   married  ...     4.860      5191.0  no
+1   55      retired  divorced  ...     4.857      5191.0  no
+2   27      student    single  ...     0.900      4991.6  no
+3   33   technician    single  ...     4.191      5195.8  no
+4   27  blue-collar   married  ...     1.291      5099.1  no
+
+[5 rows x 20 columns]
+
+Missing values (train/dev/test):
+                train  dev  test
+age                 0    0   0.0
+job                 0    0   0.0
+marital             0    0   0.0
+education           0    0   0.0
+default             0    0   0.0
+housing             0    0   0.0
+loan                0    0   0.0
+contact             0    0   0.0
+month               0    0   0.0
+day_of_week         0    0   0.0
+campaign            0    0   0.0
+pdays               0    0   0.0
+previous            0    0   0.0
+poutcome            0    0   0.0
+emp.var.rate        0    0   0.0
+cons.price.idx      0    0   0.0
+cons.conf.idx       0    0   0.0
+euribor3m           0    0   0.0
+nr.employed         0    0   0.0
+y                   0    0   NaN
+
+Target distribution (train):
+ y
+no     21928
+yes     2784
+Name: count, dtype: int64
+
+Target distribution (train, normalized):
+ y
+no     0.887342
+yes    0.112658
+Name: proportion, dtype: float64
+
+Target distribution (dev, normalized):
+ y
+no     0.887351
+yes    0.112649
+Name: proportion, dtype: float64
+
+Categorical columns: ['job', 'marital', 'education', 'default', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'poutcome']
+Numerical columns: ['age', 'campaign', 'pdays', 'previous', 'emp.var.rate', 'cons.price.idx', 'cons.conf.idx', 'euribor3m', 'nr.employed']
+
+'unknown' counts per categorical column (train):
+  job: nunique=12, unknown=199 (0.81%)
+  marital: nunique=4, unknown=50 (0.20%)
+  education: nunique=8, unknown=1052 (4.26%)
+  default: nunique=3, unknown=5188 (20.99%)
+  housing: nunique=3, unknown=601 (2.43%)
+  loan: nunique=3, unknown=601 (2.43%)
+  contact: nunique=2, unknown=0 (0.00%)
+  month: nunique=10, unknown=0 (0.00%)
+  day_of_week: nunique=5, unknown=0 (0.00%)
+  poutcome: nunique=3, unknown=0 (0.00%)
+
+Positive rate by category:
+
+-- job
+                mean  count
+job                        
+student        0.301    528
+retired        0.258   1033
+unemployed     0.150    586
+unknown        0.136    199
+admin.         0.126   6200
+management     0.114   1756
+technician     0.109   4046
+self-employed  0.106    837
+housemaid      0.105    647
+entrepreneur   0.084    885
+services       0.081   2388
+blue-collar    0.070   5607
+
+-- marital
+           mean  count
+marital               
+unknown   0.180     50
+single    0.142   6885
+married   0.102  14984
+divorced  0.096   2793
+
+-- education
+                      mean  count
+education                        
+illiterate           0.167     12
+unknown              0.150   1052
+university.degree    0.138   7289
+professional.course  0.113   3146
+basic.4y             0.106   2489
+high.school          0.106   5661
+basic.6y             0.080   1392
+basic.9y             0.077   3671
+
+-- default
+          mean  count
+default              
+no       0.129  19522
+unknown  0.051   5188
+yes      0.000      2
+
+-- housing
+          mean  count
+housing              
+yes      0.117  12950
+no       0.109  11161
+unknown  0.093    601
+
+-- loan
+          mean  count
+loan                 
+yes      0.114   3766
+no       0.113  20345
+unknown  0.093    601
+
+-- contact
+            mean  count
+contact                
+cellular   0.147  15653
+telephone  0.054   9059
+
+-- month
+        mean  count
+month              
+dec    0.583    103
+mar    0.514    319
+sep    0.460    359
+oct    0.422    453
+apr    0.209   1543
+aug    0.107   3740
+nov    0.100   2430
+jun    0.100   3190
+jul    0.090   4313
+may    0.065   8262
+
+-- day_of_week
+              mean  count
+day_of_week              
+thu          0.120   5143
+wed          0.118   4880
+tue          0.115   4815
+fri          0.105   4763
+mon          0.104   5111
+
+-- poutcome
+              mean  count
+poutcome                 
+success      0.643    821
+failure      0.148   2575
+nonexistent  0.088  21316
+
+Numeric describe:
+                   count         mean         std  ...       50%       75%       max
+age             24712.0    40.005261   10.427477  ...    38.000    47.000    98.000
+campaign        24712.0     2.570856    2.781306  ...     2.000     3.000    56.000
+pdays           24712.0   962.074377  187.891516  ...   999.000   999.000   999.000
+previous        24712.0     0.175097    0.500389  ...     0.000     0.000     7.000
+emp.var.rate    24712.0     0.085234    1.570108  ...     1.100     1.400     1.400
+cons.price.idx  24712.0    93.578030    0.580569  ...    93.749    93.994    94.767
+cons.conf.idx   24712.0   -40.499753    4.632525  ...   -41.800   -36.400   -26.900
+euribor3m       24712.0     3.621349    1.736385  ...     4.857     4.961     5.045
+nr.employed     24712.0  5166.958947   72.602219  ...  5191.000  5228.100  5228.100
+
+[9 rows x 8 columns]
+
+Numeric means by target:
+ y                        no          yes
+age               39.890049    40.912716
+campaign           2.634030     2.073276
+pdays            983.604068   792.497126
+previous           0.134121     0.497845
+emp.var.rate       0.249238    -1.206537
+cons.price.idx    93.604998    93.365612
+cons.conf.idx    -40.594523   -39.753305
+euribor3m          3.809426     2.139972
+nr.employed     5176.062947  5095.251868
+
+Correlation of numeric features with binary target:
+previous          0.229826
+cons.conf.idx     0.057415
+age               0.031009
+campaign         -0.063747
+cons.price.idx   -0.130371
+emp.var.rate     -0.293157
+euribor3m        -0.303993
+pdays            -0.321591
+nr.employed      -0.351930
+dtype: float64
+
+pdays == -1 / 999 share: 0.0 0.9628115895111686
+Label mapping: {'no': 0, 'yes': 1}
+Shapes: (24712, 91) (8238, 91) (8238, 91)
+Columns aligned: True
+Target in features: False
+Remaining NaNs (train/dev/test): 0 0 0
+Train positive rate: 0.1127 | Dev positive rate: 0.1126
+New engineered feature sample:
+    prev_contacted  pdays_clean  ...  month_num  euribor_x_emp
+0               0           -1  ...          5         5.3460
+1               0           -1  ...          5         5.3427
+2               1            0  ...          8        -1.5300
+3               0           -1  ...         11        -0.4191
+4               1           11  ...          5        -2.3238
+
+[5 rows x 7 columns]
+Tuning time: 45.4s
+hgb_0: train=0.9086 dev=0.9002
+hgb_1: train=0.9120 dev=0.9008
+hgb_2: train=0.9074 dev=0.9012
+hgb_3: train=0.9059 dev=0.9006
+hgb_4: train=0.9046 dev=0.9014
+hgb_5: train=0.9059 dev=0.9009
+gb_0: train=0.9059 dev=0.9020
+gb_1: train=0.9089 dev=0.9018
+rf_0: train=0.9204 dev=0.9008
+rf_1: train=0.9285 dev=0.8995
+
+Best model: gb_0
+Train accuracy: 0.9059
+Dev accuracy:   0.9020
+Saved predictions to /var/folders/pv/lhln_lbd3qq1yl11njvfmj6c0000gn/T/sela-replay-lq0cllbj/replay/workspace/bank_marketing
+target
+no     7892
+yes     346
+Name: count, dtype: int64
+

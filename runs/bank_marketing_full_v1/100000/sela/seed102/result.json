@@ -1,0 +1,20 @@
+{
+  "baseline": "sela",
+  "task": "bank_marketing",
+  "role": "evaluation",
+  "seed": 102,
+  "status": "error",
+  "error": "IndexError: list index out of range",
+  "metric": "accuracy",
+  "maximize": true,
+  "rollouts_requested": 10,
+  "finished_simulations": 2,
+  "valid_simulations": 2,
+  "selected_node": "0",
+  "best_validation_metric": 0.9015537751881525,
+  "tokens_used": 75418,
+  "total_tokens": 100000,
+  "usage_exact": true,
+  "within_budget": true,
+  "api_calls": 17
+}

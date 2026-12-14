@@ -1,0 +1,284 @@
+Dataset info:
+{
+  "name": "bank_marketing",
+  "description": "",
+  "target_col": "y",
+  "metadata": {
+    "NumberOfClasses": 2,
+    "NumberOfFeatures": 20,
+    "NumberOfInstances": 24712,
+    "NumberOfInstancesWithMissingValues": 0,
+    "NumberOfMissingValues": 0,
+    "NumberOfNumericFeatures": 9,
+    "NumberOfSymbolicFeatures": 11
+  },
+  "df_head": " age         job  marital           education default housing loan   contact month day_of_week  campaign  pdays  previous    poutcome  emp.var.rate  cons.price.idx  cons.conf.idx  euribor3m  nr.employed  y\n  53     retired  married            basic.4y      no      no   no telephone   may         thu        23    999         0 nonexistent           1.1          93.994          -36.4      4.860       5191.0 no\n  55     retired divorced professional.course      no      no  yes telephone   may         wed         2    999         0 nonexistent           1.1          93.994          -36.4      4.857       5191.0 no\n  27     student   single   university.degree      no     yes   no telephone   aug         wed         1      0         5     success          -1.7          94.027          -38.3      0.900       4991.6 no\n  33  technician   single   university.degree      no      no   no  cellular   nov         mon         1    999         0 nonexistent          -0.1          93.200          -42.0      4.191       5195.8 no\n  27 blue-collar  married            basic.9y      no     yes   no  cellular   may         tue         1     11         1     success          -1.8          92.893          -46.2      1.291       5099.1 no"
+}
+
+Shapes: train (24712, 20) dev (8238, 20) test (8238, 19)
+
+Columns match (train vs test, excluding y): True
+
+Dtypes:
+ age                 int64
+job                object
+marital            object
+education          object
+default            object
+housing            object
+loan               object
+contact            object
+month              object
+day_of_week        object
+campaign            int64
+pdays               int64
+previous            int64
+poutcome           object
+emp.var.rate      float64
+cons.price.idx    float64
+cons.conf.idx     float64
+euribor3m         float64
+nr.employed       float64
+y                  object
+dtype: object
+
+Missing values (train):
+ Series([], dtype: int64)
+Missing values (dev): 0  (test): 0
+
+Target distribution (train):
+ y
+no     21928
+yes     2784
+Name: count, dtype: int64
+y
+no     0.8873
+yes    0.1127
+Name: proportion, dtype: float64
+
+Target distribution (dev):
+ y
+no     0.8874
+yes    0.1126
+Name: proportion, dtype: float64
+
+Numeric columns: ['age', 'campaign', 'pdays', 'previous', 'emp.var.rate', 'cons.price.idx', 'cons.conf.idx', 'euribor3m', 'nr.employed']
+Categorical columns: ['job', 'marital', 'education', 'default', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'poutcome']
+
+Numeric summary:
+                   count         mean         std  ...       50%       75%       max
+age             24712.0    40.005261   10.427477  ...    38.000    47.000    98.000
+campaign        24712.0     2.570856    2.781306  ...     2.000     3.000    56.000
+pdays           24712.0   962.074377  187.891516  ...   999.000   999.000   999.000
+previous        24712.0     0.175097    0.500389  ...     0.000     0.000     7.000
+emp.var.rate    24712.0     0.085234    1.570108  ...     1.100     1.400     1.400
+cons.price.idx  24712.0    93.578030    0.580569  ...    93.749    93.994    94.767
+cons.conf.idx   24712.0   -40.499753    4.632525  ...   -41.800   -36.400   -26.900
+euribor3m       24712.0     3.621349    1.736385  ...     4.857     4.961     5.045
+nr.employed     24712.0  5166.958947   72.602219  ...  5191.000  5228.100  5228.100
+
+[9 rows x 8 columns]
+
+Categorical summaries:
+
+job (nunique=12):
+job
+admin.           6200
+blue-collar      5607
+technician       4046
+services         2388
+management       1756
+retired          1033
+entrepreneur      885
+self-employed     837
+housemaid         647
+unemployed        586
+student           528
+unknown           199
+  -> 'unknown' share: 0.0081
+
+marital (nunique=4):
+marital
+married     14984
+single       6885
+divorced     2793
+unknown        50
+  -> 'unknown' share: 0.0020
+
+education (nunique=8):
+education
+university.degree      7289
+high.school            5661
+basic.9y               3671
+professional.course    3146
+basic.4y               2489
+basic.6y               1392
+unknown                1052
+illiterate               12
+  -> 'unknown' share: 0.0426
+
+default (nunique=3):
+default
+no         19522
+unknown     5188
+yes            2
+  -> 'unknown' share: 0.2099
+
+housing (nunique=3):
+housing
+yes        12950
+no         11161
+unknown      601
+  -> 'unknown' share: 0.0243
+
+loan (nunique=3):
+loan
+no         20345
+yes         3766
+unknown      601
+  -> 'unknown' share: 0.0243
+
+contact (nunique=2):
+contact
+cellular     15653
+telephone     9059
+
+month (nunique=10):
+month
+may    8262
+jul    4313
+aug    3740
+jun    3190
+nov    2430
+apr    1543
+oct     453
+sep     359
+mar     319
+dec     103
+
+day_of_week (nunique=5):
+day_of_week
+thu    5143
+mon    5111
+wed    4880
+tue    4815
+fri    4763
+
+poutcome (nunique=3):
+poutcome
+nonexistent    21316
+failure         2575
+success          821
+
+Unknown counts per categorical col (train):
+{'job': 199, 'marital': 50, 'education': 1052, 'default': 5188, 'housing': 601, 'loan': 601, 'contact': 0, 'month': 0, 'day_of_week': 0, 'poutcome': 0}
+
+pdays == 999 share: 0.9628
+pdays value counts (top):
+ pdays
+999    23793
+3        261
+6        249
+4         68
+2         43
+Name: count, dtype: int64
+
+Correlation of numeric features with target:
+previous          0.2298
+cons.conf.idx     0.0574
+age               0.0310
+campaign         -0.0637
+cons.price.idx   -0.1304
+emp.var.rate     -0.2932
+euribor3m        -0.3040
+pdays            -0.3216
+nr.employed      -0.3519
+dtype: float64
+Shapes: (24712, 30) (8238, 30) (8238, 30)
+Columns: ['age', 'education', 'default', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'campaign', 'pdays', 'previous', 'poutcome', 'emp.var.rate', 'cons.price.idx', 'cons.conf.idx', 'euribor3m', 'nr.employed', 'n_unknown', 'pdays_contacted', 'pdays_clean', 'prev_contacted', 'log_campaign', 'age_bin', 'is_senior_or_young', 'econ_idx', 'rate_x_emp', 'job_te', 'job_freq', 'marital_te', 'marital_freq']
+Any NaN: False False False
+Dtypes non-numeric: []
+Target unchanged: {'no': 21928, 'yes': 2784} {'no': 7310, 'yes': 928}
+                             0           1         2
+age                   1.246227    1.438032 -1.247236
+education             1.000000    5.000000  6.000000
+default               0.000000    0.000000  0.000000
+housing               0.000000    0.000000  1.000000
+loan                  0.000000    1.000000  0.000000
+contact               0.000000    0.000000  0.000000
+month                 5.000000    5.000000  8.000000
+day_of_week           4.000000    3.000000  3.000000
+campaign              7.345312   -0.205252 -0.564802
+pdays               999.000000  999.000000  0.000000
+previous             -0.349929   -0.349929  9.642508
+poutcome              1.000000    1.000000  2.000000
+emp.var.rate          0.646316    0.646316 -1.137036
+cons.price.idx        0.716502    0.716502  0.773344
+cons.conf.idx         0.885011    0.885011  0.474859
+euribor3m             0.713365    0.711637 -1.567281
+nr.employed           0.331141    0.331141 -2.415388
+n_unknown             0.000000    0.000000  0.000000
+pdays_contacted       0.000000    0.000000  1.000000
+pdays_clean          -0.162832   -0.162832 -0.162832
+prev_contacted        0.000000    0.000000  1.000000
+log_campaign          4.188373   -0.042682 -0.867685
+age_bin               3.000000    3.000000  1.000000
+is_senior_or_young    0.000000    0.000000  0.000000
+econ_idx              0.700703    0.698998 -1.570323
+rate_x_emp           -0.605823   -0.605823  1.070899
+job_te                0.254693    0.263208  0.292976
+job_freq              0.041802    0.041802  0.021366
+marital_te            0.101178    0.099891  0.144226
+marital_freq          0.606345    0.113022  0.278610
+Correlation matrix (train):
+                 emp.var.rate  cons.price.idx  ...  euribor3m  nr.employed
+emp.var.rate           1.000           0.773  ...      0.972        0.905
+cons.price.idx         0.773           1.000  ...      0.684        0.514
+cons.conf.idx          0.193           0.052  ...      0.276        0.101
+euribor3m              0.972           0.684  ...      1.000        0.944
+nr.employed            0.905           0.514  ...      0.944        1.000
+
+[5 rows x 5 columns]
+
+VIF (train):
+ emp.var.rate      32.93
+cons.price.idx     6.31
+cons.conf.idx      2.58
+euribor3m         64.02
+nr.employed       30.40
+dtype: float64
+
+Pairs with |corr| > 0.9: [('emp.var.rate', 'euribor3m', 0.972), ('emp.var.rate', 'nr.employed', 0.905), ('euribor3m', 'nr.employed', 0.944)]
+
+VIF after dropping emp.var.rate & nr.employed:
+ cons.price.idx    1.95
+cons.conf.idx     1.13
+euribor3m         2.11
+dtype: float64
+
+PCA PC1 explained variance ratio (train): [0.9604]
+
+Best config per model x macro-variant (by dev accuracy):
+     model variant  train_acc  dev_acc                                                                  params
+    HistGB    drop   0.906604 0.902403 {'learning_rate': 0.03, 'max_leaf_nodes': 31, 'l2_regularization': 0.0}
+ GradBoost     pca   0.905633 0.902282            {'n_estimators': 300, 'learning_rate': 0.03, 'max_depth': 3}
+    HistGB     pca   0.903974 0.902039 {'learning_rate': 0.06, 'max_leaf_nodes': 15, 'l2_regularization': 0.0}
+ GradBoost    drop   0.911784 0.901918            {'n_estimators': 300, 'learning_rate': 0.03, 'max_depth': 4}
+ GradBoost    full   0.904500 0.901675            {'n_estimators': 300, 'learning_rate': 0.08, 'max_depth': 2}
+    HistGB    full   0.908749 0.901675 {'learning_rate': 0.06, 'max_leaf_nodes': 31, 'l2_regularization': 1.0}
+RandForest    drop   0.918663 0.900461                                {'max_depth': 10, 'min_samples_leaf': 3}
+    LogReg     pca   0.899037 0.900097                                            {'penalty': 'l2', 'C': 0.01}
+RandForest    full   0.911865 0.900097                                {'max_depth': 10, 'min_samples_leaf': 8}
+RandForest     pca   0.902153 0.899976                                 {'max_depth': 6, 'min_samples_leaf': 3}
+    LogReg    full   0.899239 0.899733                                            {'penalty': 'l2', 'C': 0.01}
+    LogReg    drop   0.898996 0.899612                                            {'penalty': 'l2', 'C': 0.01}
+
+Selected: HistGB | macro variant = drop | params = {'learning_rate': 0.03, 'max_leaf_nodes': 31, 'l2_regularization': 0.0}
+Macro handling: emp.var.rate & nr.employed (and their derived interactions) dropped
+Why: tree ensembles split on one of the near-duplicate macro columns and are largely insensitive to collinearity (only predictions matter, not coefficients); removing the redundant ones reduces noise and gives equal/better dev accuracy.
+
+Final model train accuracy: 0.9066
+Final model dev accuracy:   0.9024
+Saved: /var/folders/pv/lhln_lbd3qq1yl11njvfmj6c0000gn/T/sela-replay-1ozt09ei/replay/workspace/bank_marketing/dev_predictions.csv (8238, 1) | /var/folders/pv/lhln_lbd3qq1yl11njvfmj6c0000gn/T/sela-replay-1ozt09ei/replay/workspace/bank_marketing/test_predictions.csv (8238, 1)
+Prediction label values: ['no', 'yes']
+

@@ -1,0 +1,21 @@
+{
+  "policies": [
+    "aide_capped",
+    "feedback_heuristic",
+    "three_state_feedback",
+    "gated_feedback"
+  ],
+  "agent_seeds": [
+    101,
+    102
+  ],
+  "budget_per_run": 50000,
+  "manifest_sha256": "59086b0ce1f66d31c8322481caf2f3155332a664646a9652386f020bbcd5f8e2",
+  "config_sha256": "d451bcd0f2df520f9a3c5c675b613810f5fddce155a114b879ad003ab456736b",
+  "metrics": [
+    "accuracy",
+    "balanced_accuracy"
+  ],
+  "selection": "best completed validation accuracy",
+  "plan_code_sha256": "f3119675cd53c7f5fe7a20b6a708e80afe39e05d72872ecbbf7bd41515415ced"
+}

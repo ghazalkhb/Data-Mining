@@ -1,0 +1,13 @@
+{
+  "status": "budget_exhausted",
+  "completed_iterations": 6,
+  "attempted_iterations": 7,
+  "best_validation_metric": 0.9024,
+  "policy": "budget_aware",
+  "seed": 102,
+  "budget": 50000,
+  "tokens_used": 48728,
+  "accuracy": 0.902889050740471,
+  "balanced_accuracy": 0.6155344886551253,
+  "scoring": "completed"
+}

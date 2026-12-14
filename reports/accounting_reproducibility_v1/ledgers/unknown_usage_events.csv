@@ -1,0 +1,4 @@
+attempt_directory,experiment_root,line,iteration,provider,model,response_id,usage_known,charged_tokens,preflight_input_tokens,max_output_tokens,total_input_tokens,output_tokens,status,error_type
+runs/all_baselines/schedule_development/exclude_california_housing/uniform/credit_g/seed42,all_baselines,2,0,anthropic,claude-sonnet-5-5,,False,5963,1867,4096,,,transport_error,BadRequestError
+runs/all_baselines_anthropic_50k/schedule_development/exclude_california_housing/uniform/credit_g/seed42,all_baselines_anthropic_50k,3,1,anthropic,claude-sonnet-5-5,,False,2773,1863,910,,,transport_error,BadRequestError
+runs/all_baselines_anthropic_50k_v2/schedule_development/exclude_kc1/refinement_reserved/california_housing/seed43.invalid_previous_2,all_baselines_anthropic_50k_v2,4,3,anthropic,claude-sonnet-5-5,,False,2273,1670,603,,,transport_error,APITimeoutError

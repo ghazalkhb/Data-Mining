@@ -1,0 +1,12 @@
+{
+  "status": "iteration_limit",
+  "tokens_used": 47667,
+  "completed_iterations": 3,
+  "attempted_iterations": 10,
+  "best_validation_metric": 0.9013,
+  "policy": "feedback_heuristic",
+  "seed": 102,
+  "accuracy": 0.9031318281136198,
+  "balanced_accuracy": 0.6194344367658852,
+  "scoring": "completed"
+}

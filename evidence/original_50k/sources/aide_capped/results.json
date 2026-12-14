@@ -1,0 +1,808 @@
+{
+  "llm_calls": 0,
+  "new_llm_tokens": 0,
+  "evaluation_plan_sha256": "6bcab0f2be339d22f41625fa6a51363b9ad07353b23816e58914650dc8d2be3f",
+  "results": [
+    {
+      "task": "california_housing",
+      "baseline": "aide_capped",
+      "selected_node_id": "8350570bac244643ab10d0526247b199",
+      "saved_validation_metric": 0.42617,
+      "primary_metric": "rmse",
+      "source": "runs/all_baselines_anthropic_50k_v2/evaluation/california_housing/aide_capped/seed42/best_solution.py",
+      "source_sha256": "36388b9ec024d968078f35cfdc0ecc980629ebe74011505a685f31c54811bde8",
+      "journal_sha256": "689b74ccc080250b35cfd07b15cf82c542e05fa609e36d6431bfe628cfecb317",
+      "saved_result_sha256": "6cd2b629ae7940739adf099cbbe53734ea2ec72530d93a38a93e84da4846f3da",
+      "manifest_sha256": "0a40bef6faa22d9f0983a1f9054d94faf00a48dcedb69aeac24ddfa8ae7dd38d",
+      "input_sha256": {
+        "train": "7dd1d63428ccd8b53ef513940f875abe58d0a18cf199ef0271e4b1108058f2c5",
+        "validation": "80a20836fb6dd1360a51077d0c11b75621b7097e0136ed74b7863c059ce6881d",
+        "test": "2b721402dffe19382d780b5473bfaf5a0f75862f0a8016583ee94dabdfca8875"
+      },
+      "validation_audit_prediction_sha256": "9552bb57bff51caa2623773288c21cad5682da433b4409d3c7565a94c52e675f",
+      "original_agent_tokens": 49955,
+      "status": "completed",
+      "metrics": {
+        "validation": {
+          "rows": 4128,
+          "rmse": 0.42617426899276145,
+          "units": "$100,000"
+        },
+        "test": {
+          "rows": 4128,
+          "rmse": 0.4163691387327497,
+          "units": "$100,000"
+        }
+      },
+      "validation_replay_matches_audit": true,
+      "local_execution_seconds": 24.28859058395028
+    },
+    {
+      "task": "california_housing",
+      "baseline": "equal_allocation",
+      "selected_node_id": "92a9d496bd1742659e2bc54fc80fa8fe",
+      "saved_validation_metric": 0.44128,
+      "primary_metric": "rmse",
+      "source": "runs/all_baselines_anthropic_50k_v2/evaluation/california_housing/equal_allocation/seed42/best_solution.py",
+      "source_sha256": "26948d42bafb8e1d6829ed0bf713dbf91d964bdfd202c4a61a0defabf87fcf44",
+      "journal_sha256": "d930cd726739e453cd2ca8803813053ea8335390002d6a276cb55ddc1b5b3b29",
+      "saved_result_sha256": "6e7bda2442cde50ca8fbaa1904ed62d3187419eab6904839c616e1f4331e86a4",
+      "manifest_sha256": "0a40bef6faa22d9f0983a1f9054d94faf00a48dcedb69aeac24ddfa8ae7dd38d",
+      "input_sha256": {
+        "train": "7dd1d63428ccd8b53ef513940f875abe58d0a18cf199ef0271e4b1108058f2c5",
+        "validation": "80a20836fb6dd1360a51077d0c11b75621b7097e0136ed74b7863c059ce6881d",
+        "test": "2b721402dffe19382d780b5473bfaf5a0f75862f0a8016583ee94dabdfca8875"
+      },
+      "validation_audit_prediction_sha256": "691d5a9fa56c41cd65a9cbcbe4f456074b071a6cf6f3a1ad38e23aae91360776",
+      "original_agent_tokens": 49399,
+      "status": "completed",
+      "metrics": {
+        "validation": {
+          "rows": 4128,
+          "rmse": 0.4412754451790509,
+          "units": "$100,000"
+        },
+        "test": {
+          "rows": 4128,
+          "rmse": 0.4325515440100769,
+          "units": "$100,000"
+        }
+      },
+      "validation_replay_matches_audit": true,
+      "local_execution_seconds": 0.5066029589506797
+    },
+    {
+      "task": "california_housing",
+      "baseline": "fixed_schedule",
+      "selected_node_id": "e164854d82fb49b5ae70b67966eac2d0",
+      "saved_validation_metric": 0.41318,
+      "primary_metric": "rmse",
+      "source": "runs/all_baselines_anthropic_50k_v2/evaluation/california_housing/fixed_schedule/seed42/best_solution.py",
+      "source_sha256": "d57d7aecc88476a4776cdf65e1097e041dc9b621e008fcc2656d82bbe0164335",
+      "journal_sha256": "c62b1c3fdedef0d989ae00f0bce8923de0503aa3af7f871955e20b6a0d49cfb7",
+      "saved_result_sha256": "db694cd2cafc36700719b99231768737e3b696c4b2aceec618fdf1c18d93dcb6",
+      "manifest_sha256": "0a40bef6faa22d9f0983a1f9054d94faf00a48dcedb69aeac24ddfa8ae7dd38d",
+      "input_sha256": {
+        "train": "7dd1d63428ccd8b53ef513940f875abe58d0a18cf199ef0271e4b1108058f2c5",
+        "validation": "80a20836fb6dd1360a51077d0c11b75621b7097e0136ed74b7863c059ce6881d",
+        "test": "2b721402dffe19382d780b5473bfaf5a0f75862f0a8016583ee94dabdfca8875"
+      },
+      "validation_audit_prediction_sha256": "9c2a23670d4b42875e2cef04689b7764d67191d369c6be56b40123bfb8209b53",
+      "original_agent_tokens": 50000,
+      "status": "completed",
+      "metrics": {
+        "validation": {
+          "rows": 4128,
+          "rmse": 0.41318084165105473,
+          "units": "$100,000"
+        },
+        "test": {
+          "rows": 4128,
+          "rmse": 0.40464794060430825,
+          "units": "$100,000"
+        }
+      },
+      "validation_replay_matches_audit": true,
+      "local_execution_seconds": 0.8837851669522934
+    },
+    {
+      "task": "california_housing",
+      "baseline": "budget_aware",
+      "selected_node_id": "b642c22039d94de1ae12d29814a03d5b",
+      "saved_validation_metric": 0.4095,
+      "primary_metric": "rmse",
+      "source": "runs/all_baselines_anthropic_50k_v2/evaluation/california_housing/budget_aware/seed42/best_solution.py",
+      "source_sha256": "9ed3c680ce1413f2e4eaf36f8346f3134d2efabd7c11dc4b55fea552071b0a60",
+      "journal_sha256": "1dd11724dd39479cf0289a09d3e4bc210416e5151c977c15344ec747775bfd76",
+      "saved_result_sha256": "367160153bf627a8e2ca7f5a7f339cedda3c298d94924022e14ed37b3594f024",
+      "manifest_sha256": "0a40bef6faa22d9f0983a1f9054d94faf00a48dcedb69aeac24ddfa8ae7dd38d",
+      "input_sha256": {
+        "train": "7dd1d63428ccd8b53ef513940f875abe58d0a18cf199ef0271e4b1108058f2c5",
+        "validation": "80a20836fb6dd1360a51077d0c11b75621b7097e0136ed74b7863c059ce6881d",
+        "test": "2b721402dffe19382d780b5473bfaf5a0f75862f0a8016583ee94dabdfca8875"
+      },
+      "validation_audit_prediction_sha256": "312a0897af3c33a5bfd1d14e08250df2054004b4b44388e1cb55292210fedf9b",
+      "original_agent_tokens": 50000,
+      "status": "completed",
+      "metrics": {
+        "validation": {
+          "rows": 4128,
+          "rmse": 0.40950143959664015,
+          "units": "$100,000"
+        },
+        "test": {
+          "rows": 4128,
+          "rmse": 0.3995477991631629,
+          "units": "$100,000"
+        }
+      },
+      "validation_replay_matches_audit": true,
+      "local_execution_seconds": 1.2886250839801505
+    },
+    {
+      "task": "credit_g",
+      "baseline": "aide_capped",
+      "selected_node_id": "8e7a13e0b94a4b36b404f1eb24e756ce",
+      "saved_validation_metric": 0.775,
+      "primary_metric": "accuracy",
+      "source": "runs/all_baselines_anthropic_50k_v2/evaluation/credit_g/aide_capped/seed42/best_solution.py",
+      "source_sha256": "47b78d3505250ac07a964f828b602e1bad0b2f29c80c3c38df5d4dbcc5e0724e",
+      "journal_sha256": "d9f1d0744e3ed9f1a4d4693b2d516c5b6ad331edddb734514cf401391c7d62c2",
+      "saved_result_sha256": "9f43a7c434f9471b7b9b403a2f94f98212f1408c9a25a8ff6474b81a183186db",
+      "manifest_sha256": "781248bc283792e229e6b9dbafad11eb89984d9978e0b4f3e9895c60b9f9a4db",
+      "input_sha256": {
+        "train": "c8bb2d0ba95961f88ff6f39b7139c0b428a0f0e7cb86fb50b811280575abf327",
+        "validation": "046e9657884af658cdc8bdba8fedc07e55cddf962911f5913bc35a09ace01af0",
+        "test": "00297d0dc2a0e1836798e09c3edcf14119f4ea71e27a698f35bd67016824bcbd"
+      },
+      "validation_audit_prediction_sha256": "1d33e08a64b29339d85c7472dd147dfda762002825b86cf6c87b7ffed5be28c1",
+      "original_agent_tokens": 48020,
+      "status": "completed",
+      "metrics": {
+        "validation": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 29,
+          "correct": 155,
+          "accuracy": 0.775,
+          "balanced_accuracy": 0.6583333333333333,
+          "positive_precision": 0.7586206896551724,
+          "positive_recall": 0.36666666666666664,
+          "positive_f1": 0.4943820224719101,
+          "confusion_matrix_negative_positive": [
+            [
+              133,
+              7
+            ],
+            [
+              38,
+              22
+            ]
+          ]
+        },
+        "test": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 36,
+          "correct": 144,
+          "accuracy": 0.72,
+          "balanced_accuracy": 0.6095238095238095,
+          "positive_precision": 0.5555555555555556,
+          "positive_recall": 0.3333333333333333,
+          "positive_f1": 0.4166666666666667,
+          "confusion_matrix_negative_positive": [
+            [
+              124,
+              16
+            ],
+            [
+              40,
+              20
+            ]
+          ]
+        }
+      },
+      "validation_replay_matches_audit": true,
+      "local_execution_seconds": 1.1127132080146112
+    },
+    {
+      "task": "credit_g",
+      "baseline": "equal_allocation",
+      "selected_node_id": "6f69f50838264f35b32323384f136b48",
+      "saved_validation_metric": 0.78,
+      "primary_metric": "accuracy",
+      "source": "runs/all_baselines_anthropic_50k_v2/evaluation/credit_g/equal_allocation/seed42/best_solution.py",
+      "source_sha256": "0fdd2caf24dc2412205d2d0b453b8f5c02eea713c71732e710374206512f4f1e",
+      "journal_sha256": "2e8212b4ca3713e523828c1d548bd5270b5da3c6c09c6a9f826a92c0cf3eaee2",
+      "saved_result_sha256": "dde933d6b29ab356e51142d04fca323d6b0381a7ae349586af5eed9b971d5010",
+      "manifest_sha256": "781248bc283792e229e6b9dbafad11eb89984d9978e0b4f3e9895c60b9f9a4db",
+      "input_sha256": {
+        "train": "c8bb2d0ba95961f88ff6f39b7139c0b428a0f0e7cb86fb50b811280575abf327",
+        "validation": "046e9657884af658cdc8bdba8fedc07e55cddf962911f5913bc35a09ace01af0",
+        "test": "00297d0dc2a0e1836798e09c3edcf14119f4ea71e27a698f35bd67016824bcbd"
+      },
+      "validation_audit_prediction_sha256": "9a98d9477c313699212a15fcf986f18a151dc0e9ca57afacf6a588907461a900",
+      "original_agent_tokens": 49283,
+      "status": "completed",
+      "metrics": {
+        "validation": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 42,
+          "correct": 156,
+          "accuracy": 0.78,
+          "balanced_accuracy": 0.6952380952380952,
+          "positive_precision": 0.6904761904761905,
+          "positive_recall": 0.48333333333333334,
+          "positive_f1": 0.5686274509803921,
+          "confusion_matrix_negative_positive": [
+            [
+              127,
+              13
+            ],
+            [
+              31,
+              29
+            ]
+          ]
+        },
+        "test": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 52,
+          "correct": 144,
+          "accuracy": 0.72,
+          "balanced_accuracy": 0.6476190476190476,
+          "positive_precision": 0.5384615384615384,
+          "positive_recall": 0.4666666666666667,
+          "positive_f1": 0.5,
+          "confusion_matrix_negative_positive": [
+            [
+              116,
+              24
+            ],
+            [
+              32,
+              28
+            ]
+          ]
+        }
+      },
+      "validation_replay_matches_audit": true,
+      "local_execution_seconds": 0.06836229201871902
+    },
+    {
+      "task": "credit_g",
+      "baseline": "fixed_schedule",
+      "selected_node_id": "135158a69d334aea8cb74f95490b2cb3",
+      "saved_validation_metric": 0.795,
+      "primary_metric": "accuracy",
+      "source": "runs/all_baselines_anthropic_50k_v2/evaluation/credit_g/fixed_schedule/seed42/best_solution.py",
+      "source_sha256": "a400821dcb8f0aefdd70dfca8ccf511fb22a2d955c3480f3b70e9378a70442d3",
+      "journal_sha256": "b1e4fed24acb49640e2f0a4220970271f01f996a1cebae6d30d18cd74b6b89d8",
+      "saved_result_sha256": "13a63d2486b4fadb4a26497944953565a4ffe07858f406a3a1bb30dc697a21f8",
+      "manifest_sha256": "781248bc283792e229e6b9dbafad11eb89984d9978e0b4f3e9895c60b9f9a4db",
+      "input_sha256": {
+        "train": "c8bb2d0ba95961f88ff6f39b7139c0b428a0f0e7cb86fb50b811280575abf327",
+        "validation": "046e9657884af658cdc8bdba8fedc07e55cddf962911f5913bc35a09ace01af0",
+        "test": "00297d0dc2a0e1836798e09c3edcf14119f4ea71e27a698f35bd67016824bcbd"
+      },
+      "validation_audit_prediction_sha256": "903252c84a5b2e2b3b16e4ea4464cd3e31da4a0dc527287ee27e849e9b121798",
+      "original_agent_tokens": 50000,
+      "status": "completed",
+      "metrics": {
+        "validation": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 35,
+          "correct": 159,
+          "accuracy": 0.795,
+          "balanced_accuracy": 0.6964285714285714,
+          "positive_precision": 0.7714285714285715,
+          "positive_recall": 0.45,
+          "positive_f1": 0.5684210526315789,
+          "confusion_matrix_negative_positive": [
+            [
+              132,
+              8
+            ],
+            [
+              33,
+              27
+            ]
+          ]
+        },
+        "test": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 55,
+          "correct": 147,
+          "accuracy": 0.735,
+          "balanced_accuracy": 0.6726190476190477,
+          "positive_precision": 0.5636363636363636,
+          "positive_recall": 0.5166666666666667,
+          "positive_f1": 0.5391304347826087,
+          "confusion_matrix_negative_positive": [
+            [
+              116,
+              24
+            ],
+            [
+              29,
+              31
+            ]
+          ]
+        }
+      },
+      "validation_replay_matches_audit": true,
+      "local_execution_seconds": 0.06660758395446464
+    },
+    {
+      "task": "credit_g",
+      "baseline": "budget_aware",
+      "selected_node_id": "6599411db0454086a985e74542a08398",
+      "saved_validation_metric": 0.8,
+      "primary_metric": "accuracy",
+      "source": "runs/all_baselines_anthropic_50k_v2/evaluation/credit_g/budget_aware/seed42/best_solution.py",
+      "source_sha256": "bd32554bdcfa929cb661c687ee5442703e398aed14f593ceeeff7db38f538d6b",
+      "journal_sha256": "37f78c660d01f6c9d2047038b1231f5194a407d1b3536c95d82186cf122b3341",
+      "saved_result_sha256": "9cb708f99c3161f43744c8caabc2683f8610f1ad311d0ca2efdae26df30a9b65",
+      "manifest_sha256": "781248bc283792e229e6b9dbafad11eb89984d9978e0b4f3e9895c60b9f9a4db",
+      "input_sha256": {
+        "train": "c8bb2d0ba95961f88ff6f39b7139c0b428a0f0e7cb86fb50b811280575abf327",
+        "validation": "046e9657884af658cdc8bdba8fedc07e55cddf962911f5913bc35a09ace01af0",
+        "test": "00297d0dc2a0e1836798e09c3edcf14119f4ea71e27a698f35bd67016824bcbd"
+      },
+      "validation_audit_prediction_sha256": "48d34c0db695a72b7b28109a3e113a1a87ec02d02a7bf824c819c425086c69a7",
+      "original_agent_tokens": 48539,
+      "status": "completed",
+      "metrics": {
+        "validation": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 36,
+          "correct": 160,
+          "accuracy": 0.8,
+          "balanced_accuracy": 0.7047619047619047,
+          "positive_precision": 0.7777777777777778,
+          "positive_recall": 0.4666666666666667,
+          "positive_f1": 0.5833333333333334,
+          "confusion_matrix_negative_positive": [
+            [
+              132,
+              8
+            ],
+            [
+              32,
+              28
+            ]
+          ]
+        },
+        "test": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 48,
+          "correct": 144,
+          "accuracy": 0.72,
+          "balanced_accuracy": 0.638095238095238,
+          "positive_precision": 0.5416666666666666,
+          "positive_recall": 0.43333333333333335,
+          "positive_f1": 0.48148148148148145,
+          "confusion_matrix_negative_positive": [
+            [
+              118,
+              22
+            ],
+            [
+              34,
+              26
+            ]
+          ]
+        }
+      },
+      "validation_replay_matches_audit": true,
+      "local_execution_seconds": 0.06852174998493865
+    },
+    {
+      "task": "kc1",
+      "baseline": "aide_capped",
+      "selected_node_id": "3f41899c47904bde8e2ac0df1528dfac",
+      "saved_validation_metric": 0.8673,
+      "primary_metric": "accuracy",
+      "source": "runs/all_baselines_anthropic_50k_v2/evaluation/kc1/aide_capped/seed42/best_solution.py",
+      "source_sha256": "eb90ed0430596704078455e185d7734e938c9c820cda02f88b5047b3f0b928cc",
+      "journal_sha256": "3a9f02b4e958cfacd2268219990e53a73a388c18568898551ead158fd4e03faa",
+      "saved_result_sha256": "e0f179f2d916940c83b1d143ba35e7b4b752f50a1b1ce6e6d166275a51139620",
+      "manifest_sha256": "bfe234a168460b88c971fd718b30392441993599be1d379d82415ac140d206b3",
+      "input_sha256": {
+        "train": "6be07ba920d3c0f66076599ec27bc0062cf840a11f25d9e5fc8715540a74584b",
+        "validation": "506ebd7924bdd532ea88fa360470fb91e4f1971d022d41a1bc8507373de38a64",
+        "test": "7a11bee1e9ab312c1701243cfd7d8c23bd0c513b9e351c79dbfa3d7a5098834b"
+      },
+      "validation_audit_prediction_sha256": "d75ae9d3406d66d55aabd95bb1ffe96fbe370b9441dea4fe902d642ce4f7743b",
+      "original_agent_tokens": 48734,
+      "status": "completed",
+      "metrics": {
+        "validation": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 25,
+          "correct": 366,
+          "accuracy": 0.8672985781990521,
+          "balanced_accuracy": 0.6195647489765137,
+          "positive_precision": 0.68,
+          "positive_recall": 0.26153846153846155,
+          "positive_f1": 0.37777777777777777,
+          "confusion_matrix_negative_positive": [
+            [
+              349,
+              8
+            ],
+            [
+              48,
+              17
+            ]
+          ]
+        },
+        "test": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 27,
+          "correct": 364,
+          "accuracy": 0.8625592417061612,
+          "balanced_accuracy": 0.6167636285283344,
+          "positive_precision": 0.6296296296296297,
+          "positive_recall": 0.26153846153846155,
+          "positive_f1": 0.3695652173913043,
+          "confusion_matrix_negative_positive": [
+            [
+              347,
+              10
+            ],
+            [
+              48,
+              17
+            ]
+          ]
+        }
+      },
+      "validation_replay_matches_audit": true,
+      "local_execution_seconds": 0.4184205000055954
+    },
+    {
+      "task": "kc1",
+      "baseline": "equal_allocation",
+      "selected_node_id": "a3e61158ac334d269194228dee690ca0",
+      "saved_validation_metric": 0.8649,
+      "primary_metric": "accuracy",
+      "source": "runs/all_baselines_anthropic_50k_v2/evaluation/kc1/equal_allocation/seed42/best_solution.py",
+      "source_sha256": "a79502ef0823ce1650e4ef83e549d484df3935c7ad1df75ce19c83ff51be9f49",
+      "journal_sha256": "39d0224583f9bccd9855a07e3b285b5ff62b95a059ff5c25da6ce9ec57db227f",
+      "saved_result_sha256": "e4471ff4613fbbdb04213f358af2ba0a7d22db8d02881ffdd513a654784858f1",
+      "manifest_sha256": "bfe234a168460b88c971fd718b30392441993599be1d379d82415ac140d206b3",
+      "input_sha256": {
+        "train": "6be07ba920d3c0f66076599ec27bc0062cf840a11f25d9e5fc8715540a74584b",
+        "validation": "506ebd7924bdd532ea88fa360470fb91e4f1971d022d41a1bc8507373de38a64",
+        "test": "7a11bee1e9ab312c1701243cfd7d8c23bd0c513b9e351c79dbfa3d7a5098834b"
+      },
+      "validation_audit_prediction_sha256": "0b8fa4b3f67552b02c7511473d15821ab191baf9c629ddf85f88db501bf9705c",
+      "original_agent_tokens": 50000,
+      "status": "completed",
+      "metrics": {
+        "validation": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 22,
+          "correct": 365,
+          "accuracy": 0.8649289099526066,
+          "balanced_accuracy": 0.6055806938159879,
+          "positive_precision": 0.6818181818181818,
+          "positive_recall": 0.23076923076923078,
+          "positive_f1": 0.3448275862068966,
+          "confusion_matrix_negative_positive": [
+            [
+              350,
+              7
+            ],
+            [
+              50,
+              15
+            ]
+          ]
+        },
+        "test": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 28,
+          "correct": 365,
+          "accuracy": 0.8649289099526066,
+          "balanced_accuracy": 0.6244559362206421,
+          "positive_precision": 0.6428571428571429,
+          "positive_recall": 0.27692307692307694,
+          "positive_f1": 0.3870967741935484,
+          "confusion_matrix_negative_positive": [
+            [
+              347,
+              10
+            ],
+            [
+              47,
+              18
+            ]
+          ]
+        }
+      },
+      "validation_replay_matches_audit": true,
+      "local_execution_seconds": 0.14657708298182115
+    },
+    {
+      "task": "kc1",
+      "baseline": "fixed_schedule",
+      "selected_node_id": "81ed816b327540d08889a9648ac32843",
+      "saved_validation_metric": 0.8578,
+      "primary_metric": "accuracy",
+      "source": "runs/all_baselines_anthropic_50k_v2/evaluation/kc1/fixed_schedule/seed42/best_solution.py",
+      "source_sha256": "33592962fd273ede0ea5085dcfda69e5d58060454714b04f62978f51f6087e65",
+      "journal_sha256": "50b99e4b2144e16dcb44fe5869942fb14e269e70eebe556b2822045531d22a07",
+      "saved_result_sha256": "cc2802231ef6dbac50817ad0271965a28275b8438c5fd5e6859f985f41a8f887",
+      "manifest_sha256": "bfe234a168460b88c971fd718b30392441993599be1d379d82415ac140d206b3",
+      "input_sha256": {
+        "train": "6be07ba920d3c0f66076599ec27bc0062cf840a11f25d9e5fc8715540a74584b",
+        "validation": "506ebd7924bdd532ea88fa360470fb91e4f1971d022d41a1bc8507373de38a64",
+        "test": "7a11bee1e9ab312c1701243cfd7d8c23bd0c513b9e351c79dbfa3d7a5098834b"
+      },
+      "validation_audit_prediction_sha256": "97b90a0457f8e443acad0cf9010170de18f31881be5020c54c46deb58e3b5cab",
+      "original_agent_tokens": 50000,
+      "status": "completed",
+      "metrics": {
+        "validation": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 17,
+          "correct": 362,
+          "accuracy": 0.8578199052132701,
+          "balanced_accuracy": 0.5762120232708468,
+          "positive_precision": 0.6470588235294118,
+          "positive_recall": 0.16923076923076924,
+          "positive_f1": 0.2682926829268293,
+          "confusion_matrix_negative_positive": [
+            [
+              351,
+              6
+            ],
+            [
+              54,
+              11
+            ]
+          ]
+        },
+        "test": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 17,
+          "correct": 362,
+          "accuracy": 0.8578199052132701,
+          "balanced_accuracy": 0.5762120232708468,
+          "positive_precision": 0.6470588235294118,
+          "positive_recall": 0.16923076923076924,
+          "positive_f1": 0.2682926829268293,
+          "confusion_matrix_negative_positive": [
+            [
+              351,
+              6
+            ],
+            [
+              54,
+              11
+            ]
+          ]
+        }
+      },
+      "validation_replay_matches_audit": true,
+      "local_execution_seconds": 0.06584404205204919
+    },
+    {
+      "task": "kc1",
+      "baseline": "budget_aware",
+      "selected_node_id": "da2d2fc8e588418da69c5c0c9847f272",
+      "saved_validation_metric": 0.8649289099526066,
+      "primary_metric": "accuracy",
+      "source": "runs/all_baselines_anthropic_50k_v2/evaluation/kc1/budget_aware/seed42/best_solution.py",
+      "source_sha256": "d497e8624fe4e6f2b4752ca95635da189f433f5bf58d609499b6d4e4dd160336",
+      "journal_sha256": "ff0c2adde3eea659ff93a8b6ee8da5c7515b13194a48054b58ffd4ae931b336d",
+      "saved_result_sha256": "d6649bf955048415bdf5edfdceb085a5adacbcfd4983102b6a08de93cad41883",
+      "manifest_sha256": "bfe234a168460b88c971fd718b30392441993599be1d379d82415ac140d206b3",
+      "input_sha256": {
+        "train": "6be07ba920d3c0f66076599ec27bc0062cf840a11f25d9e5fc8715540a74584b",
+        "validation": "506ebd7924bdd532ea88fa360470fb91e4f1971d022d41a1bc8507373de38a64",
+        "test": "7a11bee1e9ab312c1701243cfd7d8c23bd0c513b9e351c79dbfa3d7a5098834b"
+      },
+      "validation_audit_prediction_sha256": "8c27e2d0dd115aea70873a465cdc09b7d539281d215a0202eadc60d2a5904746",
+      "original_agent_tokens": 47506,
+      "status": "completed",
+      "metrics": {
+        "validation": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 26,
+          "correct": 365,
+          "accuracy": 0.8649289099526066,
+          "balanced_accuracy": 0.6181641887524241,
+          "positive_precision": 0.6538461538461539,
+          "positive_recall": 0.26153846153846155,
+          "positive_f1": 0.37362637362637363,
+          "confusion_matrix_negative_positive": [
+            [
+              348,
+              9
+            ],
+            [
+              48,
+              17
+            ]
+          ]
+        },
+        "test": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 25,
+          "correct": 362,
+          "accuracy": 0.8578199052132701,
+          "balanced_accuracy": 0.601379013143719,
+          "positive_precision": 0.6,
+          "positive_recall": 0.23076923076923078,
+          "positive_f1": 0.3333333333333333,
+          "confusion_matrix_negative_positive": [
+            [
+              347,
+              10
+            ],
+            [
+              50,
+              15
+            ]
+          ]
+        }
+      },
+      "validation_replay_matches_audit": true,
+      "local_execution_seconds": 0.32909129199106246
+    }
+  ],
+  "references": [
+    {
+      "task": "california_housing",
+      "baseline": "training_mean_reference",
+      "status": "completed",
+      "metrics": {
+        "validation": {
+          "rows": 4128,
+          "rmse": 1.171902614670744,
+          "units": "$100,000"
+        },
+        "test": {
+          "rows": 4128,
+          "rmse": 1.1448056237506812,
+          "units": "$100,000"
+        }
+      }
+    },
+    {
+      "task": "credit_g",
+      "baseline": "training_majority_reference",
+      "status": "completed",
+      "metrics": {
+        "validation": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 0,
+          "correct": 140,
+          "accuracy": 0.7,
+          "balanced_accuracy": 0.5,
+          "positive_precision": 0.0,
+          "positive_recall": 0.0,
+          "positive_f1": 0.0,
+          "confusion_matrix_negative_positive": [
+            [
+              140,
+              0
+            ],
+            [
+              60,
+              0
+            ]
+          ]
+        },
+        "test": {
+          "rows": 200,
+          "positive_label": "bad",
+          "positives": 60,
+          "predicted_positives": 0,
+          "correct": 140,
+          "accuracy": 0.7,
+          "balanced_accuracy": 0.5,
+          "positive_precision": 0.0,
+          "positive_recall": 0.0,
+          "positive_f1": 0.0,
+          "confusion_matrix_negative_positive": [
+            [
+              140,
+              0
+            ],
+            [
+              60,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "task": "kc1",
+      "baseline": "training_majority_reference",
+      "status": "completed",
+      "metrics": {
+        "validation": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 0,
+          "correct": 357,
+          "accuracy": 0.8459715639810427,
+          "balanced_accuracy": 0.5,
+          "positive_precision": 0.0,
+          "positive_recall": 0.0,
+          "positive_f1": 0.0,
+          "confusion_matrix_negative_positive": [
+            [
+              357,
+              0
+            ],
+            [
+              65,
+              0
+            ]
+          ]
+        },
+        "test": {
+          "rows": 422,
+          "positive_label": true,
+          "positives": 65,
+          "predicted_positives": 0,
+          "correct": 357,
+          "accuracy": 0.8459715639810427,
+          "balanced_accuracy": 0.5,
+          "positive_precision": 0.0,
+          "positive_recall": 0.0,
+          "positive_f1": 0.0,
+          "confusion_matrix_negative_positive": [
+            [
+              357,
+              0
+            ],
+            [
+              65,
+              0
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

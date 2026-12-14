@@ -1,0 +1,2 @@
+Chosen threshold: 0.46000000000000013 OOF acc: 0.9004127549368728
+Validation accuracy: 0.9021607186210245

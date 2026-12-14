@@ -1,0 +1,177 @@
+{
+  "definition": "Exact equality of all 21 numeric features; no rounding or approximate matching. Labels excluded from grouping.",
+  "scope": "All split labels inspected for data quality; saved validation predictions analyzed; no test model predictions or API calls.",
+  "source_sha256": "fe0ea9ab3977bf3d2411dc72eefed2462ef4bf750a77668bdcf2acbb351c521d",
+  "source_and_split_integrity_passed": true,
+  "counts": {
+    "rows": 2109,
+    "features": 21,
+    "unique_feature_patterns": 1192,
+    "repeated_feature_groups": 177,
+    "rows_in_repeated_feature_groups": 1094,
+    "unique_labeled_rows": 1212,
+    "redundant_exact_labeled_rows": 897,
+    "conflicting_feature_groups": 20,
+    "rows_in_conflicting_feature_groups": 253,
+    "largest_feature_group": 112,
+    "feature_groups_spanning_splits": 132,
+    "rows_in_groups_spanning_splits": 986
+  },
+  "overlaps": [
+    {
+      "left": "train",
+      "right": "validation",
+      "shared_feature_groups": 73,
+      "left_rows_with_shared_features": 457,
+      "right_rows_with_shared_features": 208,
+      "right_rows_with_identical_features_and_label_in_left": 207,
+      "shared_groups_with_mixed_labels_across_pair": 10
+    },
+    {
+      "left": "train",
+      "right": "test",
+      "shared_feature_groups": 86,
+      "left_rows_with_shared_features": 478,
+      "right_rows_with_shared_features": 213,
+      "right_rows_with_identical_features_and_label_in_left": 208,
+      "shared_groups_with_mixed_labels_across_pair": 12
+    },
+    {
+      "left": "validation",
+      "right": "test",
+      "shared_feature_groups": 51,
+      "left_rows_with_shared_features": 176,
+      "right_rows_with_shared_features": 167,
+      "right_rows_with_identical_features_and_label_in_left": 162,
+      "shared_groups_with_mixed_labels_across_pair": 5
+    }
+  ],
+  "validation_diagnostics": [
+    {
+      "predictor": "train_majority",
+      "all": {
+        "rows": 422,
+        "positives": 65,
+        "correct": 357,
+        "accuracy": 0.8459715639810427
+      },
+      "seen_in_train": {
+        "rows": 208,
+        "positives": 1,
+        "correct": 207,
+        "accuracy": 0.9951923076923077
+      },
+      "unseen_in_train": {
+        "rows": 214,
+        "positives": 64,
+        "correct": 150,
+        "accuracy": 0.7009345794392523
+      }
+    },
+    {
+      "predictor": "exact_feature_lookup_train_only",
+      "all": {
+        "rows": 422,
+        "positives": 65,
+        "correct": 356,
+        "accuracy": 0.8436018957345972
+      },
+      "seen_in_train": {
+        "rows": 208,
+        "positives": 1,
+        "correct": 206,
+        "accuracy": 0.9903846153846154
+      },
+      "unseen_in_train": {
+        "rows": 214,
+        "positives": 64,
+        "correct": 150,
+        "accuracy": 0.7009345794392523
+      }
+    },
+    {
+      "predictor": "aide_capped",
+      "all": {
+        "rows": 422,
+        "positives": 65,
+        "correct": 366,
+        "accuracy": 0.8672985781990521
+      },
+      "seen_in_train": {
+        "rows": 208,
+        "positives": 1,
+        "correct": 207,
+        "accuracy": 0.9951923076923077
+      },
+      "unseen_in_train": {
+        "rows": 214,
+        "positives": 64,
+        "correct": 159,
+        "accuracy": 0.7429906542056075
+      }
+    },
+    {
+      "predictor": "equal_allocation",
+      "all": {
+        "rows": 422,
+        "positives": 65,
+        "correct": 365,
+        "accuracy": 0.8649289099526066
+      },
+      "seen_in_train": {
+        "rows": 208,
+        "positives": 1,
+        "correct": 207,
+        "accuracy": 0.9951923076923077
+      },
+      "unseen_in_train": {
+        "rows": 214,
+        "positives": 64,
+        "correct": 158,
+        "accuracy": 0.7383177570093458
+      }
+    },
+    {
+      "predictor": "fixed_schedule",
+      "all": {
+        "rows": 422,
+        "positives": 65,
+        "correct": 362,
+        "accuracy": 0.8578199052132701
+      },
+      "seen_in_train": {
+        "rows": 208,
+        "positives": 1,
+        "correct": 207,
+        "accuracy": 0.9951923076923077
+      },
+      "unseen_in_train": {
+        "rows": 214,
+        "positives": 64,
+        "correct": 155,
+        "accuracy": 0.7242990654205608
+      }
+    },
+    {
+      "predictor": "budget_aware",
+      "all": {
+        "rows": 422,
+        "positives": 65,
+        "correct": 365,
+        "accuracy": 0.8649289099526066
+      },
+      "seen_in_train": {
+        "rows": 208,
+        "positives": 1,
+        "correct": 207,
+        "accuracy": 0.9951923076923077
+      },
+      "unseen_in_train": {
+        "rows": 214,
+        "positives": 64,
+        "correct": 158,
+        "accuracy": 0.7383177570093458
+      }
+    }
+  ]
+}
