@@ -1,0 +1,84 @@
+{
+  "scope": "Independent original-split test scoring of gated_feedback at 100,000 tokens (protocols/amendment_gated_feedback_v2)",
+  "policy": "gated_feedback",
+  "budget": 100000,
+  "evaluator_functions": "scripts/evaluate_original_test_splits.py",
+  "evaluator_sha256": "3f7d26434e10c925ce30fdc9a61994928ac0caccdc37868454b7d485c6e53bbe",
+  "wrapper_sha256": "268dccb5772c175f32578182afbbcef7a512ac7cbda003bc317bee8c175c72c1",
+  "amendment_checksums_sha256": "60ac765d469f8e20dc08e8afab562882db4293f4b6dfac15767dbd56ff46b807",
+  "llm_calls": 0,
+  "cells": [
+    {
+      "task": "california_housing",
+      "baseline": "gated_feedback",
+      "run": "/Users/sarafehresti/Downloads/Data-Mining-final/runs/gated_feedback_100k_v2/evaluation/california_housing/gated_feedback/seed42",
+      "status": "iteration_limit",
+      "error": null,
+      "agent_tokens": 99099,
+      "admission": {
+        "baseline": true,
+        "task": true,
+        "role_evaluation": true,
+        "seed_42": true,
+        "frozen_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "within_budget": true,
+        "ledger_reconciles": true
+      },
+      "attempted_iterations": 10,
+      "completed_iterations": 10,
+      "selected_node_id": "a79de34d560948b587cb949834fca31b",
+      "saved_validation_metric": 0.41814,
+      "source_sha256": "2f694a065fcd275662e6b22f3ae5e7490edc9837023e26529103ae919d8b9e73"
+    },
+    {
+      "task": "credit_g",
+      "baseline": "gated_feedback",
+      "run": "/Users/sarafehresti/Downloads/Data-Mining-final/runs/gated_feedback_100k_v2/evaluation/credit_g/gated_feedback/seed42",
+      "status": "iteration_limit",
+      "error": null,
+      "agent_tokens": 72141,
+      "admission": {
+        "baseline": true,
+        "task": true,
+        "role_evaluation": true,
+        "seed_42": true,
+        "frozen_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "within_budget": true,
+        "ledger_reconciles": true
+      },
+      "attempted_iterations": 10,
+      "completed_iterations": 10,
+      "selected_node_id": "d0e8e215f71242b0bc4eb20023bdfa65",
+      "saved_validation_metric": 0.79,
+      "source_sha256": "c57cc68c549f060523d3f92c5f4c926f47566aed5097fa4453d8603dc76bdf37"
+    },
+    {
+      "task": "kc1",
+      "baseline": "gated_feedback",
+      "run": "/Users/sarafehresti/Downloads/Data-Mining-final/runs/gated_feedback_100k_v2/evaluation/kc1/gated_feedback/seed42",
+      "status": "iteration_limit",
+      "error": null,
+      "agent_tokens": 77617,
+      "admission": {
+        "baseline": true,
+        "task": true,
+        "role_evaluation": true,
+        "seed_42": true,
+        "frozen_config": true,
+        "split_manifest": true,
+        "usage_exact": true,
+        "within_budget": true,
+        "ledger_reconciles": true
+      },
+      "attempted_iterations": 10,
+      "completed_iterations": 10,
+      "selected_node_id": "38b71b74f0e646008c33e44316d08f4f",
+      "saved_validation_metric": 0.8626,
+      "source_sha256": "d20c190b0776ff6a54b387c3ba6b419cc4588a1ad0d4789b278b26b83a5515ba"
+    }
+  ]
+}
